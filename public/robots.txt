@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+Disallow: /dashboard
+Disallow: /reseller
+Disallow: /reset-password
+Disallow: /forgot-password
+
+Sitemap: https://proxypal.com/sitemap.xml
