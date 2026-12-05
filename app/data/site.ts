@@ -1,7 +1,8 @@
 /**
  * ProxyPal: the facts the public pages may state, in one place.
- * ProxyPal is the developer's storefront: every page shows the proxy line
- * and the code that uses it. Prices on the pages come from the pricing API
+ * ProxyPal is the friendly storefront: it explains proxies in everyday words
+ * for people who have never used one, and keeps the technical details for a
+ * short section at the end. Prices on the pages come from the pricing API
  * when it answers (usePricing); the ladders below are the fallback and must
  * mirror the backend seed. Never write "$1/GB": prices read $0.99, $1.79.
  * Public pages show "from" prices only; the full table lives in the dashboard.
@@ -9,7 +10,7 @@
 export const SITE = {
   name: 'ProxyPal',
   wordmark: 'proxypal',
-  tagline: 'Rotating proxies you set up with one line. Billed per GB.',
+  tagline: 'Proxies made simple: appear in the country you choose, pay for what you use.',
   trustpilot: 'https://www.trustpilot.com/review/proxypal.com',
 } as const
 
@@ -36,48 +37,73 @@ export const LADDERS: Record<PoolSlug, Array<[number, number]>> = {
 
 export interface Pool {
   slug: PoolSlug
-  name: string
-  exits: string      // what the exit IPs are, in a few words
-  pick: string       // when a developer picks this pool
-  sticky: boolean    // sticky sessions offered
-  city: boolean      // city targeting offered
+  name: string       // the plain name a visitor reads
+  pro: string        // the trade name, for people who know it
+  sees: string       // what the website on the other end sees
+  blurb: string      // when to choose it, in one or two sentences
+  sticky: boolean    // can keep the same address for a while
 }
 
 export const POOLS: Pool[] = [
   {
     slug: 'residential',
-    name: 'Residential',
-    exits: 'home broadband lines',
-    pick: 'The target treats visitors from servers differently: shops, search results, anything with a bot wall.',
+    name: 'Home internet',
+    pro: 'Residential proxies',
+    sees: 'a home internet connection',
+    blurb: 'You look like an ordinary household. The safe choice for shops, search engines and most websites.',
     sticky: true,
-    city: true,
   },
   {
     slug: 'mobile',
-    name: 'Mobile 4G/5G',
-    exits: 'phone carrier networks',
-    pick: 'The target is an app or a social platform that expects traffic from phones.',
+    name: 'Mobile network',
+    pro: 'Mobile 4G/5G proxies',
+    sees: 'a phone on a mobile network',
+    blurb: 'You look like someone on their phone. The best fit for apps and social platforms.',
     sticky: true,
-    city: false,
   },
   {
     slug: 'datacenter',
-    name: 'Datacenter',
-    exits: 'server ranges',
-    pick: 'The target does not mind servers and you have a lot to fetch: the lowest price per GB we sell.',
+    name: 'Server',
+    pro: 'Datacenter proxies',
+    sees: 'a server in a data centre',
+    blurb: 'The fastest and the lowest price. Fine for websites that do not mind visits from servers.',
     sticky: false,
-    city: false,
   },
 ]
 
-/** Countries offered in the home page's line builder (all three pools reach them). */
-export const BUILDER_COUNTRIES: Array<{ code: string; name: string }> = [
-  { code: 'us', name: 'United States' },
-  { code: 'de', name: 'Germany' },
-  { code: 'gb', name: 'United Kingdom' },
-  { code: 'br', name: 'Brazil' },
-  { code: 'in', name: 'India' },
-  { code: 'jp', name: 'Japan' },
+/** Countries offered in the home page's picker (all three kinds reach them). */
+export const PICKER_COUNTRIES: Array<{ code: string; name: string }> = [
+  { code: 'US', name: 'United States' },
+  { code: 'DE', name: 'Germany' },
+  { code: 'GB', name: 'United Kingdom' },
+  { code: 'BR', name: 'Brazil' },
+  { code: 'IN', name: 'India' },
+  { code: 'JP', name: 'Japan' },
+]
+/** The same list in the shape the earlier developer-style builder reads. */
+export const BUILDER_COUNTRIES = PICKER_COUNTRIES.map(c => ({ code: c.code.toLowerCase(), name: c.name }))
+
+/** What people use it for, in everyday words. */
+export const USES: Array<{ title: string; body: string }> = [
+  { title: 'Compare prices abroad', body: 'Shops and airlines often show different prices per country. See the price a local sees before you buy, or before you set your own.' },
+  { title: 'See search results like a local', body: 'Search results and ads change with location. Check where your site or your ad really shows up in another country.' },
+  { title: 'Test your own website or app', body: 'Open your site the way a visitor from Germany, Brazil or Japan would: language, currency, checkout and all.' },
+  { title: 'Collect public information', body: 'Gather public listings or prices for research, without every request coming from one address.' },
+]
+
+/** From nothing to working, in three steps. */
+export const STEPS: Array<{ title: string; body: string }> = [
+  { title: 'Sign up with an email', body: 'An email and a password. No ID, no phone number, no call with sales.' },
+  { title: 'Add a little credit', body: `Pay with crypto from $${FACTS.minCrypto} or by card from $${FACTS.minCard}. Your first top-up gets ${FACTS.firstTopUpBonusPct}% extra.` },
+  { title: 'Pick a country and connect', body: 'Choose the country, copy your proxy details and paste them into your browser, app or tool. That is the whole setup.' },
+]
+
+/** Pricing in plain sentences. */
+export const PRICING_POINTS: string[] = [
+  'You pay for the data you use, counted in gigabytes (GB).',
+  'No subscription. Nothing renews on its own.',
+  'Credit stays in your account until you use it. It never expires.',
+  'The more you top up at once, the lower your price per GB, and it stays that low.',
 ]
 
 export interface Coin { slug: string; name: string; ticker: string; note?: string }
@@ -95,25 +121,28 @@ export const COINS: Coin[] = [
 
 export const usd = (n: number) => `$${n.toFixed(2)}`
 
-/** How billing works, as key/value rows (printed like a config file on the home page). */
-export const BILLING: Array<[string, string]> = [
-  ['unit', 'gigabytes of traffic, per pool'],
-  ['subscription', 'none: nothing renews by itself'],
-  ['credit', 'prepaid wallet in USD, never expires'],
-  ['top_up.crypto', `from $${FACTS.minCrypto}, seven coins, no ID asked`],
-  ['top_up.card', `from $${FACTS.minCard}, 3-D Secure`],
-  ['first_top_up', `+${FACTS.firstTopUpBonusPct}% extra credit`],
-  ['rate', 'drops as your largest single top-up grows, and stays there'],
-  ['threads', 'no limit on simultaneous connections'],
+/** Asked before the first top-up, answered in plain words. */
+export const HOME_FAQS: Array<{ q: string; a: string }> = [
+  { q: 'What is a proxy, in simple terms?', a: "A middle step between you and a website. Your request goes to the proxy first and leaves from there, so the website sees the proxy's address and country, not yours." },
+  { q: 'Do I need technical skills?', a: 'No. You get four things to copy (an address, a port, a username and a password) and paste them into the proxy settings of your browser, app or tool. If you get stuck, open a ticket and a person helps you.' },
+  { q: 'Is it the same as a VPN?', a: 'Not quite. A VPN moves your whole device to one location. A proxy works for the browser or app you set it in, lets you pick the country each time, and can give you a new address on every visit.' },
+  { q: 'What is a GB and how much do I need?', a: 'A gigabyte is a measure of data. One GB is roughly 400 ordinary web pages; pages full of video and images use more. Most people start with the smallest top-up and see how far it goes.' },
+  { q: 'Can I try it for free?', a: `There is no free version. The smallest top-up is $${FACTS.minCrypto} in crypto, and whatever you do not use stays in your account.` },
+  { q: 'Do you keep track of the websites I visit?', a: 'No. We count how much data you use, because that is the bill. The websites you open and what you send to them are not recorded.' },
+  { q: 'What if something does not work?', a: 'Open a ticket in your dashboard. A real person answers it, and the whole conversation stays in one place.' },
 ]
 
-/** Asked before the first request. */
-export const HOME_FAQS: Array<{ q: string; a: string }> = [
-  { q: 'What exactly do I get after signing up?', a: 'A line: one host, one port, a username and a password. You paste it into a scraper, a browser profile or a script, and each request leaves from an IP in the country you chose.' },
-  { q: 'How do I change country or session type?', a: 'In the dashboard you tick them and copy the new line. In code it is a change to the username, so one account can run many countries at the same time.' },
-  { q: 'Is it HTTP or SOCKS5?', a: 'Both, on every line, with username and password login. Browsers cannot send a password to a SOCKS5 proxy, so use the HTTP port there.' },
-  { q: 'How long does a sticky session hold an IP?', a: `From ${FACTS.stickyMinMinutes} to ${FACTS.stickyMaxMinutes} minutes, on residential and mobile lines. The IP comes from a shared pool; the login is yours alone.` },
-  { q: 'Can I try it without paying?', a: `There is no free tier. The smallest top-up is $${FACTS.minCrypto} in crypto, and what you do not use stays in the wallet.` },
-  { q: 'Do you keep a log of what I fetch?', a: 'No. We count gigabytes per line, because that is the bill. The addresses you request and the responses are not stored.' },
-  { q: 'Is there an API?', a: 'Yes. Whatever the dashboard does (create lines, read usage, top up) the API does too, with a key from your account page.' },
+/** For people who write code: the same service, in their terms. */
+export const DEV_FACTS: string[] = [
+  'HTTP, HTTPS and SOCKS5 on every line, with username and password login',
+  `Rotating (a new IP per request) or sticky (the same IP for ${FACTS.stickyMinMinutes} to ${FACTS.stickyMaxMinutes} minutes)`,
+  'No limit on simultaneous connections',
+  'An API that does everything the dashboard does',
+]
+
+/** Kept for the earlier developer-style page parts (key/value billing rows). */
+export const BILLING: Array<[string, string]> = [
+  ['unit', 'gigabytes of traffic'],
+  ['subscription', 'none'],
+  ['credit', 'prepaid, never expires'],
 ]

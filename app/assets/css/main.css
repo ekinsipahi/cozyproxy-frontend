@@ -226,16 +226,28 @@
   .article-body hr { margin: 2.75rem 0; border: 0; border-top: 1px solid rgb(var(--c-line)); }
 
 
-  /* ── The public site: one dark console ──────────────────────────────────
-     Section titles are prompts ("$ pools"), facts sit in bordered panels,
-     anything you can paste somewhere has a copy button. */
+  /* ── The public site: dark, calm and plain-spoken ──────────────────────
+     Written for people who have never used a proxy: sentence headings in the
+     sans face, rounded cards, pill choices. The monospace face is kept for
+     the few technical bits (.box, .cmd). */
   .console { background: #0D1117; color: #E6EDF3; }
-  .h-hero { @apply font-mono font-bold tracking-tight; font-size: clamp(1.75rem, 4.2vw, 3.1rem); line-height: 1.12; text-wrap: balance; }
+  .h-hero { @apply font-sans font-bold tracking-tight; font-size: clamp(2rem, 4.4vw, 3.3rem); line-height: 1.1; color: #E6EDF3; text-wrap: balance; }
+  .h-title { @apply font-sans font-bold tracking-tight; font-size: clamp(1.5rem, 2.6vw, 2.1rem); line-height: 1.2; color: #E6EDF3; text-wrap: balance; }
+  .eyebrow-pal { @apply font-sans text-[15px] font-semibold; color: #D57455; }
   .h-prompt { @apply font-mono font-semibold tracking-tight; font-size: clamp(1.25rem, 2.2vw, 1.65rem); line-height: 1.25; color: #E6EDF3; text-wrap: balance; }
   .h-prompt::before { content: "$ "; color: #D57455; }
-  .lead { font-size: 1.0625rem; line-height: 1.65; color: #C9D1D9; max-width: 62ch; }
+  .lead { font-size: 1.125rem; line-height: 1.65; color: #C9D1D9; max-width: 60ch; }
   .dim { color: #8B949E; }
   .box { border: 1px solid #30363D; border-radius: 10px; background: #161B22; }
+  .card-pal { border: 1px solid #30363D; border-radius: 16px; background: #161B22; }
+  .pick { @apply inline-flex items-center gap-2 rounded-full font-sans text-[15px] font-medium transition; padding: 0.5rem 0.95rem; border: 1px solid #30363D; background: #0D1117; color: #C9D1D9; }
+  .pick:hover { border-color: #8B949E; }
+  .pick[aria-pressed="true"] { border-color: #D57455; background: rgb(213 116 85 / 0.16); color: #FFFFFF; }
+  .pick-code { @apply font-mono text-[11px] font-semibold; padding: 0.1rem 0.35rem; border-radius: 4px; background: #21262D; color: #8B949E; }
+  .pick[aria-pressed="true"] .pick-code { background: #D57455; color: #0D1117; }
+  .pay-chip { @apply inline-flex items-center gap-2 rounded-full font-sans text-sm; padding: 0.4rem 0.8rem; border: 1px solid #30363D; background: #0D1117; color: #C9D1D9; }
+  .tick { @apply shrink-0 font-bold; color: #3FB950; }
+  .step-num { @apply inline-flex h-10 w-10 items-center justify-center rounded-full font-sans text-lg font-bold; background: #D57455; color: #0D1117; }
   .box-head { @apply flex items-center justify-between gap-3 font-mono text-xs; padding: 0.6rem 0.9rem; border-bottom: 1px solid #30363D; color: #8B949E; }
   .chip { @apply inline-flex items-center gap-2 rounded-md font-mono text-[13px] font-medium transition; padding: 0.4rem 0.7rem; border: 1px solid #30363D; background: #0D1117; color: #C9D1D9; }
   .chip:hover { border-color: #8B949E; }
@@ -245,9 +257,9 @@
   .cmd .s { color: #A5D6FF; }
   .cmd .c { color: #8B949E; }
   .cmd .g { color: #3FB950; }
-  .btn-pal { @apply inline-flex items-center justify-center gap-2 rounded-md font-mono text-sm font-semibold transition; padding: 0.7rem 1.1rem; background: #D57455; color: #0D1117; }
+  .btn-pal { @apply inline-flex items-center justify-center gap-2 rounded-xl font-sans text-base font-semibold transition; padding: 0.8rem 1.35rem; background: #D57455; color: #0D1117; }
   .btn-pal:hover { background: #E08A6E; }
-  .btn-pal-ghost { @apply inline-flex items-center justify-center gap-2 rounded-md font-mono text-sm font-semibold transition; padding: 0.7rem 1.1rem; border: 1px solid #30363D; color: #E6EDF3; background: #161B22; }
+  .btn-pal-ghost { @apply inline-flex items-center justify-center gap-2 rounded-xl font-sans text-base font-semibold transition; padding: 0.8rem 1.35rem; border: 1px solid #30363D; color: #E6EDF3; background: #161B22; }
   .btn-pal-ghost:hover { border-color: #8B949E; }
   .link-pal { color: #D57455; text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
   .link-pal:hover { color: #F0B9A6; }
