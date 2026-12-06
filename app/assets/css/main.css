@@ -263,6 +263,25 @@
   .btn-pal-ghost:hover { border-color: #8B949E; }
   .link-pal { color: #D57455; text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
   .link-pal:hover { color: #F0B9A6; }
+  /* Written copy of a native-language page (app/pages/[market]/[slug].vue). */
+  .guide { color: #C9D1D9; font-size: 1.0625rem; line-height: 1.75; overflow-wrap: anywhere; }
+  .guide p { margin: 0 0 1rem; }
+  .guide > :last-child { margin-bottom: 0; }
+  .guide ul, .guide ol { margin: 0 0 1rem; padding-inline-start: 1.35rem; }
+  .guide ul { list-style: disc; }
+  .guide ol { list-style: decimal; }
+  .guide li { margin: 0.45rem 0; }
+  .guide li::marker { color: #D57455; font-weight: 600; }
+  .guide strong { color: #E6EDF3; font-weight: 600; }
+  .guide a { color: #D57455; text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+  .guide a:hover { color: #F0B9A6; }
+  .guide code { font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: 0.9em; padding: 0.1em 0.4em; border-radius: 6px; background: #21262D; color: #E6EDF3; }
+  .guide pre { margin: 0 0 1rem; padding: 0.9rem 1rem; border: 1px solid #30363D; border-radius: 10px; background: #161B22; overflow-x: auto; font-size: 0.9rem; line-height: 1.6; }
+  .guide pre code { padding: 0; background: none; font-size: inherit; overflow-wrap: normal; }
+  /* Bengali stacks marks above and below the line: headings need more room. */
+  .native:lang(bn) { --bn-font: "IBM Plex Sans", "Nirmala UI", "Kohinoor Bangla", "Noto Sans Bengali", sans-serif; font-family: var(--bn-font); }
+  .native:lang(bn) .h-hero, .native:lang(bn) .h-title, .native:lang(bn) summary { font-family: var(--bn-font); line-height: 1.4; letter-spacing: normal; }
+  .native:lang(bn) .guide, .native:lang(bn) .lead { line-height: 1.9; }
   .doc { max-width: 46rem; }
   .doc h1 { @apply font-mono font-bold tracking-tight; font-size: clamp(1.6rem, 3.4vw, 2.3rem); line-height: 1.15; }
   .doc h2 { @apply font-mono font-semibold; font-size: 1.2rem; margin-top: 2.25rem; color: #E6EDF3; }

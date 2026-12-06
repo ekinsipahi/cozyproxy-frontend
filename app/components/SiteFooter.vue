@@ -1,8 +1,11 @@
 <script setup lang="ts">
 /** Public footer: the wordmark, one line about the service, and the links that exist. */
+import { INTL_MARKETS } from '~/data/intl-markets'
 import { FACTS, SITE } from '~/data/site'
 
 const year = new Date().getFullYear()
+// Each language's starting page. The page texts are not imported here.
+const languages = INTL_MARKETS.map(m => ({ code: m.code, lang: m.hreflang, name: m.nativeName, to: `/${m.code}/${m.home}` }))
 const links = [
   { to: '/#uses', label: 'What it is for' },
   { to: '/#how', label: 'How it works' },
@@ -28,6 +31,12 @@ const links = [
         <NuxtLink v-for="l in links" :key="l.to" :to="l.to" class="text-[15px] text-pal-soft transition hover:text-pal-coral">{{ l.label }}</NuxtLink>
       </nav>
     </div>
+    <nav class="border-t border-pal-line" aria-label="Languages">
+      <div class="container-x flex flex-wrap items-center gap-x-5 gap-y-2 py-5">
+        <span class="text-sm font-semibold text-pal-muted">Languages</span>
+        <NuxtLink v-for="l in languages" :key="l.code" :to="l.to" :lang="l.lang" class="py-1 text-[15px] text-pal-soft transition hover:text-pal-coral">{{ l.name }}</NuxtLink>
+      </div>
+    </nav>
     <div class="border-t border-pal-line">
       <div class="container-x flex flex-wrap items-center justify-between gap-3 py-5 text-sm text-pal-muted">
         <span>© {{ year }} {{ SITE.name }}</span>

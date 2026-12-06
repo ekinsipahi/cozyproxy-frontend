@@ -9,6 +9,7 @@
 import { COINS, DEV_FACTS, FACTS, HOME_FAQS, POOLS, PRICING_POINTS, STEPS, USES, usd } from '~/data/site'
 
 const { floor } = usePricing()
+await useIntlAlternates('home')
 
 useSeoMeta({
   title: 'ProxyPal: Proxies Made Simple, Appear in Any Country',

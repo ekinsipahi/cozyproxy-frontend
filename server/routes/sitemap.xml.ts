@@ -15,7 +15,7 @@ export default defineEventHandler((event) => {
   const base = (process.env.NUXT_PUBLIC_SITE_URL || 'https://proxypal.com').replace(/\/$/, '')
   const pages: Array<[string, string]> = [
     ...PAGES,
-    ...INTL_PAGES.map(p => [`/${p.market}/${p.slug}`, '2026-12-05'] as [string, string]),
+    ...INTL_PAGES.map(p => [`/${p.market}/${p.slug}`, '2026-12-06'] as [string, string]),
   ]
   const urls = pages
     .map(([path, changed]) => `  <url><loc>${base}${path}</loc><lastmod>${changed}</lastmod></url>`)
