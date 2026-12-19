@@ -49,6 +49,8 @@ export const API = {
     proxyList: (id: string) => `/proxies/accounts/${id}/proxy-list/`,
     usage: (id: string) => `/proxies/accounts/${id}/usage/`,
     test: (id: string) => `/proxies/accounts/${id}/test/`,
+    // A line still being set up: ask the backend to try the network again now.
+    retry: (id: string) => `/proxies/accounts/${id}/retry/`,
     enable: '/proxies/enable/',
     countries: '/proxies/countries/',
     regions: '/proxies/regions/',

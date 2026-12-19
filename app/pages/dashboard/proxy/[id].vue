@@ -26,12 +26,51 @@ interface Account {
   used_gb: string
   remaining_gb: string
   status: string
+  // Why the line is not usable right now: 'retrying' (being set up, the backend
+  // keeps trying), 'manual' (being set up by hand), 'refilling' (a refill is
+  // being retried) or ''.
+  pending_state?: '' | 'retrying' | 'manual' | 'refilling'
 }
 interface Country { name: string; code: string }
 
 const { data: account, status: accStatus } = useCachedData<Account>(`acc-${id}`, () =>
   api.get<Account>(API.proxies.detail(id)),
 )
+
+// A line that is not ready yet (still being set up, or waiting for a refill)
+// must come alive in front of the customer without a reload: while it waits,
+// ask the backend every few seconds. For a line being set up that call also
+// makes the backend try the network again right away, instead of at its next
+// scheduled run. A failed round changes nothing on screen; the next one tries again.
+// Every 8 s for the first two minutes, then every 30 s: a line set up by hand
+// can wait much longer than one the network is slow to open.
+const WAIT_POLL_MS = 8000
+const WAIT_POLL_SLOW_MS = 30000
+let waitRounds = 0
+let waitTimer: ReturnType<typeof setTimeout> | null = null
+const waitApp = useNuxtApp()   // taken here: not available after an await
+const lineWaiting = (a?: Account | null) => !!a && (a.status === 'provisioning' || a.pending_state === 'refilling')
+async function pollWaitingLine() {
+  waitTimer = null
+  const a = account.value
+  if (!lineWaiting(a)) return
+  try {
+    const fresh = a!.pending_state === 'retrying'
+      ? await api.post<Account>(API.proxies.retry(id), {})
+      : await api.get<Account>(API.proxies.detail(id))
+    if (fresh?.id) {
+      account.value = fresh
+      waitApp.payload.data[`acc-${id}`] = fresh
+    }
+  } catch { /* offline or rate limited: keep what is on screen */ }
+  scheduleWaitPoll()
+}
+function scheduleWaitPoll() {
+  if (!import.meta.client || waitTimer || !lineWaiting(account.value)) return
+  waitTimer = setTimeout(pollWaitingLine, waitRounds++ < 15 ? WAIT_POLL_MS : WAIT_POLL_SLOW_MS)
+}
+watch(account, scheduleWaitPoll, { immediate: true })
+onBeforeUnmount(() => { if (waitTimer) clearTimeout(waitTimer) })
 
 useSeoMeta({ title: () => `${t('builder.title')} — ${t('brand')}` })
 
@@ -385,7 +424,9 @@ async function testProxy() {
     })
     testResult.value = r.ip
   } catch (e: any) {
-    testError.value = e?.data?.detail || t('builder.testFail')
+    // 502 = the backend already tried three times; its English text says the same.
+    const gaveUp = [e?.statusCode, e?.status, e?.response?.status].includes(502)
+    testError.value = gaveUp ? t('builder.testFailRetry') : (e?.data?.detail || t('builder.testFail'))
   } finally {
     testing.value = false
   }
@@ -486,10 +527,22 @@ function downloadList() {
     </div>
 
     <!-- Being set up (manual fulfilment) -->
-    <div v-if="account.status === 'provisioning'" class="mt-8 card text-center">
+    <div v-if="account.status === 'provisioning'" class="mt-8 card text-center" role="status" aria-live="polite">
       <div class="text-4xl">⏳</div>
-      <h2 class="mt-3 text-lg font-bold text-fg">{{ t('builder.settingUpTitle') }}</h2>
-      <p class="mx-auto mt-2 max-w-md text-sm text-muted">{{ t('builder.settingUpBody') }}</p>
+      <template v-if="account.pending_state === 'retrying'">
+        <h2 class="mt-3 text-lg font-bold text-fg">{{ t('builder.retryingTitle') }}</h2>
+        <p class="mx-auto mt-2 max-w-md text-sm text-muted">{{ t('builder.retryingBody') }}</p>
+        <p class="mx-auto mt-3 max-w-md text-xs text-muted">{{ t('builder.retryingAuto') }}</p>
+      </template>
+      <template v-else>
+        <h2 class="mt-3 text-lg font-bold text-fg">{{ t('builder.settingUpTitle') }}</h2>
+        <p class="mx-auto mt-2 max-w-md text-sm text-muted">{{ t('builder.settingUpBody') }}</p>
+      </template>
+    </div>
+
+    <!-- Ran dry although the customer has balance: a refill is being retried -->
+    <div v-if="account.pending_state === 'refilling'" class="mt-6 rounded-xl border border-amber-500/30 bg-amber-500/10 px-4 py-3 text-sm text-fg" role="status" aria-live="polite">
+      <strong>{{ t('builder.refillingTitle') }}</strong> {{ t('builder.refillingBody') }}
     </div>
 
     <div v-if="account.status !== 'provisioning'" class="mt-8 grid gap-6 lg:grid-cols-3">

@@ -9,7 +9,7 @@ const api = useApi()
 
 useSeoMeta({ title: () => `${t('panel.myProxies')} — ${t('brand')}` })
 
-interface ProxyAccount { id: string; name: string; proxy_type: string; allocated_gb: string; used_gb: string; remaining_gb: string; status: string }
+interface ProxyAccount { id: string; name: string; proxy_type: string; allocated_gb: string; used_gb: string; remaining_gb: string; status: string; pending_state?: string }
 interface SavedList { id: string; proxy_account: string; name: string; folder: string; count: number; country: string; region: string; city: string; session_mode: string; proxies_list: string[]; created_at: string }
 
 const { data: accounts, refresh: refreshAccounts, status: accStatus } = useCachedData<ProxyAccount[]>('my-proxies', () => api.get<ProxyAccount[]>(API.proxies.accounts))
@@ -95,8 +95,8 @@ async function del(l: SavedList) {
       <div v-for="a in accounts || []" :key="a.id" class="card">
         <div class="flex items-center justify-between">
           <span class="flex items-center gap-2 font-semibold text-fg"><span>{{ ICON[a.proxy_type] || '🌐' }}</span> {{ a.name || a.proxy_type }}</span>
-          <span class="rounded-full px-3 py-1 text-xs" :class="a.status === 'provisioning' ? 'bg-amber-500/10 text-amber-500' : 'bg-brand/10 text-brand'">
-            {{ a.status === 'provisioning' ? t('builder.provisioning') : a.status }}
+          <span class="rounded-full px-3 py-1 text-xs" :class="a.status === 'provisioning' || a.pending_state === 'refilling' ? 'bg-amber-500/10 text-amber-500' : 'bg-brand/10 text-brand'">
+            {{ a.status === 'provisioning' ? t('builder.provisioning') : a.pending_state === 'refilling' ? t('builder.refilling') : a.status }}
           </span>
         </div>
         <div class="mt-1 text-xs text-muted capitalize">{{ a.proxy_type }}</div>
