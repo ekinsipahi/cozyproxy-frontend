@@ -120,8 +120,7 @@ and nothing else happens.
 1. Search Console: a "Domain" property (one TXT record in Cloudflare). Hand in `https://proxypal.com/sitemap.xml`, then
    request indexing for `/`, `/proxy-settings`, `/change-ip-address` and `/pricing`.
 2. Bing Webmaster Tools: import the property from Search Console. Then tell Bing about the pages once:
-   `python3 seo-audits/indexnow.py proxypal --gonder`. The key file is in `public/`; the script needs one more entry in
-   its `OPEN_LIST`: `"proxypal": ["sitemap-pages.xml"]`.
+   `python3 seo-audits/indexnow.py proxypal --gonder`. The key file is in `public/`, and the script already knows the shop.
 3. Google Analytics: a property of its own, not a stream inside another shop's property. In the web data stream, under
    Enhanced measurement, Page views, advanced settings, switch off "Page changes based on browser history events": the
    site reports every change of page itself, and Google would count each of them a second time. With the id in
