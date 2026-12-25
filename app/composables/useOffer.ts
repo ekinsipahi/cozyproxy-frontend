@@ -8,10 +8,15 @@
  * Client-only, kept in localStorage for 30 days. The LAST ad visit wins: a new
  * visit that carries campaign tags or an offer replaces what was stored; a plain
  * visit never erases it. Storage can be blocked (private mode), so every access
- * is guarded and the site works the same without it — the offer page also puts
- * its code on the register link as a fallback.
+ * is guarded and the site works the same without it.
+ *
+ * A click id measures advertising, and the note at the foot of the window asks about
+ * Google Analytics only (useVisitCount.ts). So click ids are kept and sent only for
+ * visits that need no question and were not opted out. The offer works either way.
  */
-const KEY = 'ips_offer_v1'
+import { SITE } from '~/data/site'
+
+const KEY = `${SITE.slug}-offer`
 const TTL_MS = 30 * 24 * 60 * 60 * 1000
 
 const TEXT_KEYS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content'] as const
@@ -92,6 +97,12 @@ function write(data: Stored) {
 }
 
 export function useOffer() {
+  const { counted, asks } = useVisitCount()
+  function withoutClickIds(from: Attribution): Attribution {
+    if (counted.value && !asks.value) return from
+    return Object.fromEntries(Object.entries(from).filter(([key]) => !(CLICK_KEYS as readonly string[]).includes(key)))
+  }
+
   /**
    * Record this page view. `offer` is set only by an offer landing page; any
    * other page records just the campaign tags, and only when the URL has some.
@@ -109,7 +120,7 @@ export function useOffer() {
       const host = document.referrer ? new URL(document.referrer).hostname.toLowerCase() : ''
       if (host && host !== window.location.hostname && /^[a-z0-9.-]{1,100}$/.test(host)) attribution.referrer = host
     } catch { /* unparsable referrer: skip */ }
-    write({ offer: opts.offer || prev?.offer || '', attribution, at: Date.now() })
+    write({ offer: opts.offer || prev?.offer || '', attribution: withoutClickIds(attribution), at: Date.now() })
   }
 
   /** What a sign-up request should carry: `{ offer?, attribution? }`. */
@@ -118,7 +129,8 @@ export function useOffer() {
     const offer = stored?.offer || cleanOfferCode(queryOffer)
     const out: { offer?: string; attribution?: Attribution } = {}
     if (offer) out.offer = offer
-    if (stored && Object.keys(stored.attribution).length) out.attribution = stored.attribution
+    const attribution = withoutClickIds(stored?.attribution || {})
+    if (Object.keys(attribution).length) out.attribution = attribution
     return out
   }
 

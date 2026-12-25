@@ -82,5 +82,9 @@ export function useCachedData<T>(
     })
   }
 
-  return res
+  // The server never asks the API, so its page used to arrive "idle" and empty: for a moment it said
+  // "no tickets yet" or showed zeros, and the browser, already loading, drew something else over it.
+  // Nothing on hand and nothing asked yet is the same as loading, on both sides.
+  const status = computed(() => (res.status.value === 'idle' && res.data.value == null ? 'pending' : res.status.value))
+  return { ...res, status }
 }

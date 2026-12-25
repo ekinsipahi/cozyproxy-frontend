@@ -5,7 +5,8 @@ definePageMeta({ layout: 'reseller', middleware: ['auth', 'reseller'] })
 
 const { t } = useI18n()
 const api = useApi()
-const { summary, load } = useResellerStatus()
+const { load } = useResellerStatus()
+const summary = useShownReseller()
 
 useSeoMeta({ title: () => `${t('reseller.navSubusers')} — ${t('brand')}` })
 

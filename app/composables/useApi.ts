@@ -1,5 +1,5 @@
 import type { NitroFetchOptions } from 'nitropack'
-import { API } from '~/config/api'
+import { API, API_BASE } from '~/config/api'
 
 // One in-flight refresh shared by every 401 that lands at once, so a burst of
 // parallel calls doesn't fire N refreshes. Client-only: on the server this module
@@ -16,11 +16,10 @@ let refreshing: Promise<string | null> | null = null
  * kick people out mid-session.
  */
 export function useApi() {
-  const config = useRuntimeConfig()
   // useState is updated synchronously on login; cookie is the reload fallback.
-  const token = useState<string | null>('ps_token')
-  const accessCookie = useCookie<string | null>('ps_access', { maxAge: 60 * 60 })
-  const refreshCookie = useCookie<string | null>('ps_refresh', { maxAge: 60 * 60 * 24 * 30 })
+  const token = useState<string | null>('pal_token')
+  const accessCookie = useCookie<string | null>('pal_access', { maxAge: 60 * 60 })
+  const refreshCookie = useCookie<string | null>('pal_refresh', { maxAge: 60 * 60 * 24 * 30 })
   // Shared with the auth store: clearing it on a dead refresh token is what
   // flips isAuthenticated to false (it also counts a cached user as signed in).
   const user = useState<any>('auth_user')
@@ -29,7 +28,7 @@ export function useApi() {
     if (!refreshCookie.value) return null
     try {
       const data = await $fetch<{ access?: string }>(API.auth.refresh, {
-        baseURL: config.public.apiBase,
+        baseURL: API_BASE,
         method: 'POST',
         body: { refresh: refreshCookie.value },
       })
@@ -67,7 +66,7 @@ export function useApi() {
     }
     try {
       return await $fetch<T>(path, {
-        baseURL: config.public.apiBase,
+        baseURL: API_BASE,
         ...opts,
         headers,
       })

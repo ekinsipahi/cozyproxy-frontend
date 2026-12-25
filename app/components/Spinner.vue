@@ -10,7 +10,7 @@ withDefaults(defineProps<{ size?: number; label?: string; pad?: boolean }>(), {
 <template>
   <div class="flex flex-col items-center justify-center gap-3 text-muted" :class="pad ? 'py-12' : ''">
     <span
-      class="ps-spinner"
+      class="pal-spinner"
       :style="{ width: size + 'px', height: size + 'px', borderWidth: Math.max(2, Math.round(size / 10)) + 'px' }"
     />
     <span v-if="label" class="text-sm">{{ label }}</span>
@@ -18,15 +18,15 @@ withDefaults(defineProps<{ size?: number; label?: string; pad?: boolean }>(), {
 </template>
 
 <style scoped>
-.ps-spinner {
+.pal-spinner {
   display: inline-block;
   border-radius: 50%;
   border-style: solid;
   border-color: rgb(var(--c-line));
-  border-top-color: #FFB000; /* brand */
-  animation: ps-spin 0.7s linear infinite;
+  border-top-color: #D57455; /* brand */
+  animation: pal-spin 0.7s linear infinite;
 }
-@keyframes ps-spin {
+@keyframes pal-spin {
   to { transform: rotate(360deg); }
 }
 </style>

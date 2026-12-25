@@ -5,7 +5,7 @@
 @tailwind utilities;
 
 @layer base {
-  /* Light (dashboard only; the public site is always the dark console): the
+  /* Light (dashboard only; the public pages look the same in both themes): the
      coral is burnt down so links and labels keep their contrast. Declared first: `.dark` below has the same
      specificity and must win when the class is on <html>. */
   :root {
@@ -16,13 +16,13 @@
     --c-muted: 89 99 110;
     --c-soft: 53 60 68;
     --c-line: 209 217 224;
-    --c-brand: 180 83 47;
+    --c-brand: 168 72 42;
     --c-on-brand: 255 255 255;
     --shadow-card: 0 1px 2px rgb(31 35 40 / 0.05), 0 1px 3px rgb(31 35 40 / 0.07);
     --shadow-card-hover: 0 4px 10px rgb(31 35 40 / 0.07), 0 12px 32px rgb(31 35 40 / 0.11);
   }
 
-  /* Dark (the default): the blue-black of a code editor, coral for the prompt. */
+  /* Dark (the default): the blue-black of the public pages, coral for the accent. */
   .dark {
     --c-bg: 13 17 23;
     --c-surface: 22 27 34;
@@ -31,11 +31,18 @@
     --c-muted: 139 148 158;
     --c-soft: 201 209 217;
     --c-line: 48 54 61;
-    --c-brand: 213 116 85;
+    --c-brand: 217 121 90;
     --c-on-brand: 13 17 23;
     --shadow-card: 0 1px 2px rgb(0 0 0 / 0.35);
     --shadow-card-hover: 0 8px 24px rgb(0 0 0 / 0.5), 0 0 24px rgb(213 116 85 / 0.05);
   }
+
+  /* The signal words of the panels (credit, refused, answered…) carry pale tones that are made for the
+     dark scheme. On white each of them gets the dark tone of its own colour. */
+  html:not(.dark) :is(.text-emerald-400, .text-emerald-500, .text-emerald-600, .text-green-400, .text-accent) { color: #047857; }
+  html:not(.dark) :is(.text-amber-400, .text-amber-500) { color: #92400E; }
+  html:not(.dark) .text-red-400 { color: #B91C1C; }
+  html:not(.dark) .text-rose-400 { color: #BE123C; }
 
   html {
     scroll-behavior: smooth;
@@ -52,6 +59,12 @@
 
   h1, h2, h3, h4 {
     letter-spacing: -0.02em;
+  }
+
+  /* A grid column is as wide as its longest code line unless it is told that it may shrink: that
+     made whole panel pages wider than a phone. No weight of its own, so every min-w-... class wins. */
+  :where(.grid > *) {
+    min-width: 0;
   }
 
   ::selection {
@@ -112,18 +125,6 @@
     transform: translateY(-2px);
     box-shadow: var(--shadow-card-hover);
   }
-  .card-featured {
-    position: relative;
-    border: 1px solid rgb(var(--c-brand));
-    background-color: rgb(var(--c-surface));
-    box-shadow: 0 10px 40px -16px rgb(213 116 85 / 0.3);
-  }
-  .glass {
-    border: 1px solid rgb(255 255 255 / 0.12);
-    background: rgb(255 255 255 / 0.06);
-    backdrop-filter: blur(14px);
-    -webkit-backdrop-filter: blur(14px);
-  }
   .input {
     @apply w-full rounded-lg px-3.5 py-2.5 text-sm outline-none transition;
     border: 1px solid rgb(var(--c-line));
@@ -158,6 +159,9 @@
     background: rgb(245 158 11 / 0.10);
   }
 
+  html:not(.dark) .badge-success { color: #047857; }
+  html:not(.dark) .badge-gold { color: #92400E; }
+
   /* Headline accent (dashboard figures). */
   .gradient-text {
     background-image: linear-gradient(100deg, #E89A80 10%, #D57455 55%, #E89A80 90%);
@@ -167,102 +171,21 @@
     color: transparent;
     animation: gradient-x 6s linear infinite;
   }
-
-  /* Checkmark feature list */
-  .tick-list li {
-    display: flex;
-    align-items: flex-start;
-    gap: 0.625rem;
-    font-size: 0.875rem;
-    color: rgb(var(--c-muted));
-  }
-  .tick-list li::before {
-    content: "✓";
-    margin-top: 1px;
-    flex-shrink: 0;
-    font-weight: 700;
-    font-size: 0.8rem;
-    color: #34d399;
+  html:not(.dark) .gradient-text {
+    background-image: linear-gradient(100deg, #A8482A 10%, #C4623F 55%, #A8482A 90%);
   }
 
-  /* Legal and long-form pages */
-  .article-body {
-    line-height: 1.8;
-    font-size: 1.02rem;
-    color: rgb(var(--c-fg));
-  }
-  .article-body > p:first-of-type { font-size: 1.12rem; line-height: 1.7; color: rgb(var(--c-fg)); }
-  .article-body p { margin: 1.2rem 0; color: rgb(var(--c-muted)); }
-  .article-body h2 {
-    margin: 2.75rem 0 1rem; font-family: "Martian Mono", ui-monospace, monospace; font-size: 1.25rem; font-weight: 800;
-    letter-spacing: -0.05em; color: rgb(var(--c-fg)); scroll-margin-top: 5rem;
-  }
-  .article-body h3 { margin: 2rem 0 0.6rem; font-size: 1.12rem; font-weight: 700; color: rgb(var(--c-fg)); }
-  .article-body ul, .article-body ol { margin: 1.2rem 0; padding-left: 1.4rem; color: rgb(var(--c-muted)); }
-  .article-body ul { list-style: disc; }
-  .article-body ol { list-style: decimal; }
-  .article-body li { margin: 0.5rem 0; padding-left: 0.25rem; }
-  .article-body li::marker { color: rgb(var(--c-brand)); font-weight: 700; }
-  .article-body strong { color: rgb(var(--c-fg)); font-weight: 700; }
-  .article-body em { color: rgb(var(--c-fg)); }
-  .article-body a { color: rgb(var(--c-brand)); text-decoration: underline; text-underline-offset: 2px; }
-  .article-body a:hover { opacity: 0.82; }
-  .article-body blockquote {
-    margin: 1.6rem 0; padding: 0.35rem 1.25rem;
-    border-left: 3px solid rgb(var(--c-brand)); color: rgb(var(--c-fg)); font-style: italic;
-  }
-  .article-body code {
-    font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.88em;
-    background: rgb(var(--c-surface-2)); padding: 0.15em 0.4em;
-    border-radius: 0.35rem; color: rgb(var(--c-fg));
-  }
-  .article-body pre {
-    margin: 1.6rem 0; padding: 1.1rem 1.25rem; overflow-x: auto;
-    background: rgb(var(--c-surface-2)); border: 1px solid rgb(var(--c-line)); border-radius: 0.6rem;
-    font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.9rem;
-    line-height: 1.6; color: rgb(var(--c-fg));
-  }
-  .article-body pre code { background: none; padding: 0; font-size: inherit; }
-  .article-body hr { margin: 2.75rem 0; border: 0; border-top: 1px solid rgb(var(--c-line)); }
-
-
-  /* ── The public site: dark, calm and plain-spoken ──────────────────────
-     Written for people who have never used a proxy: sentence headings in the
-     sans face, rounded cards, pill choices. The monospace face is kept for
-     the few technical bits (.box, .cmd). */
+  /* The native-language pages (app/pages/[market]/[slug].vue), always dark. They are not
+     served until a language is launched (data/launched-markets.ts). The English pages have
+     a stylesheet of their own: post.css. */
   .console { background: #0D1117; color: #E6EDF3; }
   .h-hero { @apply font-sans font-bold tracking-tight; font-size: clamp(2rem, 4.4vw, 3.3rem); line-height: 1.1; color: #E6EDF3; text-wrap: balance; }
   .h-title { @apply font-sans font-bold tracking-tight; font-size: clamp(1.5rem, 2.6vw, 2.1rem); line-height: 1.2; color: #E6EDF3; text-wrap: balance; }
   .eyebrow-pal { @apply font-sans text-[15px] font-semibold; color: #D57455; }
-  .h-prompt { @apply font-mono font-semibold tracking-tight; font-size: clamp(1.25rem, 2.2vw, 1.65rem); line-height: 1.25; color: #E6EDF3; text-wrap: balance; }
-  .h-prompt::before { content: "$ "; color: #D57455; }
   .lead { font-size: 1.125rem; line-height: 1.65; color: #C9D1D9; max-width: 60ch; }
-  .dim { color: #8B949E; }
-  .box { border: 1px solid #30363D; border-radius: 10px; background: #161B22; }
   .card-pal { border: 1px solid #30363D; border-radius: 16px; background: #161B22; }
-  .pick { @apply inline-flex items-center gap-2 rounded-full font-sans text-[15px] font-medium transition; padding: 0.5rem 0.95rem; border: 1px solid #30363D; background: #0D1117; color: #C9D1D9; }
-  .pick:hover { border-color: #8B949E; }
-  .pick[aria-pressed="true"] { border-color: #D57455; background: rgb(213 116 85 / 0.16); color: #FFFFFF; }
-  .pick-code { @apply font-mono text-[11px] font-semibold; padding: 0.1rem 0.35rem; border-radius: 4px; background: #21262D; color: #8B949E; }
-  .pick[aria-pressed="true"] .pick-code { background: #D57455; color: #0D1117; }
-  .pay-chip { @apply inline-flex items-center gap-2 rounded-full font-sans text-sm; padding: 0.4rem 0.8rem; border: 1px solid #30363D; background: #0D1117; color: #C9D1D9; }
-  .tick { @apply shrink-0 font-bold; color: #3FB950; }
-  .step-num { @apply inline-flex h-10 w-10 items-center justify-center rounded-full font-sans text-lg font-bold; background: #D57455; color: #0D1117; }
-  .box-head { @apply flex items-center justify-between gap-3 font-mono text-xs; padding: 0.6rem 0.9rem; border-bottom: 1px solid #30363D; color: #8B949E; }
-  .chip { @apply inline-flex items-center gap-2 rounded-md font-mono text-[13px] font-medium transition; padding: 0.4rem 0.7rem; border: 1px solid #30363D; background: #0D1117; color: #C9D1D9; }
-  .chip:hover { border-color: #8B949E; }
-  .chip[aria-pressed="true"] { border-color: #D57455; color: #F0B9A6; background: rgb(213 116 85 / 0.12); }
-  .cmd { @apply font-mono text-[13px] leading-relaxed; padding: 0.85rem 0.95rem; overflow-x: auto; white-space: pre; color: #E6EDF3; }
-  .cmd .k { color: #D57455; }
-  .cmd .s { color: #A5D6FF; }
-  .cmd .c { color: #8B949E; }
-  .cmd .g { color: #3FB950; }
   .btn-pal { @apply inline-flex items-center justify-center gap-2 rounded-xl font-sans text-base font-semibold transition; padding: 0.8rem 1.35rem; background: #D57455; color: #0D1117; }
   .btn-pal:hover { background: #E08A6E; }
-  .btn-pal-ghost { @apply inline-flex items-center justify-center gap-2 rounded-xl font-sans text-base font-semibold transition; padding: 0.8rem 1.35rem; border: 1px solid #30363D; color: #E6EDF3; background: #161B22; }
-  .btn-pal-ghost:hover { border-color: #8B949E; }
-  .link-pal { color: #D57455; text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
-  .link-pal:hover { color: #F0B9A6; }
   /* Written copy of a native-language page (app/pages/[market]/[slug].vue). */
   .guide { color: #C9D1D9; font-size: 1.0625rem; line-height: 1.75; overflow-wrap: anywhere; }
   .guide p { margin: 0 0 1rem; }
@@ -282,23 +205,6 @@
   .native:lang(bn) { --bn-font: "IBM Plex Sans", "Nirmala UI", "Kohinoor Bangla", "Noto Sans Bengali", sans-serif; font-family: var(--bn-font); }
   .native:lang(bn) .h-hero, .native:lang(bn) .h-title, .native:lang(bn) summary { font-family: var(--bn-font); line-height: 1.4; letter-spacing: normal; }
   .native:lang(bn) .guide, .native:lang(bn) .lead { line-height: 1.9; }
-  .doc { max-width: 46rem; }
-  .doc h1 { @apply font-mono font-bold tracking-tight; font-size: clamp(1.6rem, 3.4vw, 2.3rem); line-height: 1.15; }
-  .doc h2 { @apply font-mono font-semibold; font-size: 1.2rem; margin-top: 2.25rem; color: #E6EDF3; }
-  .doc h2::before { content: "## "; color: #D57455; }
-  .doc p, .doc li { color: #C9D1D9; line-height: 1.7; margin-top: 0.8rem; }
-  .doc ul { list-style: none; padding: 0; }
-  .doc ul > li { padding-left: 1.4rem; position: relative; }
-  .doc ul > li::before { content: "-"; position: absolute; left: 0.25rem; color: #D57455; font-family: "IBM Plex Mono", monospace; }
-  .doc a { color: #D57455; text-decoration: underline; text-underline-offset: 3px; }
-  .doc strong { color: #E6EDF3; font-weight: 600; }
-
-  .reveal { transition: opacity 0.6s ease, transform 0.6s ease; }
-  html.reveal-on .reveal { opacity: 0; transform: translateY(16px); }
-  html.reveal-on .reveal.reveal-in { opacity: 1; transform: none; }
-  .reveal-delay-1 { transition-delay: 0.08s; }
-  .reveal-delay-2 { transition-delay: 0.16s; }
-  .reveal-delay-3 { transition-delay: 0.24s; }
 
   /* Skeleton shimmer */
   .shimmer {
@@ -307,16 +213,11 @@
     animation: shimmer 1.6s linear infinite;
   }
 
-  /* Terminal cursor */
-  .cursor-blink { animation: blink 1.1s steps(1) infinite; }
-
   @media (prefers-reduced-motion: reduce) {
-    html.reveal-on .reveal,
-    html.reveal-on .reveal.reveal-in { opacity: 1; transform: none; transition: none; }
-    .gradient-text, .cursor-blink { animation: none; }
+    .gradient-text { animation: none; }
   }
 
-  /* Page transition — kept short so navigation feels instant. */
+  /* Page transition, kept short so navigation feels instant. */
   .page-enter-active, .page-leave-active { transition: opacity 0.13s ease, transform 0.13s ease; }
   .page-enter-from { opacity: 0; transform: translateY(5px); }
   .page-leave-to { opacity: 0; transform: translateY(-5px); }
@@ -329,8 +230,4 @@
 @keyframes shimmer {
   0% { background-position: 200% 0; }
   100% { background-position: -200% 0; }
-}
-@keyframes blink {
-  0%, 55% { opacity: 1; }
-  56%, 100% { opacity: 0; }
 }

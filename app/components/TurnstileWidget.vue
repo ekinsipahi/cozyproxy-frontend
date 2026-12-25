@@ -10,8 +10,8 @@
 const emit = defineEmits<{ 'update:modelValue': [value: string] }>()
 defineProps<{ modelValue?: string }>()
 
-const config = useRuntimeConfig()
-const siteKey = config.public.turnstileSiteKey as string
+const { data: signin } = useSignin()
+const siteKey = computed(() => signin.value?.turnstileSiteKey || '')
 const el = ref<HTMLElement | null>(null)
 let widgetId: string | null = null
 
@@ -37,7 +37,7 @@ function loadScript(): Promise<void> {
 }
 
 async function renderWidget() {
-  if (!siteKey || !el.value) return
+  if (!siteKey.value || !el.value) return
   try {
     await loadScript()
   } catch {
@@ -46,8 +46,11 @@ async function renderWidget() {
   const ts = (window as any).turnstile
   if (!ts || !el.value) return
   widgetId = ts.render(el.value, {
-    sitekey: siteKey,
-    theme: 'auto',
+    sitekey: siteKey.value,
+    // it stands on the white card of the sign-in pages, in both themes
+    theme: 'light',
+    // the ordinary box is 300 px wide and would stick out of the card on a small phone
+    size: el.value.clientWidth < 300 ? 'compact' : 'normal',
     callback: (token: string) => emit('update:modelValue', token),
     'expired-callback': () => emit('update:modelValue', ''),
     'error-callback': () => emit('update:modelValue', ''),
@@ -63,6 +66,8 @@ function reset() {
 }
 
 onMounted(renderWidget)
+// The key normally comes with the page; if it lands later, draw the widget then.
+watch(siteKey, (key) => { if (key && widgetId === null) nextTick(renderWidget) })
 onBeforeUnmount(() => {
   const ts = (window as any).turnstile
   if (ts && widgetId !== null) {

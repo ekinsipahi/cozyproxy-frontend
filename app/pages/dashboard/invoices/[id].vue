@@ -5,13 +5,12 @@
  * refund. "Print / Save as PDF" uses the browser's print dialog; the print
  * stylesheet below hides the dashboard around the receipt.
  */
-import { OPERATOR } from '~/data/operator'
-
 definePageMeta({ layout: 'dashboard', middleware: 'auth' })
 
 const { t, locale } = useI18n()
 const route = useRoute()
 const { data, status } = useReceipts()
+const { data: operator } = useOperator()
 
 const receipt = computed(() => (data.value?.receipts || []).find(r => r.id === String(route.params.id)))
 const customer = computed(() => data.value?.customer)
@@ -35,7 +34,7 @@ function printIt() {
   <div>
     <div class="receipt-actions flex flex-wrap items-center justify-between gap-3">
       <NuxtLink to="/dashboard/invoices" class="text-sm text-muted hover:text-fg">← {{ t('invoices.back') }}</NuxtLink>
-      <button v-if="receipt" type="button" class="btn-primary" @click="printIt">🖨 {{ t('invoices.print') }}</button>
+      <button v-if="receipt && operator" type="button" class="btn-primary" @click="printIt">🖨 {{ t('invoices.print') }}</button>
     </div>
 
     <Spinner v-if="status === 'pending' && !data" class="mt-6" :pad="false" />
@@ -60,9 +59,9 @@ function printIt() {
       <div class="grid gap-6 border-b border-line py-5 sm:grid-cols-2">
         <div>
           <div class="text-xs font-semibold uppercase tracking-wide text-muted">{{ t('invoices.seller') }}</div>
-          <div class="mt-1 text-sm text-fg">{{ OPERATOR.name }}</div>
-          <div class="text-sm text-muted">{{ OPERATOR.registry }}</div>
-          <div class="text-sm text-muted">{{ OPERATOR.address }}</div>
+          <div class="mt-1 text-sm text-fg">{{ operator?.name }}</div>
+          <div class="text-sm text-muted">{{ operator?.registry }}</div>
+          <div class="text-sm text-muted">{{ operator?.address }}</div>
         </div>
         <div>
           <div class="text-xs font-semibold uppercase tracking-wide text-muted">{{ t('invoices.buyer') }}</div>

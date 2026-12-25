@@ -13,7 +13,7 @@ const loading = ref(false)
 const done = ref(false)
 const error = ref('')
 
-useSeoMeta({ title: () => `${t('auth.resetTitle')} — ${t('brand')}`, robots: 'noindex, follow' })
+useSeoMeta({ title: () => `${t('auth.resetTitle')} | ${t('brand')}`, robots: 'noindex, follow' })
 
 async function submit() {
   error.value = ''
@@ -30,30 +30,20 @@ async function submit() {
 </script>
 
 <template>
-  <div class="container-x flex justify-center py-24">
-    <div class="card w-full max-w-md">
-      <h1 class="text-2xl font-bold text-fg">{{ t('auth.resetTitle') }}</h1>
-
-      <p v-if="!validLink" class="mt-6 text-sm text-red-400">{{ t('auth.resetInvalid') }}</p>
-
-      <p v-else-if="done" class="mt-6 rounded-xl border border-brand/30 bg-brand/10 p-4 text-sm text-brand">
-        {{ t('auth.resetDone') }}
-      </p>
-
-      <form v-else class="mt-6 space-y-4" @submit.prevent="submit">
-        <div>
-          <label class="text-sm text-muted">{{ t('auth.newPassword') }}</label>
-          <input v-model="password" type="password" required minlength="8" class="mt-1 w-full rounded-xl border border-line bg-bg px-4 py-3 text-fg outline-none focus:border-brand" />
-        </div>
-        <p v-if="error" class="text-sm text-red-400">{{ error }}</p>
-        <button type="submit" :disabled="loading" class="btn-primary w-full disabled:opacity-60">
-          {{ loading ? '…' : t('auth.resetCta') }}
-        </button>
-      </form>
-
-      <p class="mt-5 text-sm text-muted">
-        <NuxtLink :to="localePath('/login')" class="text-brand hover:underline">← {{ t('auth.backToLogin') }}</NuxtLink>
-      </p>
-    </div>
-  </div>
+  <DoorCard :title="t('auth.resetTitle')">
+    <template v-if="!validLink">
+      <p class="pp-err mt-6">{{ t('auth.resetInvalid') }}</p>
+      <NuxtLink :to="localePath('/forgot-password')" class="pp-btn mt-5">{{ t('auth.sendReset') }}</NuxtLink>
+    </template>
+    <p v-else-if="done" class="pp-good mt-6" role="status">{{ t('auth.resetDone') }}</p>
+    <form v-else class="mt-6 grid gap-5" @submit.prevent="submit">
+      <div>
+        <label for="door-password">{{ t('auth.newPassword') }}</label>
+        <input id="door-password" v-model="password" type="password" autocomplete="new-password" minlength="8" required>
+      </div>
+      <p v-if="error" class="pp-err" role="alert">{{ error }}</p>
+      <button type="submit" class="pp-btn" :disabled="loading">{{ loading ? '…' : t('auth.resetCta') }}</button>
+    </form>
+    <p class="mt-6"><NuxtLink :to="localePath('/login')" class="pp-link">{{ t('auth.backToLogin') }}</NuxtLink></p>
+  </DoorCard>
 </template>

@@ -6,7 +6,8 @@ definePageMeta({ layout: 'reseller', middleware: ['auth', 'reseller'] })
 const { t } = useI18n()
 const localePath = useLocalePath()
 const api = useApi()
-const { summary, load } = useResellerStatus()
+const { load } = useResellerStatus()
+const summary = useShownReseller()
 
 useSeoMeta({ title: () => `${t('reseller.navOverview')} — ${t('brand')}` })
 
@@ -26,9 +27,9 @@ const topSpenders = computed(() =>
 )
 
 const stats = computed(() => [
-  { icon: '💳', label: t('reseller.balance'), value: `$${balance.value.toFixed(2)}`, accent: true },
-  { icon: '🏷️', label: t('reseller.rate'), value: `$${summary.value?.rate_per_gb || '—'}/GB`, accent: false },
-  { icon: '👥', label: t('reseller.subusers'), value: String(summary.value?.subuser_count ?? 0), accent: false },
+  { icon: '💳', label: t('reseller.balance'), value: summary.value ? `$${balance.value.toFixed(2)}` : '…', accent: true },
+  { icon: '🏷️', label: t('reseller.rate'), value: summary.value ? `$${summary.value.rate_per_gb || '—'}/GB` : '…', accent: false },
+  { icon: '👥', label: t('reseller.subusers'), value: summary.value ? String(summary.value.subuser_count ?? 0) : '…', accent: false },
   { icon: '📉', label: t('reseller.totalSpent'), value: `$${spent.value.toFixed(2)}`, accent: false },
 ])
 </script>
@@ -40,7 +41,7 @@ const stats = computed(() => [
 
     <div class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
       <div v-for="s in stats" :key="s.label" class="card card-hover relative overflow-hidden">
-        <div v-if="s.accent" class="pointer-events-none absolute inset-0 bg-[radial-gradient(80%_120%_at_100%_0%,rgba(255,176,0,0.10),transparent)]" />
+        <div v-if="s.accent" class="pointer-events-none absolute inset-0 bg-[radial-gradient(80%_120%_at_100%_0%,rgba(213,116,85,0.10),transparent)]" />
         <div class="flex items-center gap-2 text-sm text-muted">
           <span class="flex h-7 w-7 items-center justify-center rounded-lg bg-gradient-to-br from-brand/15 to-accent/15 text-sm">{{ s.icon }}</span>
           {{ s.label }}

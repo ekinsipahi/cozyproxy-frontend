@@ -1,71 +1,41 @@
 <script setup lang="ts">
 /**
- * Full-screen branded interstitial shown while an auth request is in flight and
- * the dashboard loads. A row of blocks forges into a chain (staggered pulse) —
- * on-brand "blockchain" feel — under the logo.
+ * The full-screen wait between "Log in" and the dashboard: a letter on its way
+ * along a dotted line. Shown while the sign-in request is in flight.
  */
 const { state } = useAuthLoading()
 </script>
 
 <template>
   <Transition name="authfade">
-    <div v-if="state.active" class="auth-overlay">
-      <div class="auth-overlay__inner">
-        <LogoMark :size="48" alt="ProxyPal" />
-        <div class="auth-chain" aria-hidden="true">
-          <span v-for="i in 6" :key="i" :style="{ animationDelay: `${i * 0.12}s` }" />
-        </div>
-        <p class="auth-text">{{ state.text || 'Loading…' }}</p>
+    <div v-if="state.active" class="wait" role="status">
+      <LogoMark :size="48" alt="ProxyPal" />
+      <div class="wait__road" aria-hidden="true">
+        <svg class="wait__letter" viewBox="0 0 34 24" width="34" height="24" fill="none">
+          <rect x="1.5" y="1.5" width="31" height="21" rx="3" fill="#F3F6F9" stroke="#D57455" stroke-width="3" stroke-dasharray="5 3" />
+          <path d="M4 5l13 9.5L30 5" stroke="#0D1117" stroke-width="2.4" stroke-linejoin="round" />
+        </svg>
       </div>
+      <p class="wait__text">{{ state.text || 'Loading…' }}</p>
     </div>
   </Transition>
 </template>
 
 <style scoped>
-.auth-overlay {
-  position: fixed;
-  inset: 0;
-  z-index: 10000;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: radial-gradient(60% 60% at 50% 40%, #1A150C, #0E0C09 80%);
+.wait {
+  position: fixed; inset: 0; z-index: 10000;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 24px;
+  background: radial-gradient(60% 60% at 50% 40%, #1C2636, #0D1117 80%);
 }
-.auth-overlay__inner { display: flex; flex-direction: column; align-items: center; gap: 22px; }
-.auth-logo { height: 44px; width: auto; filter: drop-shadow(0 0 20px rgba(255,176,0, 0.35)); }
-/* the forging chain */
-.auth-chain { display: flex; align-items: center; gap: 8px; }
-.auth-chain span {
-  width: 14px;
-  height: 14px;
-  border-radius: 3px;
-  transform: rotate(45deg);
-  background: linear-gradient(135deg, #FFB000, #FF7A1A);
-  box-shadow: 0 0 10px rgba(255,176,0, 0.5);
-  animation: forge 1.1s ease-in-out infinite;
-}
-/* connectors between blocks */
-.auth-chain span:not(:last-child)::after {
-  content: "";
-  position: absolute;
-  width: 8px;
-  height: 2px;
-  right: -8px;
-  top: 50%;
-  background: rgba(255,176,0, 0.35);
-  transform: translateY(-50%) rotate(-45deg);
-}
-.auth-text {
-  color: #D2C9B6;
-  font-size: 14px;
-  font-weight: 600;
-  letter-spacing: 0.02em;
-}
-@keyframes forge {
-  0%, 100% { transform: rotate(45deg) scale(0.7); opacity: 0.35; }
-  50% { transform: rotate(45deg) scale(1.15); opacity: 1; box-shadow: 0 0 16px rgba(255,122,26, 0.7); }
+.wait__road { position: relative; width: 168px; height: 24px; background: radial-gradient(circle, #4A5563 1.6px, transparent 2px) 0 50% / 12px 24px repeat-x; }
+.wait__letter { position: absolute; left: 0; top: 0; animation: post 1.7s cubic-bezier(0.5, 0, 0.4, 1) infinite; }
+.wait__text { color: #C9D1D9; font-size: 15px; font-weight: 600; }
+@keyframes post {
+  0% { transform: translateX(-10px); opacity: 0; }
+  18%, 80% { opacity: 1; }
+  100% { transform: translateX(144px); opacity: 0; }
 }
 .authfade-enter-active, .authfade-leave-active { transition: opacity 0.35s ease; }
 .authfade-enter-from, .authfade-leave-to { opacity: 0; }
-@media (prefers-reduced-motion: reduce) { .auth-chain span { animation: none; opacity: 0.8; } }
+@media (prefers-reduced-motion: reduce) { .wait__letter { left: 67px; animation: none; } }
 </style>

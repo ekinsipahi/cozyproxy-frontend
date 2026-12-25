@@ -1,10 +1,7 @@
 /**
- * Countries for the locations hub and the country pages (pSEO schema).
- * Residential IP counts as reported for the pool (null where not known).
- * `indexed: false` keeps a country page out of search engines and the sitemap
- * until it has its own written content: thousands of templated country pages
- * are what got a sister site demoted. Flip a country to true only together
- * with real copy for it.
+ * Residential IP counts per country, as reported for the pool (null where not
+ * known). Read by the figures of the native-language pages (intl-pages/*-util.ts).
+ * There are no country pages on this site, and none are planned.
  */
 export interface GeoCountry { code: string; name: string; slug: string; region: string; ips: number | null; indexed: boolean }
 
@@ -59,7 +56,6 @@ export const COUNTRIES: GeoCountry[] = [
   { code: 'NZ', name: "New Zealand", slug: 'new-zealand', region: 'Oceania', ips: 62065, indexed: false },
   { code: 'DK', name: "Denmark", slug: 'denmark', region: 'Europe', ips: 60560, indexed: false },
   { code: 'EC', name: "Ecuador", slug: 'ecuador', region: 'South America', ips: 59256, indexed: false },
-  { code: 'IR', name: "Iran", slug: 'iran', region: 'Asia', ips: 56401, indexed: false },
   { code: 'FI', name: "Finland", slug: 'finland', region: 'Europe', ips: 54191, indexed: false },
   { code: 'UY', name: "Uruguay", slug: 'uruguay', region: 'South America', ips: 52768, indexed: false },
   { code: 'IQ', name: "Iraq", slug: 'iraq', region: 'Asia', ips: 51042, indexed: false },

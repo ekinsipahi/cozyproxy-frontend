@@ -43,6 +43,8 @@ function pick(code: string) {
 function onClickOutside(e: MouseEvent) {
   if (root.value && !root.value.contains(e.target as Node)) open.value = false
 }
+// The flags' stylesheet is big and only the panels show flags, so it is loaded here and not in nuxt.config.ts.
+onMounted(() => { import('flag-icons/css/flag-icons.min.css') })
 onMounted(() => document.addEventListener('click', onClickOutside))
 onBeforeUnmount(() => document.removeEventListener('click', onClickOutside))
 </script>

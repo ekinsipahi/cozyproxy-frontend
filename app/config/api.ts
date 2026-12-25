@@ -1,10 +1,15 @@
 /**
  * Single source of truth for backend API paths.
  *
- * The base URL is configured once in nuxt.config (`runtimeConfig.public.apiBase`).
+ * The base URL is set once at build time (NUXT_PUBLIC_API_BASE → `vite.define`
+ * in nuxt.config). It is not in runtimeConfig.public on purpose: Nuxt prints
+ * that object into the HTML of every page.
  * Every endpoint path lives here — if the Django routes change, edit ONLY this
  * file, never the pages/stores.
  */
+declare const __API_BASE__: string
+export const API_BASE: string = __API_BASE__
+
 export const API = {
   auth: {
     register: '/auth/register/',

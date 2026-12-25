@@ -1,9 +1,8 @@
 /**
  * The languages of ProxyPal's native pages and the few interface words a
- * native page needs around its copy. ProxyPal carries the languages none of
- * the owner's other storefronts has (seo-audits/new-sites/DIL-TAKVIMI-2.md):
- * Hungarian, Uzbek (Latin), Bengali, Bulgarian, Azerbaijani and Serbian
- * (Latin). Kept apart from the pages themselves (intl.ts and intl-pages/):
+ * native page needs around its copy: Hungarian, Uzbek (Latin), Bengali,
+ * Bulgarian, Azerbaijani and Serbian (Latin). Which of them are on the site is
+ * decided in launched-markets.ts, not here. Kept apart from the pages themselves (intl.ts and intl-pages/):
  * the footer and the page view import this file, so a visitor's browser never
  * downloads the text of every page in every language. Bengali text uses the
  * visitor's system font (the site's own faces cover Latin and Cyrillic).
@@ -173,7 +172,9 @@ export const INTL_MARKETS: IntlMarket[] = [
 
 /** English page each group maps to (x-default); a group without one has no English twin. */
 export const GROUP_EN: Record<string, string> = {
-  home: '/',
+  'home': '/',
+  'setup': '/proxy-settings',
+  'change-ip': '/change-ip-address',
 }
 
 export function findMarket(code: string): IntlMarket | undefined {

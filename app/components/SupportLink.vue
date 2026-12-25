@@ -13,5 +13,5 @@ const email = computed(() => String((props.kind === 'abuse' ? config.public.abus
 
 <template>
   <a v-if="email" :href="`mailto:${email}`" class="text-brand underline">{{ email }}</a>
-  <NuxtLink v-else :to="localePath('/dashboard/support')" class="text-brand underline">a support ticket in your dashboard</NuxtLink>
+  <NuxtLink v-else :to="localePath('/dashboard/support')" class="text-brand underline">a ticket from your dashboard</NuxtLink>
 </template>

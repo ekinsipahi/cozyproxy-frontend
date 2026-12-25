@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { API } from '~/config/api'
-import { ALL_COUNTRIES } from '~/data/countries'
+import { ALL_COUNTRIES, NOT_SOLD } from '~/data/countries'
 
 definePageMeta({ layout: 'dashboard', middleware: 'auth' })
 
@@ -85,7 +85,7 @@ const { data: countryData } = useCachedData<{ countries: Country[] }>(`countries
 // Residential uses the published country/city catalog. Other products retain
 // their provider coverage and existing fallback. Any country rotates all exits.
 const countries = computed<{ code: string; name: string }[]>(() => {
-  const live = countryData.value?.countries || []
+  const live = (countryData.value?.countries || []).filter(c => !NOT_SOLD.has(c.code))
   // The own pool falls back to Flame, so it can target any country too.
   if (account.value?.proxy_type === 'residential') return live
   if (account.value?.proxy_type === 'network') return ALL_COUNTRIES
@@ -299,7 +299,7 @@ const copyFormats = computed(() => {
 
 // Restore a complete configuration before enabling cascading watchers. This
 // prevents an async country/region response from wiping the saved city.
-const PREF_KEY = `ps-builder:${id}`
+const PREF_KEY = `pal-builder:${id}`
 let initialized = false
 onMounted(() => {
   watch(account, async (a) => {
@@ -491,7 +491,7 @@ function downloadList() {
 </script>
 
 <template>
-  <div v-if="account" class="container-x py-12">
+  <div v-if="account" class="mx-auto w-full max-w-6xl py-4 lg:py-8">
     <NuxtLink :to="localePath('/dashboard')" class="text-sm text-brand hover:underline">← {{ t('builder.back') }}</NuxtLink>
     <p v-if="editorLoading" class="mt-4 text-sm text-muted" role="status">{{ t('builder.configLoading') }}</p>
     <p v-if="configLoadError" class="mt-4 text-sm text-red-400" role="alert">{{ configLoadError }}</p>
@@ -499,7 +499,7 @@ function downloadList() {
     <section class="card mt-5">
       <h2 class="font-semibold">{{ editingListId ? t('builder.editList') : t('builder.editConfiguration') }}</h2>
       <div class="mt-3 flex flex-wrap items-end gap-3">
-        <div class="min-w-0 flex-1">
+        <div class="min-w-0 flex-1 basis-56">
           <label for="config-name" class="text-xs text-muted">{{ t('builder.configurationName') }}</label>
           <input id="config-name" v-model="configName" :maxlength="editingListId ? 120 : 80" class="mt-1 w-full rounded-xl border border-line bg-bg px-3 py-2 text-fg" />
         </div>
@@ -545,7 +545,7 @@ function downloadList() {
       <strong>{{ t('builder.refillingTitle') }}</strong> {{ t('builder.refillingBody') }}
     </div>
 
-    <div v-if="account.status !== 'provisioning'" class="mt-8 grid gap-6 lg:grid-cols-3">
+    <div v-if="account.status !== 'provisioning'" class="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-3">
       <!-- Controls -->
       <div class="card lg:col-span-1">
         <div class="text-sm font-semibold text-fg">{{ t('builder.sessionMode') }}</div>
@@ -635,7 +635,7 @@ function downloadList() {
           </div>
         </div>
 
-        <div class="grid gap-4 sm:grid-cols-2">
+        <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
           <div v-for="f in [
             { label: t('builder.host'), val: ep?.host || '' },
             { label: t('builder.port'), val: ep?.port || '' },
@@ -696,18 +696,18 @@ function downloadList() {
         </div>
         <div class="flex flex-wrap items-end gap-3">
           <div>
-            <label class="text-xs text-muted">{{ t('builder.count') }}</label>
+            <label class="block text-xs text-muted">{{ t('builder.count') }}</label>
             <input v-model.number="listCount" type="number" min="1" max="3000" class="mt-1 w-24 rounded-xl border border-line bg-bg px-3 py-2 text-fg outline-none focus:border-brand" />
           </div>
           <div>
-            <label class="text-xs text-muted">{{ t('builder.protocol') }}</label>
+            <label class="block text-xs text-muted">{{ t('builder.protocol') }}</label>
             <select v-model="listProtocol" class="mt-1 rounded-xl border border-line bg-bg px-3 py-2 text-fg outline-none focus:border-brand">
               <option value="http">HTTP / HTTPS</option>
               <option value="socks5">SOCKS5</option>
             </select>
           </div>
           <div>
-            <label class="text-xs text-muted">{{ t('builder.format') }}</label>
+            <label class="block text-xs text-muted">{{ t('builder.format') }}</label>
             <select v-model.number="listFormat" class="mt-1 rounded-xl border border-line bg-bg px-3 py-2 text-fg outline-none focus:border-brand">
               <option :value="3">host:port:user:pass</option>
               <option :value="1">user:pass@host:port</option>
@@ -731,11 +731,11 @@ function downloadList() {
         <!-- Save to My proxies -->
         <div class="mt-4 flex flex-wrap items-end gap-2 border-t border-line pt-4">
           <div>
-            <label class="text-xs text-muted">{{ t('builder.listName') }}</label>
+            <label class="block text-xs text-muted">{{ t('builder.listName') }}</label>
             <input v-model="saveName" type="text" :placeholder="t('builder.listNamePh')" class="mt-1 w-40 rounded-xl border border-line bg-bg px-3 py-2 text-sm text-fg outline-none focus:border-brand" />
           </div>
           <div>
-            <label class="text-xs text-muted">{{ t('builder.folder') }}</label>
+            <label class="block text-xs text-muted">{{ t('builder.folder') }}</label>
             <input v-model="saveFolder" type="text" :placeholder="t('builder.folderPh')" class="mt-1 w-40 rounded-xl border border-line bg-bg px-3 py-2 text-sm text-fg outline-none focus:border-brand" />
           </div>
           <button :disabled="!saveName || saving" class="btn-primary px-4 py-2 text-sm disabled:opacity-60" @click="saveList">
@@ -771,14 +771,14 @@ function downloadList() {
 
   <!-- Fetch failed (deleted line, someone else's id, bad UUID): say so instead
        of spinning forever while the 30 s revalidation keeps re-polling. -->
-  <div v-else-if="accStatus === 'error'" class="container-x py-12">
+  <div v-else-if="accStatus === 'error'" class="mx-auto w-full max-w-6xl py-4 lg:py-8">
     <div class="card text-center">
       <p class="text-sm text-muted">This proxy line could not be loaded — it may have been deleted, or the link is wrong.</p>
       <NuxtLink to="/dashboard/proxies" class="btn-primary mt-5 inline-flex">Back to my proxies →</NuxtLink>
     </div>
   </div>
   <!-- First load: account not in cache yet -->
-  <div v-else class="container-x py-12">
+  <div v-else class="mx-auto w-full max-w-6xl py-4 lg:py-8">
     <div class="card"><Spinner /></div>
   </div>
 </template>

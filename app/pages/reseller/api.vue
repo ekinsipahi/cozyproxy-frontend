@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { API } from '~/config/api'
+import { API, API_BASE } from '~/config/api'
 
 definePageMeta({ layout: 'reseller', middleware: ['auth', 'reseller'] })
 
@@ -9,7 +9,7 @@ const { load } = useResellerStatus()
 
 useSeoMeta({ title: () => `${t('reseller.navApi')} — ${t('brand')}` })
 
-const base = 'https://api.ipsterr.com/api/reseller/v1'
+const base = `${API_BASE}/reseller/v1`
 
 interface KeyMeta { has_api_key: boolean; prefix: string; created_at: string | null; last_used_at: string | null }
 const { data: keyMeta, refresh: refreshKey } = useCachedData<KeyMeta>('reseller-key', () =>

@@ -137,14 +137,14 @@ const view = computed(() =>
 </template>
 
 <style scoped>
-.cc { position: relative; overflow: hidden; border: 1px solid var(--line, #2B261D); border-radius: 18px; background: rgb(255 255 255 / 0.02); }
+.cc { position: relative; overflow: hidden; border: 1px solid rgb(var(--c-line)); border-radius: 18px; background: rgb(255 255 255 / 0.02); }
 .cc__bar { height: 4px; width: 100%; }
 .cc__body { padding: 20px 20px 22px; }
 .cc__kick { font-size: 11px; font-weight: 800; letter-spacing: .13em; text-transform: uppercase; display: flex; align-items: center; gap: 7px; }
 .cc__head { font-size: 24px; font-weight: 800; line-height: 1.12; margin-top: 9px; letter-spacing: -.01em; }
 .cc__sub { font-size: 13.5px; margin-top: 10px; opacity: .82; }
 .cc__note { margin-top: 14px; padding-top: 13px; border-top: 1px solid rgb(255 255 255 / 0.08); font-size: 12px; opacity: .7; }
-.cc__cta { display: inline-flex; align-items: center; gap: 8px; margin-top: 18px; font-weight: 800; font-size: 14px; padding: 12px 20px; border-radius: 12px; color: #0E0C09; text-decoration: none; }
+.cc__cta { display: inline-flex; align-items: center; gap: 8px; margin-top: 18px; font-weight: 800; font-size: 14px; padding: 12px 20px; border-radius: 12px; color: #0D1117; text-decoration: none; }
 .cc__urg { margin-top: 12px; font-size: 12px; font-weight: 700; }
 .cc__cd { display: flex; gap: 8px; margin-top: 16px; }
 .cc__box { flex: 1; text-align: center; background: rgb(0 0 0 / 0.18); border: 1px solid rgb(255 255 255 / 0.08); border-radius: 12px; padding: 9px 4px 7px; }
@@ -165,4 +165,11 @@ const view = computed(() =>
 .cc--promo .cc__bar { background: linear-gradient(90deg, #34d399, #6ee7b7); }
 .cc__kick--emerald { color: #34d399; }
 .cc__cta--emerald { background: #34d399; }
+
+/* Light scheme: the pale gold and green letters above cannot be read on white */
+html:not(.dark) .cc__kick--gold, html:not(.dark) .cc__urg--gold, html:not(.dark) .cc__forever { color: #7A5200; }
+html:not(.dark) .cc__kick--emerald { color: #047857; }
+html:not(.dark) .cc__box { background: rgb(0 0 0 / 0.04); border-color: rgb(var(--c-line)); }
+html:not(.dark) .cc__note { border-top-color: rgb(var(--c-line)); }
+html:not(.dark) .cc__l { opacity: .75; }
 </style>

@@ -217,7 +217,7 @@ function exportCsv() {
               <button
                 v-for="tr in ladder" :key="tr.min_deposit_usd" type="button"
                 class="flex w-full items-center justify-between rounded-lg px-2 py-1.5 text-xs transition"
-                :class="activeTier && tr.min_deposit_usd === activeTier.min_deposit_usd ? 'bg-brand/15 font-semibold text-brand' : 'text-muted hover:bg-bg'"
+                :class="activeTier && tr.min_deposit_usd === activeTier.min_deposit_usd ? 'bg-brand/15 font-semibold text-fg' : 'text-muted hover:bg-bg'"
                 @click="amount = Math.max(Number(tr.min_deposit_usd) || effectiveMin, effectiveMin)"
               >
                 <span>{{ Number(tr.min_deposit_usd) === 0 ? t('balancePage.ladderBase') : '$' + Number(tr.min_deposit_usd).toLocaleString('en-US') + '+' }}</span>
@@ -241,7 +241,7 @@ function exportCsv() {
       <div class="card lg:col-span-2">
         <div class="flex flex-wrap items-center justify-between gap-3">
           <h2 class="text-lg font-bold text-fg">{{ t('panel.transactions') }}</h2>
-          <div class="flex items-center gap-2">
+          <div class="flex flex-wrap items-center gap-2">
             <div class="inline-flex rounded-lg border border-line p-0.5 text-xs">
               <button
                 v-for="m in (['list', 'daily', 'monthly'] as const)" :key="m"

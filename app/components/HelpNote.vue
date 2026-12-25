@@ -4,7 +4,7 @@
  * small, slightly shy support mascot, a line saying a person answers tickets,
  * and two ways in: open a ticket, or suggest a feature (the support page
  * opens its form pre-filled for that: /dashboard/support?new=feature).
- * Colours come from the brand tokens, so every storefront keeps its own look.
+ * Colours come from the brand tokens, so the note follows the theme.
  */
 const { t } = useI18n()
 </script>

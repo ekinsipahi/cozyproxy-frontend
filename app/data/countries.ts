@@ -5,6 +5,8 @@
  * country, not a curated subset.
  */
 export interface CountryOpt { code: string; name: string }
+/** Not sold here, and not shown, whatever list the backend sends (owner's rule). */
+export const NOT_SOLD = new Set(['IR'])
 export const ALL_COUNTRIES: CountryOpt[] = [
   { code: 'AF', name: 'Afghanistan' },
   { code: 'AX', name: 'Aland Islands' },
@@ -90,7 +92,6 @@ export const ALL_COUNTRIES: CountryOpt[] = [
   { code: 'IS', name: 'Iceland' },
   { code: 'IN', name: 'India' },
   { code: 'ID', name: 'Indonesia' },
-  { code: 'IR', name: 'Iran' },
   { code: 'IQ', name: 'Iraq' },
   { code: 'IE', name: 'Ireland' },
   { code: 'IM', name: 'Isle of Man' },

@@ -7,7 +7,8 @@ const { t } = useI18n()
 const localePath = useLocalePath()
 const router = useRouter()
 const api = useApi()
-const { summary, load } = useResellerStatus()
+const { load } = useResellerStatus()
+const summary = useShownReseller()
 
 useSeoMeta({ title: () => `${t('reseller.applyTitle')} — ${t('brand')}` })
 
@@ -19,8 +20,8 @@ const error = ref('')
 const status = computed(() => summary.value?.status || 'none')
 
 onMounted(async () => {
-  await load(true)
-  if (summary.value?.approved) router.replace(localePath('/reseller'))
+  const known = await load(true)
+  if (known?.approved) router.replace(localePath('/reseller'))
 })
 
 async function submit() {

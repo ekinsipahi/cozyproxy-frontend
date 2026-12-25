@@ -1,6 +1,5 @@
 <script setup lang="ts">
 const { t } = useI18n()
-const config = useRuntimeConfig()
 const auth = useAuthStore()
 const localePath = useLocalePath()
 const router = useRouter()
@@ -19,7 +18,10 @@ function safeNext(): string | null {
 
 const loading = ref(false)
 const error = ref('')
-const clientId = config.public.googleClientId as string
+const { data: signin, status } = useSignin()
+const clientId = computed(() => signin.value?.googleClientId || '')
+/** No Google id set for this shop: no button, and no "or" under it either. */
+const offered = computed(() => !!clientId.value || status.value !== 'success')
 
 let tokenClient: any = null
 
@@ -38,7 +40,7 @@ function loadGsi(): Promise<void> {
 
 async function signIn() {
   error.value = ''
-  if (!clientId) {
+  if (!clientId.value) {
     error.value = 'Google sign-in is not configured.'
     return
   }
@@ -46,7 +48,7 @@ async function signIn() {
   try {
     await loadGsi()
     tokenClient = (window as any).google.accounts.oauth2.initTokenClient({
-      client_id: clientId,
+      client_id: clientId.value,
       scope: 'email profile',
       callback: async (resp: any) => {
         try {
@@ -77,7 +79,7 @@ async function signIn() {
       error_callback: (err: any) => {
         loading.value = false
         if (err?.type === 'popup_failed_to_open') {
-          error.value = 'Popup was blocked — allow popups for this site and try again.'
+          error.value = 'Your browser blocked the Google window. Allow pop-ups for this site and try again.'
         }
         // popup_closed (user cancelled) → reset silently so they can retry instantly.
       },
@@ -91,7 +93,7 @@ async function signIn() {
 </script>
 
 <template>
-  <div>
+  <div v-if="offered" class="mt-6">
     <button type="button" class="gbtn" :disabled="loading" @click="signIn">
       <span class="gbtn-ico">
         <svg viewBox="0 0 24 24" class="h-[18px] w-[18px]" aria-hidden="true">
@@ -103,7 +105,8 @@ async function signIn() {
       </span>
       <span>{{ loading ? '…' : t('auth.google') }}</span>
     </button>
-    <p v-if="error" class="mt-2 text-center text-sm text-red-400">{{ error }}</p>
+    <p v-if="error" class="pp-err mt-2" role="alert">{{ error }}</p>
+    <p class="mt-5 flex items-center gap-3 text-base text-muted"><span class="h-px flex-1 bg-line" />{{ t('auth.or') }}<span class="h-px flex-1 bg-line" /></p>
   </div>
 </template>
 
@@ -130,7 +133,7 @@ async function signIn() {
 }
 .gbtn:active:not(:disabled) { transform: translateY(0); }
 .gbtn:disabled { opacity: 0.6; cursor: default; }
-/* Google's mark sits on white per brand guidance — makes the 4-colour G pop on any theme */
+/* Google asks for its mark on white. */
 .gbtn-ico {
   display: grid;
   place-items: center;

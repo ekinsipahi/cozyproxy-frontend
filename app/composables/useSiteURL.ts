@@ -1,21 +1,17 @@
+import { SITE } from '~/data/site'
+
 /**
- * Canonical site URL for ABSOLUTE links in SEO tags (og:image, JSON-LD @id /
- * url / logo, hreflang alternates, share links).
+ * The site's own address for absolute links in the head (og:image, JSON-LD, hreflang).
  *
- * Never derive these from the request. Public marketing pages are served from
- * Nitro's SWR cache, and a cached render runs with the Host header (and
- * cookies) stripped, so Nuxt's request-derived origin comes back as
- * "http://localhost" — and that string was being baked into the cached HTML
- * site-wide. NUXT_PUBLIC_SITE_URL (the same value i18n uses for canonicals) is
- * the source of truth; it is exposed as runtimeConfig.public.siteUrl.
- *
- * Returns the same shape pages previously consumed from the request URL
- * (`origin`, `href`, `pathname`), so call sites only swapped the composable.
+ * Never take these from the request. Public pages come out of a cache whose render runs
+ * without the Host header, so the request says "http://localhost" and that would be
+ * written into the copy everybody gets. NUXT_PUBLIC_SITE_URL is the source (the same
+ * value i18n uses for the canonical link), with SITE.url behind it.
  */
 export function useSiteURL() {
   const config = useRuntimeConfig()
   const route = useRoute()
-  const origin = String(config.public.siteUrl || 'https://proxypal.com').replace(/\/+$/, '')
+  const origin = String(config.public.siteUrl || SITE.url).replace(/\/+$/, '')
   return {
     origin,
     pathname: route.path,

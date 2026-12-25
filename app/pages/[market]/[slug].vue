@@ -3,12 +3,14 @@
  * Native-language page (Hungarian, Uzbek, Bengali, Bulgarian, Azerbaijani,
  * Serbian), in ProxyPal's plain style: the answer first, the sign-up form,
  * the written sections, the questions, then every other page of the same
- * language. Anything not registered is a 404. Only the pages of the
+ * language. Anything not registered, and every language that is not switched
+ * on in launched-markets.ts, is a 404. Only the pages of the
  * visitor's own language are loaded (intl-pages/<lang>.ts, on demand); the
  * hreflang links need every language, so they are worked out on the server
  * and travel in the page's state.
  */
 import { findMarket, type IntlPage } from '~/data/intl-markets'
+import { LAUNCHED_MARKETS } from '~/data/launched-markets'
 import { FACTS, usd, type PoolSlug } from '~/data/site'
 
 const route = useRoute()
@@ -17,7 +19,7 @@ const { floor } = usePricing()
 const LOADERS = import.meta.glob<{ default: IntlPage[] }>('../../data/intl-pages/*.ts')
 
 const market = findMarket(String(route.params.market || ''))
-const load = market ? LOADERS[`../../data/intl-pages/${market.code}.ts`] : undefined
+const load = market && LAUNCHED_MARKETS.includes(market.code) ? LOADERS[`../../data/intl-pages/${market.code}.ts`] : undefined
 const pages: IntlPage[] = load ? ((await load()).default || []) : []
 const page = pages.find(p => p.slug === String(route.params.slug || ''))
 if (!market || !page) throw createError({ statusCode: 404, statusMessage: 'Page not found', fatal: true })

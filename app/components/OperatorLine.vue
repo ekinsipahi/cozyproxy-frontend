@@ -1,19 +1,14 @@
 <script setup lang="ts">
 /**
- * Who operates the service. Shown only inside the signed-in panels (the
- * dashboard and the reseller panel), by the owner's decision: the public
- * pages and the legal pages refer to "the company named in your account
- * dashboard" and point here.
+ * Who operates the service, inside the signed-in panels only (owner decision):
+ * the public and legal pages speak of "the company named in your account
+ * dashboard" and mean this line. The words come from useOperator().
  */
-const OPERATOR = {
-  name: 'Sterr Technologies OÜ',
-  registry: 'Registry code 17591465',
-  address: 'Tornimäe tn 5, 10145 Tallinn, Estonia',
-}
+const { data: operator } = useOperator()
 </script>
 
 <template>
-  <p class="px-4 pt-1 text-[11px] leading-relaxed text-muted">
-    Operated by {{ OPERATOR.name }} · {{ OPERATOR.registry }} · {{ OPERATOR.address }}
+  <p v-if="operator" class="px-4 pt-1 text-[11px] leading-relaxed text-muted">
+    Operated by {{ operator.name }} · {{ operator.registry }} · {{ operator.address }}
   </p>
 </template>

@@ -122,25 +122,6 @@ async function create(slug: string) {
           💳 {{ balance <= 0 ? t('panel.addCredit') : t('panel.insufficientForType', { amount: money(shortfall(pt)) }) }}
         </NuxtLink>
       </div>
-
-      <!-- Premium residential — not implemented yet: blurred, coming-soon teaser.
-           Not clickable; shows a ✕ on hover to signal it can't be opened. -->
-      <div
-        class="card group relative flex min-h-[16rem] cursor-not-allowed select-none flex-col overflow-hidden text-center"
-        :aria-label="t('panel.premium') + ' — ' + t('panel.comingSoon')"
-        role="note"
-      >
-        <div class="pointer-events-none opacity-60 blur-[3px]">
-          <div class="text-4xl">💎</div>
-          <h2 class="mt-3 text-xl font-bold text-fg">{{ t('panel.premium') }}</h2>
-          <p class="mt-2 flex-1 text-sm text-muted">{{ t('panel.premiumDesc') }}</p>
-          <div class="btn-primary mt-3 w-full">{{ t('panel.configure2') }}</div>
-        </div>
-        <div class="absolute inset-0 flex flex-col items-center justify-center gap-3">
-          <span class="badge-gold">🚀 {{ t('panel.comingSoon') }}</span>
-          <span class="hidden text-6xl font-thin text-red-400/70 group-hover:block">✕</span>
-        </div>
-      </div>
     </div>
   </div>
 </template>

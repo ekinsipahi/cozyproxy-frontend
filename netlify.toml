@@ -1,4 +1,4 @@
-# Netlify deploy config for the Nuxt 4 (SSR) frontend.
+# How Netlify builds ProxyPal (Nuxt 4, rendered on the server).
 # Netlify sets NETLIFY=true, so Nitro auto-selects its `netlify` preset:
 # static assets -> dist/, the SSR handler -> a Netlify Function.
 [build]
@@ -9,12 +9,5 @@
   NODE_VERSION = "20"
   NODE_OPTIONS = "--max-old-space-size=4096"
 
-# Set the runtime env vars in the Netlify UI (see .env.example for what each does):
-#   NUXT_PUBLIC_SITE_URL           = https://proxypal.com   (sitemap, canonical links, social cards)
-#   NUXT_PUBLIC_API_BASE           = <the shared backend>/api
-#   NUXT_PUBLIC_GOOGLE_CLIENT_ID   = <google oauth client id; add this site's origin to its authorised origins>
-#   NUXT_PUBLIC_TURNSTILE_SITE_KEY = <optional>
-#   NUXT_PUBLIC_SUPPORT_EMAIL      = <optional; blank points people at tickets>
-#   NUXT_PUBLIC_ABUSE_EMAIL        = <optional>
-#   NUXT_PUBLIC_GA_ID              = <optional; analytics stay off without it>
-# The backend must also allow this origin (CORS, payment return URLs, sign-in).
+# The variables are set in the Netlify dashboard before the first build. Names and meaning: .env.example;
+# which ones are needed on the first day, and what the backend has to know: LAUNCH.md.

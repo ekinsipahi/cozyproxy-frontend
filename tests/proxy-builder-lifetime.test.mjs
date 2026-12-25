@@ -12,7 +12,8 @@ const vue = require('vue');
 const ts = require('typescript');
 const { parse } = require('@vue/compiler-sfc');
 const { descriptor } = parse(fs.readFileSync('app/pages/dashboard/proxy/[id].vue', 'utf8'));
-const source = descriptor.scriptSetup.content.replace(/^import .*$/gm, '');
+// The snippet runs as a plain function, where import.meta does not exist.
+const source = descriptor.scriptSetup.content.replace(/^import .*$/gm, '').replaceAll('import.meta.client', 'true');
 const js = ts.transpileModule(source, { compilerOptions: { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.ESNext } }).outputText;
 const flush = async () => { for (let i = 0; i < 8; i++) { await vue.nextTick(); await Promise.resolve(); } };
 
@@ -25,7 +26,7 @@ const api = {
   patch: async () => ({}),
 };
 const API = { proxies: { detail: () => 'detail', usage: () => 'usage', proxyList: () => 'proxy-list', test: () => 'test', listDetail: id => `list/${id}`, lists: 'lists', countries: 'countries', regions: 'regions', cities: 'cities' } };
-const context = { ...vue, API, ALL_COUNTRIES: [], definePageMeta: () => {}, useI18n: () => ({ t: k => k }), useLocalePath: () => p => p, useRoute: () => ({ params: { id: 'line-1' }, query: {} }), useApi: () => api, useSeoMeta: () => {}, refreshNuxtData: async () => {}, onMounted: fn => mounts.push(fn), localStorage: { getItem: k => storage.get(k), setItem: (k, v) => storage.set(k, v) }, useCachedData: key => ({ data: key.startsWith('acc-') ? account : vue.ref(key.startsWith('countries-') ? { countries: [] } : { days: [] }), status: vue.ref('success') }) };
+const context = { ...vue, API, ALL_COUNTRIES: [], NOT_SOLD: new Set(), definePageMeta: () => {}, useI18n: () => ({ t: k => k }), useLocalePath: () => p => p, useRoute: () => ({ params: { id: 'line-1' }, query: {} }), useApi: () => api, useSeoMeta: () => {}, refreshNuxtData: async () => {}, useNuxtApp: () => ({ payload: { data: {} } }), onBeforeUnmount: () => {}, onMounted: fn => mounts.push(fn), localStorage: { getItem: k => storage.get(k), setItem: (k, v) => storage.set(k, v) }, useCachedData: key => ({ data: key.startsWith('acc-') ? account : vue.ref(key.startsWith('countries-') ? { countries: [] } : { days: [] }), status: vue.ref('success') }) };
 const scope = vue.effectScope();
 const state = scope.run(() => new Function(...Object.keys(context), js + '\nreturn {ttl,sessionMode,city,restoring};')(...Object.values(context)));
 scope.run(() => mounts.forEach(fn => fn()));

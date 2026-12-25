@@ -1,23 +1,26 @@
 // https://nuxt.com/docs/api/configuration/nuxt-config
 
-// Public pages are cached at the edge with stale-while-revalidate: the (Netlify
-// Function) SSR output is served from cache and refreshed in the background, so
-// crawlers and visitors never pay a cold function or backend round-trip. Only
-// PUBLIC paths are listed, each one by name, so dashboard, reseller and auth
-// pages are never matched and never cached.
-const SWR = { swr: 3600 } // fresh for 1h, then revalidate in the background
-type PublicRule = typeof SWR & { headers?: Record<string, string> }
-function publicSwrRules(): Record<string, PublicRule> {
-  const paths = [
-    // Native-language pages (/<market>/<slug>), one rule per market in app/data/intl.ts.
-    '/bn/**', '/sr/**', '/az/**', '/bg/**', '/uz/**', '/hu/**',
-  ]
+import { LAUNCHED_MARKETS } from './app/data/launched-markets'
+import { PUBLIC_PAGES } from './app/data/pages'
+import { SITE } from './app/data/site'
+
+// Public pages are cached at the edge: a copy is served from the cache and renewed in the
+// background, so crawlers and visitors never wait for a cold function or the backend. Only
+// the pages named in app/data/pages.ts are cached, plus the native-language folders that are
+// switched on (app/data/launched-markets.ts). Sign-in, sign-up and the panels never are.
+// No public page reads a query, a cookie or the account while it is rendered, so one copy is right
+// for everybody: the cache key leaves out ?utm_source=..., ?ref=... and the rest (naming one
+// parameter is how Netlify is told to ignore the others), and app/plugins/shared-copy.server.ts
+// keeps them out of the copy itself.
+const CACHED = { swr: 3600, headers: { 'Netlify-Vary': 'query=offer' } } // fresh for 1h, then renewed in the background
+type PublicRule = Partial<typeof CACHED> | { headers: Record<string, string> }
+function publicRules(): Record<string, PublicRule> {
   const rules: Record<string, PublicRule> = {}
-  for (const p of paths) rules[p] = SWR
-  // The homepage (exact path only). Its server render reads no query, cookie or
-  // account state, so one copy is right for every visitor; the cache key is
-  // narrowed so a referral's ?utm_source=… or ?ref=… does not miss it.
-  rules['/'] = { ...SWR, headers: { 'Netlify-Vary': 'query=offer' } }
+  for (const { path } of PUBLIC_PAGES) rules[path] = CACHED
+  for (const code of LAUNCHED_MARKETS) rules[`/${code}/**`] = CACHED
+  // Reached from the password mail with a one-time token in the address, which must not travel
+  // on as "came from" when a link is opened from there.
+  rules['/reset-password'] = { headers: { 'Referrer-Policy': 'strict-origin' } }
   return rules
 }
 
@@ -28,7 +31,7 @@ function publicSwrRules(): Record<string, PublicRule> {
 //    (Turnstile, Google sign-in) are not affected.
 //  - The referrer rule is today's browser default, pinned.
 //  - The site never asks for camera, microphone or location: nothing uses
-//    them.
+//    them (the city on the home page comes from the IP address, not from the device).
 // Deliberately NOT a script/style policy: Google sign-in, Turnstile, optional
 // analytics and the inline JSON-LD would each need allow-listing, and one miss
 // breaks login or checkout.
@@ -39,9 +42,25 @@ const SECURITY_HEADERS = {
   'Permissions-Policy': 'camera=(), microphone=(), geolocation=()',
 }
 
+// The shared backend. Compiled into the scripts (app/config/api.ts), because
+// runtimeConfig.public is printed into the HTML of every page. Give this site its
+// own API address with NUXT_PUBLIC_API_BASE; LAUNCH.md says how api.proxypal.com is made.
+const API_BASE = process.env.NUXT_PUBLIC_API_BASE
+  || (process.env.NODE_ENV === 'production' ? 'https://api.proxypal.com/api' : 'http://localhost:8000/api')
+
 export default defineNuxtConfig({
   // Route rules merge: a page matched by '/**' and by its own rule gets both.
-  routeRules: { '/**': { headers: SECURITY_HEADERS }, ...publicSwrRules() },
+  routeRules: { '/**': { headers: SECURITY_HEADERS }, ...publicRules() },
+
+  hooks: {
+    // While no native-language folder is switched on, /<language>/<page> is no route at all and
+    // the code of those pages is not built.
+    'pages:extend'(pages) {
+      if (LAUNCHED_MARKETS.length) return
+      const native = pages.findIndex(page => page.file?.includes('[market]'))
+      if (native >= 0) pages.splice(native, 1)
+    },
+  },
 
   compatibilityDate: '2025-07-15',
   devtools: { enabled: true },
@@ -53,39 +72,37 @@ export default defineNuxtConfig({
     '@nuxtjs/color-mode',
   ],
 
-  // Sentry is not used on this site (it crashed Netlify cold starts on the
-  // sister site). The copied sentry.*.config.ts files, which pointed at the
-  // sister site's project, were removed so errors can never be sent there.
-
-  // flag-icons ships real SVG flags — emoji flags don't render on Windows at all.
-  css: ['~/assets/css/main.css', 'flag-icons/css/flag-icons.min.css'],
+  // The flags (flag-icons) are not here: their stylesheet is seven times the size of everything
+  // else and only the panels show them. LangSwitcher and CountrySelect load it when they appear.
+  css: ['~/assets/css/main.css'],
 
   colorMode: {
     classSuffix: '',          // adds `dark` / `light` class (not `dark-mode`)
-    preference: 'dark',       // default theme
+    preference: 'dark',       // the public pages are always dark; the switch is in the panels
     fallback: 'dark',
-    storageKey: 'proxypal-theme',
+    storageKey: `${SITE.slug}-theme`,
   },
 
   runtimeConfig: {
+    // Server only: the sign-in forms ask /api/signin for these two.
+    // Turnstile is Cloudflare's bot check on register, login and password reset;
+    // empty = widget hidden and the forms work as before (the backend gate is
+    // also off until its secret is set).
+    signin: {
+      googleClientId: process.env.NUXT_PUBLIC_GOOGLE_CLIENT_ID || '',
+      turnstileSiteKey: process.env.NUXT_PUBLIC_TURNSTILE_SITE_KEY || '',
+    },
     public: {
-      // Django API base. Override with NUXT_PUBLIC_API_BASE in production.
-      apiBase: process.env.NUXT_PUBLIC_API_BASE || 'http://localhost:8000/api',
       // Canonical public origin for absolute SEO URLs (og:image, JSON-LD,
       // hreflang). Read it via useSiteURL() — never from the request: SWR-cached
       // renders strip the Host header and would bake "http://localhost" into
       // the cached HTML.
-      siteUrl: process.env.NUXT_PUBLIC_SITE_URL || 'https://proxypal.com',
+      siteUrl: process.env.NUXT_PUBLIC_SITE_URL || SITE.url,
       // Where support can be written to. Empty = the public pages and the legal
       // pages point at the ticket system in the dashboard instead of printing
       // an address nobody reads. NUXT_PUBLIC_SUPPORT_EMAIL / NUXT_PUBLIC_ABUSE_EMAIL.
       supportEmail: process.env.NUXT_PUBLIC_SUPPORT_EMAIL || '',
       abuseEmail: process.env.NUXT_PUBLIC_ABUSE_EMAIL || '',
-      googleClientId: process.env.NUXT_PUBLIC_GOOGLE_CLIENT_ID || '',
-      // Cloudflare Turnstile PUBLIC site key — the bot gate on register + login.
-      // Empty = widget hidden and the forms work as before (backend gate is also
-      // off until its secret is set). Set NUXT_PUBLIC_TURNSTILE_SITE_KEY to enable.
-      turnstileSiteKey: process.env.NUXT_PUBLIC_TURNSTILE_SITE_KEY || '',
       // Google Analytics 4 measurement id. OFF by default: nothing is loaded
       // until NUXT_PUBLIC_GA_ID is set (plugins/gtag.client.ts).
       gaId: process.env.NUXT_PUBLIC_GA_ID || '',
@@ -95,7 +112,7 @@ export default defineNuxtConfig({
       gadsId: process.env.NUXT_PUBLIC_GADS_ID || '',
       gadsPurchase: process.env.NUXT_PUBLIC_GADS_PURCHASE || '',
       // X (Twitter) Ads pixel id — its base code goes in the <head> of public
-      // pages (plugins/xpixel.ts). Conversions are sent by the backend, not from
+      // pages (plugins/xpixel.client.ts). Conversions are sent by the backend, not from
       // the browser. NUXT_PUBLIC_X_PIXEL_ID=off switches the pixel off.
       xPixelId: process.env.NUXT_PUBLIC_X_PIXEL_ID || 'off',
     },
@@ -107,13 +124,13 @@ export default defineNuxtConfig({
     // path only, so a server-picked locale would leak one visitor's language
     // into the cached HTML that Googlebot gets. The visitor's language is
     // restored client-side (plugins/locale.client.ts). Search-facing localized
-    // copy lives on dedicated URLs instead: /<market>/<slug> (data/intlLandings).
+    // copy lives at addresses of its own: /<market>/<slug> (app/data/intl.ts).
     strategy: 'no_prefix',
     defaultLocale: 'en',
     vueI18n: './i18n.config.ts',
     // Canonical origin: never fall back to localhost (a build without the env
     // var would ship localhost canonicals).
-    baseUrl: process.env.NUXT_PUBLIC_SITE_URL || 'https://proxypal.com',
+    baseUrl: process.env.NUXT_PUBLIC_SITE_URL || SITE.url,
     locales: [
       { code: 'en', language: 'en-US', name: 'English', file: 'en.json', dir: 'ltr' },
       { code: 'tr', language: 'tr-TR', name: 'Türkçe', file: 'tr.json', dir: 'ltr' },
@@ -154,6 +171,7 @@ export default defineNuxtConfig({
   },
 
   vite: {
+    define: { __API_BASE__: JSON.stringify(API_BASE) },
     optimizeDeps: {
       include: ['@vue/devtools-core', '@vue/devtools-kit'],
     },
@@ -169,9 +187,8 @@ export default defineNuxtConfig({
         { name: 'theme-color', content: '#0D1117' },
       ],
       link: [
-        // The two text faces are preloaded: they are on every first screen.
-        { rel: 'preload', as: 'font', type: 'font/woff2', href: '/fonts/martian-mono-latin.woff2', crossorigin: '' },
-        { rel: 'preload', as: 'font', type: 'font/woff2', href: '/fonts/geist-latin.woff2', crossorigin: '' },
+        // The text face is on every first screen (one variable file for all weights).
+        { rel: 'preload', as: 'font', type: 'font/woff2', href: '/fonts/plex-sans-latin.woff2', crossorigin: '' },
         // PNG icons first; .ico kept last as a fallback for legacy clients.
         { rel: 'icon', type: 'image/png', sizes: '32x32', href: '/favicon-32.png' },
         { rel: 'icon', type: 'image/png', sizes: '16x16', href: '/favicon-16.png' },

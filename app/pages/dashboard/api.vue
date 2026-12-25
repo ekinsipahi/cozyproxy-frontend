@@ -1,13 +1,12 @@
 <script setup lang="ts">
-import { API } from '~/config/api'
+import { API, API_BASE } from '~/config/api'
 
 definePageMeta({ layout: 'dashboard', middleware: 'auth' })
 const { t } = useI18n()
 const api = useApi()
 useSeoMeta({ title: () => `${t('panel.apiDocs')} — ${t('brand')}` })
 
-// Branded, stable base — the API lives on its own subdomain.
-const base = 'https://api.ipsterr.com/api/v1'
+const base = `${API_BASE}/v1`
 const lang = ref<'curl' | 'python' | 'node'>('curl')
 const quickstart = computed<Record<string, string>>(() => ({
   curl: `curl ${base}/proxies \\\n  -H "Authorization: Bearer psk_live_xxx"`,
@@ -102,7 +101,7 @@ const endpoints = [
       "id": "31fa5871-4f6e-42cd-b4cf-8a9eeff6ed4b",
       "name": "Residential",
       "proxy_type": "residential",
-      "host": "gw.ipsterr.com",
+      "host": "HOST",
       "port": 8989,
       "username": "user",
       "password": "pass",
@@ -122,7 +121,7 @@ const endpoints = [
   "id": "9f4c1e8a-...",
   "name": "My line",
   "proxy_type": "residential",
-  "host": "gw.ipsterr.com",
+  "host": "HOST",
   "port": 8989,
   "username": "user",
   "password": "pass",
@@ -135,11 +134,11 @@ const endpoints = [
     curl: `curl ${base}/proxies/{id} \\\n  -H "Authorization: Bearer psk_live_xxx"`,
     resp: `{
   "id": "31fa5871-4f6e-42cd-b4cf-8a9eeff6ed4b",
-  "host": "gw.ipsterr.com",
+  "host": "HOST",
   "port": 8989,
   "username": "user",
   "password": "pass",
-  "connection_string": "user:pass@gw.ipsterr.com:8989",
+  "connection_string": "user:pass@HOST:8989",
   "status": "active"
 }`,
   },
@@ -156,8 +155,8 @@ const endpoints = [
     resp: `{
   "count": 5,
   "proxies": [
-    "gw.ipsterr.com:8989:user-country-US:pass",
-    "gw.ipsterr.com:8989:user-country-US:pass",
+    "HOST:8989:user-country-US:pass",
+    "HOST:8989:user-country-US:pass",
     "..."
   ]
 }`,
@@ -244,7 +243,7 @@ const errors = [
     </section>
 
     <!-- ── Base + auth ──────────────────────────────────────── -->
-    <div class="mt-6 grid gap-4 sm:grid-cols-2">
+    <div class="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2">
       <div class="card">
         <div class="text-[11px] font-semibold uppercase tracking-wider text-muted">{{ t('apiDocs.baseUrl') }}</div>
         <div class="mt-1 flex items-center gap-2">
@@ -294,7 +293,7 @@ const errors = [
           <code class="min-w-0 break-all text-sm font-semibold text-fg">{{ e.path }}</code>
         </div>
         <p class="mt-2 text-sm text-muted">{{ e.desc }}</p>
-        <div class="mt-3 grid gap-3 lg:grid-cols-2">
+        <div class="mt-3 grid grid-cols-1 gap-3 lg:grid-cols-2">
           <div>
             <div class="mb-1 flex items-center justify-between">
               <span class="text-[11px] font-semibold uppercase tracking-wider text-muted">{{ t('apiDocs.request') }}</span>
@@ -313,7 +312,7 @@ const errors = [
     </div>
 
     <!-- ── Rate limits + errors ─────────────────────────────── -->
-    <div class="mt-6 grid gap-4 sm:grid-cols-2">
+    <div class="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2">
       <div class="card">
         <h3 class="font-bold text-fg">⏱️ {{ t('apiDocs.rateTitle') }}</h3>
         <p class="mt-2 text-sm text-muted">{{ t('apiDocs.rateBody') }}</p>

@@ -6,6 +6,7 @@ definePageMeta({ layout: 'dashboard', middleware: 'auth' })
 const { t } = useI18n()
 const api = useApi()
 const auth = useAuthStore()
+const me = useShownUser()
 
 interface Period { gb: string; cost: string }
 interface Day { date: string; gb: string; cost: string }
@@ -48,14 +49,14 @@ const showTierInfo = ref(false)
 
 // --- Deposit-tier ladder (gamified): one card, all tiers + all products at once ---
 const tiers = computed(() => summary.value?.rates || null)
-// Best tier at the TOP → the gradient "rises" toward light purple as you climb.
+// Best tier at the TOP → the coral gets stronger as you climb.
 const ladderTopFirst = computed(() => [...(tiers.value?.ladder || [])].reverse())
 const shortName = (name: string) => name.replace(/\s*prox(y|ies)\s*$/i, '')
-// Violet intensity climbs with the tier level (1..total): higher = more purple.
+// The coral climbs with the tier level (1..total): higher = stronger.
 function tierBg(level: number, total: number) {
   const t = total > 1 ? (level - 1) / (total - 1) : 1
   const a = 0.05 + t * 0.20 // 0.05 → 0.25
-  return `linear-gradient(90deg, rgba(255,122,26,${a.toFixed(3)}) 0%, rgba(255,122,26,${(a * 0.3).toFixed(3)}) 100%)`
+  return `linear-gradient(90deg, rgba(213,116,85,${a.toFixed(3)}) 0%, rgba(213,116,85,${(a * 0.3).toFixed(3)}) 100%)`
 }
 
 function fmtGb(gb: string | number) {
@@ -79,7 +80,7 @@ function checkTierClimb() {
   const idx = tiers.value?.tier_index
   if (!idx) return
   const uid = String(auth.user?.id || auth.user?.email || 'anon')
-  const key = `ps-tier-seen:${uid}`
+  const key = `pal-tier-seen:${uid}`
   const prevRaw = localStorage.getItem(key)
   const prev = prevRaw == null ? null : Number(prevRaw)
   if (prev != null && Number.isFinite(prev) && idx > prev) {
@@ -117,7 +118,7 @@ const rows = computed(() => {
 <template>
   <div>
     <h1 class="text-2xl font-bold text-fg">
-      {{ t('panel.hello', { name: auth.user?.display_name || auth.user?.email?.split('@')[0] || '' }) }}
+      {{ t('panel.hello', { name: me?.display_name || me?.email?.split('@')[0] || '' }) }}
     </h1>
 
     <!-- Any questions? A person answers tickets; feature requests welcome -->
@@ -127,7 +128,7 @@ const rows = computed(() => {
     <div v-if="loading" class="mt-6 card"><Spinner /></div>
     <div v-else class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
       <div v-for="s in stats" :key="s.label" class="card card-hover relative overflow-hidden">
-        <div v-if="s.accent" class="pointer-events-none absolute inset-0 bg-[radial-gradient(80%_120%_at_100%_0%,rgba(255,176,0,0.10),transparent)]" />
+        <div v-if="s.accent" class="pointer-events-none absolute inset-0 bg-[radial-gradient(80%_120%_at_100%_0%,rgba(213,116,85,0.10),transparent)]" />
         <div class="flex items-center gap-2 text-sm text-muted">
           <span class="flex h-7 w-7 items-center justify-center rounded-lg bg-gradient-to-br from-brand/15 to-accent/15 text-sm">{{ s.icon }}</span>
           {{ s.label }}
@@ -171,14 +172,14 @@ const rows = computed(() => {
           :aria-expanded="showTierInfo" :aria-label="t('panel.tierExplainTitle')"
           @click="showTierInfo = !showTierInfo"
         >i</button>
-        <span v-if="tiers.cumulative" class="rounded-full bg-[#FF7A1A]/15 px-2.5 py-0.5 text-[11px] font-bold text-[#FF7A1A]">♾️ {{ t('panel.cumulativeOn') }}</span>
+        <span v-if="tiers.cumulative" class="rounded-full bg-brand/15 px-2.5 py-0.5 text-[11px] font-bold text-brand">♾️ {{ t('panel.cumulativeOn') }}</span>
       </div>
 
       <!-- Tier explainer (click 'i' → open/close) -->
-      <div v-if="showTierInfo" class="mt-3 rounded-xl border border-[#FF7A1A]/30 bg-[#FF7A1A]/5 p-4 text-sm leading-relaxed text-muted">
+      <div v-if="showTierInfo" class="mt-3 rounded-xl border border-brand/30 bg-brand/5 p-4 text-sm leading-relaxed text-muted">
         <p class="font-semibold text-fg">{{ t('panel.tierExplainTitle') }}</p>
         <p class="mt-1">{{ t('panel.tierExplainBody') }}</p>
-        <p class="mt-2 font-semibold text-[#FF7A1A]">⭐ {{ t('panel.tierExplainCumulative') }}</p>
+        <p class="mt-2 font-semibold text-brand">⭐ {{ t('panel.tierExplainCumulative') }}</p>
       </div>
 
       <!-- The ladder table: rows = deposit tiers (best on top), columns = each product's rate -->
@@ -197,7 +198,7 @@ const rows = computed(() => {
             <div
               v-for="row in ladderTopFirst" :key="row.level"
               class="relative grid items-center gap-2 px-4 py-3 transition"
-              :class="row.current ? 'ring-2 ring-inset ring-[#FF7A1A]' : ''"
+              :class="row.current ? 'ring-2 ring-inset ring-brand' : ''"
               :style="{ gridTemplateColumns: `minmax(96px,1.1fr) repeat(${tiers.products.length}, minmax(0,1fr))`, background: tierBg(row.level, tiers.tier_total) }"
             >
               <div class="min-w-0">
@@ -208,13 +209,13 @@ const rows = computed(() => {
                 <!-- "you're here" marker — kept in the left column so it never covers a rate -->
                 <span
                   v-if="row.current"
-                  class="mt-1 inline-block rounded-full bg-[#FF7A1A] px-2 py-0.5 text-[10px] font-bold leading-none text-white shadow"
+                  class="mt-1 inline-block rounded-full bg-brand px-2 py-0.5 text-[10px] font-bold leading-none text-on-brand shadow"
                 >◀ {{ t('panel.youAreHere') }}</span>
               </div>
               <div v-for="p in tiers.products" :key="p.slug" class="text-right">
                 <span
                   class="text-sm font-bold tabular-nums"
-                  :class="row.current ? 'text-[#FF7A1A]' : 'text-fg'"
+                  :class="row.current ? 'text-brand' : 'text-fg'"
                 >${{ Number(row.rates[p.slug]).toFixed(2) }}</span>
               </div>
             </div>
@@ -223,10 +224,10 @@ const rows = computed(() => {
       </div>
 
       <!-- next-tier nudge -->
-      <p v-if="tiers.next_deposit_more" class="mt-2 text-sm font-medium text-[#FF7A1A]">
+      <p v-if="tiers.next_deposit_more" class="mt-2 text-sm font-medium text-brand">
         🎉 {{ t('panel.unlockNext', { amount: fmtUsd(tiers.next_deposit_more) }) }}
       </p>
-      <p v-else class="mt-2 text-sm font-semibold text-[#FF7A1A]">👑 {{ t('panel.bestRate') }}</p>
+      <p v-else class="mt-2 text-sm font-semibold text-brand">👑 {{ t('panel.bestRate') }}</p>
     </div>
 
     <div class="mt-6 grid gap-6 lg:grid-cols-3">
@@ -260,7 +261,7 @@ const rows = computed(() => {
 </template>
 
 <style scoped>
-/* "You leveled up" celebration — vivid, single-look banner (white on gradient). */
+/* "You leveled up": one look in both themes, dark text on coral. */
 .levelup {
   position: relative;
   overflow: hidden;
@@ -271,9 +272,9 @@ const rows = computed(() => {
   padding: 14px 16px;
   border-radius: 16px;
   cursor: pointer;
-  color: #fff;
-  background: linear-gradient(100deg, #FF7A1A, #FFC94D);
-  box-shadow: 0 14px 34px -12px rgba(255, 122, 26, 0.6);
+  color: #0D1117;
+  background: linear-gradient(100deg, #D57455, #F0B9A6);
+  box-shadow: 0 14px 34px -12px rgba(213, 116, 85, 0.6);
 }
 .levelup__spark { font-size: 1.6rem; animation: lu-bounce 0.9s ease infinite; }
 .levelup__title { font-weight: 800; font-size: 1rem; line-height: 1.15; }
@@ -284,8 +285,8 @@ const rows = computed(() => {
   font-weight: 800;
   font-size: 0.8rem;
   white-space: nowrap;
-  background: rgba(255, 255, 255, 0.2);
-  border: 1px solid rgba(255, 255, 255, 0.35);
+  background: rgba(13, 17, 23, 0.12);
+  border: 1px solid rgba(13, 17, 23, 0.35);
   padding: 4px 10px;
   border-radius: 999px;
 }

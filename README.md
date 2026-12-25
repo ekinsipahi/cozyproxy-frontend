@@ -1,17 +1,42 @@
-# ProxyPal — frontend (Nuxt 4)
+# ProxyPal
 
-Public site and customer dashboard for ProxyPal: rotating residential, mobile
-and datacenter proxies billed per GB, on the shared backend (the same API as
-the owner's other storefronts). ProxyPal is the developer's storefront: the
-public pages are one dark console that shows the proxy line and the code that
-uses it.
+The website and the customer dashboard of proxypal.com. Nuxt 4, rendered on the server, made for Netlify. The proxies,
+accounts and payments live in a shared Django backend, which has a repository of its own.
 
-State (2026-12-05): skeleton. The home page, the header and footer, the error
-page, the brand tokens, fonts, logo and share image are ProxyPal's own; the
-sign-in pages and the dashboard are the shared ones, re-skinned through the
-tokens. Still to write: pricing, quickstart/docs, legal pages (under /legal/),
-the three pool pages, native-language pages for bn, sr, az, bg, uz, hu
-(app/data/intl.ts; plan in seo-audits/new-sites/DIL-TAKVIMI-2.md). The backend
-does not know the `proxypal` storefront yet (branding, CORS, redirect hosts).
+The shop explains proxies to people who have never used one. Its picture is a letter: every website reads the sender's
+address, and a proxy is a friend abroad who posts the letter for you.
 
-No page, path or sentence may be shared with another storefront.
+It is not online yet. **What has to happen on the day of the domain stands in [LAUNCH.md](LAUNCH.md).**
+
+## Where things are
+
+| | |
+|---|---|
+| `app/data/pages.ts` | every public page, by hand. Feeds the cache rules, the sitemap, the footer and `/llms.txt` |
+| `app/data/site.ts` | the facts and fallback prices a public page may state |
+| `app/data/device-guides.ts` | the steps per device, each with the maker's own page and the day it was read |
+| `app/data/launched-markets.ts` | which native-language folders are online: none |
+| `app/pages`, `app/components` | the pages; `dashboard/` and `reseller/` are the signed-in part |
+| `app/assets/css/post.css` | the look of the public pages (classes `pp-…`); `main.css` belongs to the signed-in part |
+| `server/api/whoami.get.ts` | tells a visitor their own address. Stores and logs nothing |
+| `server/routes` | robots.txt, sitemaps, llms.txt, web manifest |
+| `netlify/edge-functions/crawl-log.js` | reports the visits of search engines |
+
+## Rules
+
+- A fact on a page comes from `app/data/site.ts`. No number without a source, no promise about what a website will do.
+- Public pages show the lowest price of each kind ("from"). The full table is in the dashboard.
+- No sentence, picture or id is shared with another shop.
+- Changed the text of a page? Move its date in `app/data/pages.ts` as well.
+- A new page needs its file, a line in `app/data/pages.ts` and a link. `npm test` says what is missing.
+
+## Commands
+
+```sh
+npm run dev            # needs the backend on localhost:8000
+npm test               # pages, counting question, crawl log (Node 22.18 or newer)
+npm run test:builder   # the line builder of the dashboard (needs the packages installed)
+npm run build
+```
+
+The variables are explained in `.env.example`.

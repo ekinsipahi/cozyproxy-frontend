@@ -5,6 +5,7 @@ import { SITE } from '~/data/site'
 
 const requestURL = useSiteURL()
 const localeHead = useLocaleHead()
+const { open: asksAboutCounting } = useVisitCount()
 
 // Dismiss the global "signing you in" overlay as soon as ANY post-auth
 // navigation lands — dashboard, reseller panel, or a ?next= target on the
@@ -27,7 +28,7 @@ useHead(() => ({
 useSeoMeta({
   ogSiteName: SITE.name,
   ogImage: () => `${requestURL.origin}/og.png`,
-  ogImageAlt: 'ProxyPal: rotating proxies you set up with one line',
+  ogImageAlt: 'An airmail envelope with a sender in another country: see your IP address, then change it',
   twitterCard: 'summary_large_image',
   twitterImage: () => `${requestURL.origin}/og.png`,
 })
@@ -42,7 +43,7 @@ useJsonLd(() => ({
       name: SITE.name,
       url: requestURL.origin,
       logo: { '@type': 'ImageObject', url: `${requestURL.origin}/favicon-512.png`, width: 512, height: 512 },
-      description: 'Rotating residential, mobile and datacenter proxies, prepaid per GB, paid in crypto or by card.',
+      description: 'Proxies for people who have never used one: home, phone and server addresses in 180+ countries, paid by the gigabyte.',
     },
     {
       '@type': 'WebSite',
@@ -56,9 +57,10 @@ useJsonLd(() => ({
 </script>
 
 <template>
-  <ChainLoader />
+  <NuxtLoadingIndicator color="#D57455" error-color="#D57455" />
   <AuthOverlay />
   <NuxtLayout>
     <NuxtPage />
   </NuxtLayout>
+  <ClientOnly><LazyCountNote v-if="asksAboutCounting" /></ClientOnly>
 </template>

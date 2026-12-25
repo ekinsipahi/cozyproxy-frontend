@@ -6,14 +6,15 @@ const vue = require('vue');
 const ts = require('typescript');
 const { parse } = require('@vue/compiler-sfc');
 const { descriptor } = parse(fs.readFileSync('app/pages/dashboard/proxy/[id].vue', 'utf8'));
-const source = descriptor.scriptSetup.content.replace(/^import .*$/gm, '');
+// The snippet runs as a plain function, where import.meta does not exist.
+const source = descriptor.scriptSetup.content.replace(/^import .*$/gm, '').replaceAll('import.meta.client', 'true');
 const js = ts.transpileModule(source, { compilerOptions: { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.ESNext } }).outputText;
 const flush = async () => { for (let i = 0; i < 8; i++) { await vue.nextTick(); await Promise.resolve(); } };
 
 async function setup({ edit = false, local = false, fail = false } = {}) {
   const settings = { country: 'TR', region: 'Istanbul', city: 'istanbul', session_mode: 'rotating', session_lifetime: 15, protocol: 'socks5', list_protocol: 'http', count: 20, format: 2 };
   const account = vue.ref({ id: 'line-1', name: 'Turkey', proxy_type: 'mobile', geo_style: 'suffix', username: 'user', password: 'pw', host: 'proxy.example', port: 8989, socks_port: 1080, builder_settings: local ? {} : settings });
-  const calls = [], mounts = [], storage = new Map(local ? [['ps-builder:line-1', JSON.stringify(settings)]] : []);
+  const calls = [], mounts = [], storage = new Map(local ? [['pal-builder:line-1', JSON.stringify(settings)]] : []);
   let resolveCities;
   const api = {
     get: async url => {
@@ -31,7 +32,7 @@ async function setup({ edit = false, local = false, fail = false } = {}) {
     },
   };
   const API = { proxies: { detail: () => 'detail', usage: () => 'usage', proxyList: () => 'proxy-list', test: () => 'test', listDetail: id => `list/${id}`, lists: 'lists', countries: 'countries', regions: 'regions', cities: 'cities' } };
-  const context = { ...vue, API, ALL_COUNTRIES: [], definePageMeta: () => {}, useI18n: () => ({ t: k => k }), useLocalePath: () => p => p, useRoute: () => ({ params: { id: 'line-1' }, query: edit ? { list: 'saved-1' } : {} }), useApi: () => api, useSeoMeta: () => {}, refreshNuxtData: async () => {}, onMounted: fn => mounts.push(fn), localStorage: { getItem: k => storage.get(k), setItem: (k, v) => storage.set(k, v) }, useCachedData: key => ({ data: key.startsWith('acc-') ? account : vue.ref(key.startsWith('countries-') ? { countries: [] } : { days: [] }), status: vue.ref('success') }) };
+  const context = { ...vue, API, ALL_COUNTRIES: [], NOT_SOLD: new Set(), definePageMeta: () => {}, useI18n: () => ({ t: k => k }), useLocalePath: () => p => p, useRoute: () => ({ params: { id: 'line-1' }, query: edit ? { list: 'saved-1' } : {} }), useApi: () => api, useSeoMeta: () => {}, refreshNuxtData: async () => {}, useNuxtApp: () => ({ payload: { data: {} } }), onBeforeUnmount: () => {}, onMounted: fn => mounts.push(fn), localStorage: { getItem: k => storage.get(k), setItem: (k, v) => storage.set(k, v) }, useCachedData: key => ({ data: key.startsWith('acc-') ? account : vue.ref(key.startsWith('countries-') ? { countries: [] } : { days: [] }), status: vue.ref('success') }) };
   const scope = vue.effectScope();
   const state = scope.run(() => new Function(...Object.keys(context), js + '\nreturn {country,region,city,cities,restoring,editorLoading,configName,configLoadError,saveConfiguration,configSaved,proto,listProtocol,listCount,listFormat};')(...Object.values(context)));
   scope.run(() => mounts.forEach(fn => fn()));
@@ -57,7 +58,7 @@ for (const local of [false, true]) {
   assert.equal(app.state.city.value, 'istanbul', 'Background refresh must not clear the saved selection');
   app.state.country.value = 'US'; await flush();
   assert.equal(app.state.city.value, '', 'Changing country clears the old city');
-  const draft = JSON.parse(app.storage.get('ps-builder:line-1'));
+  const draft = JSON.parse(app.storage.get('pal-builder:line-1'));
   assert.equal(draft.city, '');
   app.resolveCities({ cities: ['los_altos'] }); await flush();
   app.stop();

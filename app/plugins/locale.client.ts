@@ -1,6 +1,8 @@
 /**
  * Client-side UI language. The server always renders English (see the i18n
- * block in nuxt.config.ts). After hydration we apply the visitor's saved choice
+ * block in nuxt.config.ts). Once the whole page is alive (layout and page are loaded in
+ * pieces, so 'app:mounted' is too early: the flag of the server's language stayed beside
+ * the name of the chosen one) we apply the visitor's saved choice
  * everywhere; without a saved choice we follow the browser language only inside
  * the app (dashboard, reseller panel, auth pages) — marketing bodies are English
  * and have native versions at /<market>/<slug>, so switching only their header
@@ -35,7 +37,7 @@ export default defineNuxtPlugin((nuxtApp) => {
     if (want && want !== i18n.locale.value) await i18n.setLocale(want)
   }
 
-  nuxtApp.hook('app:mounted', async () => {
+  nuxtApp.hooks.hookOnce('app:suspense:resolve', async () => {
     await apply(router.currentRoute.value.path)
     router.afterEach(to => apply(to.path))
     // Remember explicit switches (LangSwitcher) so they follow the visitor everywhere.

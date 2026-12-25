@@ -1,18 +1,19 @@
 <script setup lang="ts">
-/** The sign-up call: an email typed here goes to /register with it filled in.
- *  `cta`, `label` and `note` carry the native words on a native-language page. */
+/** The sign-up line of the native-language pages; `cta`, `label` and `note` carry their words.
+ *  The email reaches /register the same way as from StartForm.vue: in memory, not in the address. */
 import { FACTS } from '~/data/site'
 
 const props = withDefaults(defineProps<{ id?: string; cta?: string; label?: string; note?: string }>(), { id: 'start', cta: 'Get started', label: 'Your email address', note: '' })
 const email = ref('')
+const handedOver = useState('start-email', () => '')
 async function go() {
-  const v = email.value.trim()
-  await navigateTo({ path: '/register', query: v ? { email: v } : {} })
+  handedOver.value = email.value.trim()
+  await navigateTo('/register')
 }
 </script>
 
 <template>
-  <form class="flex w-full max-w-xl flex-col gap-2.5" @submit.prevent="go">
+  <form class="flex w-full max-w-xl flex-col gap-2.5" action="/register" @submit.prevent="go">
     <label :for="props.id" class="text-sm font-medium text-pal-soft">{{ props.label }}</label>
     <div class="flex flex-col gap-2.5 sm:flex-row">
       <input

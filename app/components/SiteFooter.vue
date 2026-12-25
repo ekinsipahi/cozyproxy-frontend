@@ -1,47 +1,52 @@
 <script setup lang="ts">
-/** Public footer: the wordmark, one line about the service, and the links that exist. */
+/**
+ * Public footer. The links come from data/pages.ts, so every public page is linked from every
+ * other one. The languages column appears with the first language in data/launched-markets.ts.
+ * "Counting of visits" brings the note about Google Analytics back, where Analytics is in use.
+ */
 import { INTL_MARKETS } from '~/data/intl-markets'
+import { LAUNCHED_MARKETS } from '~/data/launched-markets'
+import { PUBLIC_PAGES } from '~/data/pages'
 import { FACTS, SITE } from '~/data/site'
 
 const year = new Date().getFullYear()
-// Each language's starting page. The page texts are not imported here.
-const languages = INTL_MARKETS.map(m => ({ code: m.code, lang: m.hreflang, name: m.nativeName, to: `/${m.code}/${m.home}` }))
-const links = [
-  { to: '/#uses', label: 'What it is for' },
-  { to: '/#how', label: 'How it works' },
-  { to: '/#pricing', label: 'Pricing' },
-  { to: '/#faq', label: 'Questions' },
-  { to: '/login', label: 'Log in' },
-  { to: '/register', label: 'Sign up' },
-]
+const { available, reopen } = useVisitCount()
+const column = (name: string) => PUBLIC_PAGES.filter(p => p.column === name)
+const languages = INTL_MARKETS.filter(m => LAUNCHED_MARKETS.includes(m.code))
 </script>
 
 <template>
-  <footer class="console border-t border-pal-line">
-    <div class="container-x flex flex-col gap-8 py-12 md:flex-row md:items-start md:justify-between">
-      <div class="flex max-w-md flex-col gap-4">
-        <div class="flex items-center gap-2.5">
-          <LogoMark :size="32" />
-          <span class="text-xl font-bold tracking-tight text-pal-fg">Proxy<span class="text-pal-coral">Pal</span></span>
+  <footer class="pp-foot" lang="en" dir="ltr">
+    <div class="pp-in">
+      <div class="pp-cols">
+        <div class="pp-stack">
+          <NuxtLink to="/" class="pp-logo"><LogoMark :size="38" />{{ SITE.name }}</NuxtLink>
+          <p>An address in {{ FACTS.countries }} countries, lent by the gigabyte. Stuck? Write us a ticket from your dashboard, and a person answers.</p>
         </div>
-        <p class="text-pal-soft">{{ SITE.tagline }}</p>
-        <p class="text-sm text-pal-muted">{{ FACTS.pool }} addresses in {{ FACTS.countries }} countries. Pay with crypto or card.</p>
+        <nav aria-labelledby="pp-f1">
+          <h2 id="pp-f1">Read up</h2>
+          <ul><li v-for="p in column('guides')" :key="p.path"><NuxtLink :to="p.path">{{ p.label }}</NuxtLink></li></ul>
+        </nav>
+        <nav aria-labelledby="pp-f2">
+          <h2 id="pp-f2">The shop</h2>
+          <ul>
+            <li v-for="p in column('shop')" :key="p.path"><NuxtLink :to="p.path">{{ p.label }}</NuxtLink></li>
+            <li><NuxtLink to="/register">Open an account</NuxtLink></li>
+            <li><NuxtLink to="/login">Log in</NuxtLink></li>
+          </ul>
+        </nav>
+        <nav aria-labelledby="pp-f3">
+          <h2 id="pp-f3">House rules</h2>
+          <ul>
+            <li v-for="p in column('rules')" :key="p.path"><NuxtLink :to="p.path">{{ p.label }}</NuxtLink></li>
+            <li v-if="available"><button type="button" @click="reopen()">Counting of visits</button></li>
+          </ul>
+        </nav>
       </div>
-      <nav class="grid grid-cols-2 gap-x-10 gap-y-3 sm:grid-cols-3" aria-label="Footer">
-        <NuxtLink v-for="l in links" :key="l.to" :to="l.to" class="text-[15px] text-pal-soft transition hover:text-pal-coral">{{ l.label }}</NuxtLink>
+      <nav v-if="languages.length" class="pp-line" aria-label="Languages">
+        <NuxtLink v-for="m in languages" :key="m.code" :to="`/${m.code}/${m.home}`" :lang="m.hreflang">{{ m.nativeName }}</NuxtLink>
       </nav>
-    </div>
-    <nav class="border-t border-pal-line" aria-label="Languages">
-      <div class="container-x flex flex-wrap items-center gap-x-5 gap-y-2 py-5">
-        <span class="text-sm font-semibold text-pal-muted">Languages</span>
-        <NuxtLink v-for="l in languages" :key="l.code" :to="l.to" :lang="l.lang" class="py-1 text-[15px] text-pal-soft transition hover:text-pal-coral">{{ l.name }}</NuxtLink>
-      </div>
-    </nav>
-    <div class="border-t border-pal-line">
-      <div class="container-x flex flex-wrap items-center justify-between gap-3 py-5 text-sm text-pal-muted">
-        <span>© {{ year }} {{ SITE.name }}</span>
-        <span>Need help? Open a ticket in your dashboard. A person answers.</span>
-      </div>
+      <p class="pp-line"><span>© {{ year }} {{ SITE.name }}</span><span>No subscription. Credit does not expire.</span></p>
     </div>
   </footer>
 </template>
