@@ -19,7 +19,7 @@ const { floor } = usePricing()
 const japan = LETTER_COUNTRIES.find(c => c.code === 'JP')!
 
 const title = 'How to change IP address: iPhone, Android, PC, router | ProxyPal'
-const description = 'How to change your IP address: mobile data, router, provider, VPN or proxy compared, what works without paying, and what it takes to appear in another country.'
+const description = 'How to change your IP address: mobile data, router, provider, VPN or proxy compared, what works without paying, and how to appear in another country.'
 useSeoMeta({ title, description, ogTitle: title, ogDescription: description, ogType: 'website' })
 
 const ways = computed(() => [
@@ -162,7 +162,7 @@ const faq: Question[] = [
           </div>
           <div>
             <h3 class="pp-h3">And an auto IP changer?</h3>
-            <p class="pp-soft">With a proxy that is a choice, not a program. A rotating line takes another address for every new connection. A sticky one holds on to one address for a while, for example until you have paid.</p>
+            <p class="pp-soft">With a proxy that is a choice, not a program. <NuxtLink to="/rotating-proxy" class="pp-link">A rotating proxy</NuxtLink> takes another address for every new connection. A sticky one holds on to one address for a while, for example until you have paid.</p>
           </div>
         </div>
       </div>
@@ -177,7 +177,7 @@ const faq: Question[] = [
         <div class="pp-pair !mt-8">
           <div class="pp-how">
             <ol>
-              <li><span>Open an account and add credit. ${{ FACTS.minCrypto }} covers at least one gigabyte of any kind of address.</span></li>
+              <li><span>Open an account and add credit. ${{ FACTS.minCrypto }} covers at least one gigabyte of any kind of address. <NuxtLink to="/buy-proxy#kinds" class="pp-link">Which kind should I buy?</NuxtLink></span></li>
               <li><span>Pick the country. Whether you want to change IP address to US, German or Japanese numbers makes no difference to the steps.</span></li>
               <li><span>Copy the four details into your device. <NuxtLink to="/proxy-settings" class="pp-link">The guide to proxy settings</NuxtLink> shows the page for each one.</span></li>
               <li><span>Come back here. The grey letter shows the new country, and below it the old address.</span></li>

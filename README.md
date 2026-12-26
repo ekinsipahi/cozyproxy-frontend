@@ -12,7 +12,7 @@ It is not online yet. **What has to happen on the day of the domain stands in [L
 
 | | |
 |---|---|
-| `app/data/pages.ts` | every public page, by hand. Feeds the cache rules, the sitemap, the footer and `/llms.txt` |
+| `app/data/pages.ts` | every public page, by hand. Feeds the cache rules, the sitemap, the menu, the footer and `/llms.txt` |
 | `app/data/site.ts` | the facts and fallback prices a public page may state |
 | `app/data/device-guides.ts` | the steps per device, each with the maker's own page and the day it was read |
 | `app/data/launched-markets.ts` | which native-language folders are online: none |
@@ -28,7 +28,9 @@ It is not online yet. **What has to happen on the day of the domain stands in [L
 - Public pages show the lowest price of each kind ("from"). The full table is in the dashboard.
 - No sentence, picture or id is shared with another shop.
 - Changed the text of a page? Move its date in `app/data/pages.ts` as well.
-- A new page needs its file, a line in `app/data/pages.ts` and a link. `npm test` says what is missing.
+- A new page needs its file, a line in `app/data/pages.ts` and a link. `npm test` says what is missing. A page about
+  one kind of proxy stands in the column `kinds` and needs a link on the home page too.
+- `/buy-proxy` names the buttons of the dashboard. `npm test` fails when one of them gets another word.
 
 ## Commands
 

@@ -90,7 +90,7 @@ const faq = computed<Question[]>(() => [
         <div class="pp-pair">
           <div>
             <h3 class="pp-h3">How to find proxy server address, port, username and password</h3>
-            <p class="pp-soft">Nobody can look them up for you: they come from whoever runs the proxy. How to get proxy server address and login from us: open an account, add credit, open a line, and all four stand on its page in your dashboard, each with a copy button.</p>
+            <p class="pp-soft">Nobody can look them up for you: they come from whoever runs the proxy. How to get proxy server address and login from us: open an account, add credit, open a line, and all four stand on its page in your dashboard, each with a copy button. <NuxtLink to="/buy-proxy#steps" class="pp-link">Your first proxy, click by click</NuxtLink></p>
           </div>
           <div>
             <h3 class="pp-h3">What is “WiFi proxy settings” on my phone?</h3>
@@ -129,7 +129,7 @@ const faq = computed<Question[]>(() => [
             <tr v-for="c in coverage" :key="c.where"><th scope="row">{{ c.where }}</th><td data-l="Goes through">{{ c.yes }}</td><td data-l="Does not">{{ c.no }}</td><td data-l="Login">{{ c.login }}</td></tr>
           </tbody>
         </table>
-        <p class="pp-soft mt-7">On a server, proxy settings usually go into the program itself, as one line: <span class="pp-code">http://USER:PASS@HOST:PORT</span></p>
+        <p class="pp-soft mt-7">On a server, proxy settings usually go into the program itself, as one line: <span class="pp-code">http://USER:PASS@HOST:PORT</span>. If the program wants SOCKS5 instead, <NuxtLink to="/socks5-proxy" class="pp-link">this is how a SOCKS5 proxy is filled in</NuxtLink>.</p>
       </div>
     </section>
 
@@ -150,7 +150,7 @@ const faq = computed<Question[]>(() => [
           </li>
           <li>
             <h3 class="pp-h3">And a proxy for email?</h3>
-            <p class="pp-soft">If you read your mail in the browser, it goes through the proxy like any other page. Mail programs are another matter: each has network settings of its own, and we do not promise anything there.</p>
+            <p class="pp-soft">If you read your mail in the browser, it goes through the proxy like any other page. Mail programs are another matter: each has network settings of its own, and our proxies do not carry outgoing mail.</p>
           </li>
           <li>
             <h3 class="pp-h3">A proxy for mobile data, or for a Chromebook?</h3>
@@ -173,7 +173,7 @@ const faq = computed<Question[]>(() => [
           </div>
           <div>
             <h3 class="pp-h3">Keep one address while it matters</h3>
-            <p class="pp-soft">Logging in, filling a basket, paying: stay with one address for that. A home address stays for {{ FACTS.stickyMinMinutes }} to {{ FACTS.stickyMaxMinutes }} minutes if you ask it to, unless that home goes offline first. For reading around, let it change.</p>
+            <p class="pp-soft">Logging in, filling a basket, paying: stay with one address for that. <NuxtLink to="/residential-proxy" class="pp-link">A home address</NuxtLink> stays for {{ FACTS.stickyMinMinutes }} to {{ FACTS.stickyMaxMinutes }} minutes if you ask it to, unless that home goes offline first. For reading around, let it change.</p>
           </div>
           <div>
             <h3 class="pp-h3">Switch it off for the heavy things</h3>

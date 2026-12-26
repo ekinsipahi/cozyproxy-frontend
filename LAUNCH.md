@@ -1,11 +1,14 @@
 # ProxyPal: from the bought domain to the open shop
 
-For the lead and the owner. Written on 25 December 2026, when the site was finished and had never been online.
+For the lead and the owner. Written on 25 December 2026, when the site was finished and had never been online; the
+pages for buying and for the kinds of proxy came on 26 December.
 The steps stand in the order in which they need each other. "Backend" is the repository `proxysterr-backend`,
 one service on Render for all shops; file names and lines are those of its commit `8c4ebbb`.
 
-What the site is: nine public pages in English (`/`, `/proxy-settings`, `/change-ip-address`, `/pricing`, `/contact`,
-four pages under `/legal/`), sign-up and sign-in, the shared dashboard and the reseller panel.
+What the site is: fifteen public pages in English, sign-up and sign-in, the shared dashboard and the reseller panel.
+The guides are `/`, `/proxy-settings` and `/change-ip-address`; buying is `/buy-proxy` and `/pricing`; the kinds of
+proxy are `/residential-proxy`, `/mobile-proxy`, `/datacenter-proxy`, `/rotating-proxy` and `/socks5-proxy`; then
+`/contact` and four pages under `/legal/`.
 
 ## 0. Two things to look at first
 
@@ -104,21 +107,26 @@ and nothing else happens.
 
 ## 8. After the release: fifteen minutes of checks
 
-1. `curl -sI https://proxypal.com/` says 200; `/robots.txt`, `/sitemap.xml`, `/sitemap-pages.xml` (nine addresses) and
+1. `curl -sI https://proxypal.com/` says 200; `/robots.txt`, `/sitemap.xml`, `/sitemap-pages.xml` (fifteen addresses) and
    `/llms.txt` open; `/hu` and `/quickstart` say 404; `www` leads to the bare domain.
 2. `curl -sI -A crawl-log-test https://proxypal.com/ | grep -i x-crawl-log` prints a line that starts with 200.
 3. The grey letter on the home page shows your own address, with city and time zone. On a phone without Wi-Fi it shows
    another one. `curl -s -D - -o /dev/null https://proxypal.com/api/whoami` says `no-store`
    (`curl -I` asks with HEAD, which this address does not answer).
 4. Sign up with a test address. In the admin the account carries the brand "ProxyPal".
-5. Start a card top-up and leave it: the browser comes back to proxypal.com/dashboard/balance.
+5. Start a card top-up and leave it: the browser comes back to proxypal.com/dashboard/balance. Look at the payment page
+   while you are there. `/pricing` and `/residential-proxy` say that it shows PayPal in some countries. If it never does
+   for this shop, those sentences have to go (search `app/pages` for "PayPal").
 6. Ask for a new password and look at the mail and its link.
-7. Open a line, follow the Windows or iPhone guide word by word, and watch the letter change its country.
+7. Open a line with the six steps of `/buy-proxy` in hand: do all buttons have the names that stand there? Then follow
+   the Windows or iPhone guide word by word, and watch the letter change its country.
 
 ## 9. Search engines and counting
 
 1. Search Console: a "Domain" property (one TXT record in Cloudflare). Hand in `https://proxypal.com/sitemap.xml`, then
-   request indexing for `/`, `/proxy-settings`, `/change-ip-address` and `/pricing`.
+   request indexing, the pages people buy on first: `/buy-proxy`, `/residential-proxy`, `/rotating-proxy`,
+   `/datacenter-proxy`, `/mobile-proxy`, `/socks5-proxy`, `/pricing`, then `/`, `/proxy-settings` and
+   `/change-ip-address`. Google takes about ten a day.
 2. Bing Webmaster Tools: import the property from Search Console. Then tell Bing about the pages once:
    `python3 seo-audits/indexnow.py proxypal --gonder`. The key file is in `public/`, and the script already knows the shop.
 3. Google Analytics: a property of its own, not a stream inside another shop's property. In the web data stream, under

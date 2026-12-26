@@ -2,9 +2,10 @@
 /**
  * Home: the visitor's own address first, then what a proxy is, told as a letter with a
  * sender's address. Searches that belong to this page: what is my ip and its family, what is
- * a proxy server, what does a proxy do, types of proxy servers, proxy company / shop / service.
+ * a proxy server, what does a proxy do, types of proxy servers, online proxy service.
  * How to set a proxy up is /proxy-settings, every way to change an address is
- * /change-ip-address: here both stay short and link there, so that the pages do not compete.
+ * /change-ip-address, buying one is /buy-proxy, each kind has a page of its own: here all of
+ * them stay short and link there, so that the pages do not compete.
  */
 import { LETTER_COUNTRIES } from '~/data/letter'
 import { FACTS, PAY_WITH, usd } from '~/data/site'
@@ -35,6 +36,7 @@ const kinds = computed(() => [
       ['You choose', 'The country, and a city if you like'],
       ['Stays the same', `${FACTS.stickyMinMinutes} to ${FACTS.stickyMaxMinutes} minutes if you ask for it, less when that home goes offline`],
     ],
+    more: { to: '/residential-proxy', text: 'What a residential proxy is like day to day' },
   },
   {
     slug: 'mobile' as const, art: 'phone' as const, h3: 'Phone proxy: a mobile IP address',
@@ -44,6 +46,7 @@ const kinds = computed(() => [
       ['You choose', 'The country, and a city if you like'],
       ['Stays the same', 'About a minute, then the network moves it on'],
     ],
+    more: { to: '/mobile-proxy', text: 'Where a mobile proxy is worth its price' },
   },
   {
     slug: 'datacenter' as const, art: 'rack' as const, h3: 'Server proxy: a data center IP',
@@ -53,8 +56,16 @@ const kinds = computed(() => [
       ['You choose', 'The country'],
       ['Stays the same', 'About ten minutes, and that cannot be set'],
     ],
+    more: { to: '/datacenter-proxy', text: 'When a datacenter proxy is enough' },
   },
 ])
+
+/** Where a "proxy service" can sit: in a website, in a program, in the settings of the device. */
+const shapes = [
+  { h3: 'A page with an address bar of its own', text: 'A proxy service website opens other pages inside itself. Nothing to set up, and for one quick look that can be enough. But a website proxy service covers one tab only, many pages look broken in it, and its owner can read along while you type.' },
+  { h3: 'An app on your device', text: 'Mostly a VPN. It has to be installed, and it moves the whole phone or computer to another place at once. We do not sell one.' },
+  { h3: 'A setting your device already has', text: 'This is what you get here: four details that you paste into one page of your phone, computer or browser. Nothing to install, and one switch turns it off again.' },
+]
 
 const uses = [
   { h3: 'A proxy for Amazon and other shops', text: 'Stores change prices, stock and delivery from place to place. Open the page through that country and look at what a shopper there gets. Where the shop asks for a delivery address, set that as well.' },
@@ -76,14 +87,14 @@ const house = computed(() => [
 
 const faq = computed<Question[]>(() => [
   { q: 'Are proxies legal?', a: 'In most countries, yes: they are an ordinary part of the internet, and companies use them every day. What you do through one still has to be legal, and every website’s own rules still count.' },
-  { q: 'What is the difference between proxy and VPN?', a: 'With a VPN the whole device moves to one place, and the way there is encrypted. A proxy covers the browser or the Wi-Fi network you set it in, and you pick the country line by line. We sell proxies, not a VPN.' },
+  { q: 'What is the difference between proxy and VPN?', a: 'With a VPN the whole device moves to one place, and the way there is encrypted. A proxy covers the browser or the Wi-Fi network you set it in, and it does not encrypt anything itself. We sell proxies, not a VPN.' },
   { q: 'Is a proxy safe?', a: 'On websites whose address starts with https, a proxy passes your pages on but cannot read them. Keep private things to such websites, with or without a proxy, and only use a proxy whose owner you can reach.' },
   { q: 'What is “proxy” in everyday English?', a: 'Somebody who acts for somebody else. A proxy vote is cast for a person who cannot come; a proxy server does the same with your request.' },
   { q: 'What is “proxy server” in my Wi-Fi settings?', a: 'The place where your device remembers which proxy to go through. If you never filled it in, it is empty or switched off, and that is how it should be.', more: { to: '/proxy-settings', text: 'What the setting does' } },
   { q: 'What is a proxy server in networking?', a: 'The same thing in a technician’s words: a host that accepts a connection from a client and opens a new one on the client’s behalf. A forward proxy, like ours, stands in front of people. A reverse proxy stands in front of websites.' },
   { q: 'How does a proxy server work without an app?', a: 'Your phone or computer already has a page for it. You fill in four fields once, and from then on the browser asks the proxy first.' },
   { q: 'Does it work in WhatsApp, on a PlayStation or on an Xbox?', a: 'No. None of the three has room for a username and a password, and ours needs both.', more: { to: '/proxy-settings#not-here', text: 'What their makers say' } },
-  { q: 'Is there a trial?', a: `No. $${FACTS.minCrypto} is the smallest start, and whatever you do not use waits in your account.` },
+  { q: 'Can I try it without paying?', a: `No. $${FACTS.minCrypto} is the smallest start, and whatever you do not use waits in your account.` },
   { q: 'Can I see which address I am using at any moment?', a: 'Yes. Open this page: the grey letter at the top always shows the address you come from, with or without a proxy.' },
 ])
 </script>
@@ -198,7 +209,7 @@ const faq = computed<Question[]>(() => [
     <section class="pp-band">
       <div class="pp-in">
         <div class="pp-stack">
-          <h2 class="pp-h2">From here to another country in three steps</h2>
+          <h2 class="pp-h2">Three steps, and a website sees another country</h2>
           <p class="pp-lead">Nothing to install: the setting is already in your phone or computer. If you can copy and paste, you can do this.</p>
         </div>
         <ol class="pp-steps">
@@ -250,10 +261,28 @@ const faq = computed<Question[]>(() => [
               <p class="pp-soft">{{ k.text }}</p>
               <p class="pp-price"><strong>{{ usd(floor(k.slug)) }}</strong> <small>a GB and up</small></p>
               <dl><div v-for="[dt, dd] in k.rows" :key="dt"><dt>{{ dt }}</dt><dd>{{ dd }}</dd></div></dl>
+              <p><NuxtLink :to="k.more.to" class="pp-link">{{ k.more.text }}</NuxtLink></p>
             </div>
           </li>
         </ul>
         <p class="pp-lead mt-9">Not sure? Take a home address for ordinary pages, a phone address for social pages and search results, and a server address when the price matters most.</p>
+        <div class="pp-pair pp-trio">
+          <NuxtLink to="/buy-proxy" class="pp-go">
+            <h3 class="pp-h3">Never bought one?</h3>
+            <span>Three questions find the right kind, and the guide goes with you through every click until the first page opens.</span>
+            <b>How to buy a proxy for the first time</b>
+          </NuxtLink>
+          <NuxtLink to="/rotating-proxy" class="pp-go">
+            <h3 class="pp-h3">Should the address change by itself?</h3>
+            <span>All three kinds can do that. Every new connection then leaves with another sender, and you do nothing.</span>
+            <b>What a rotating proxy does</b>
+          </NuxtLink>
+          <NuxtLink to="/socks5-proxy" class="pp-go">
+            <h3 class="pp-h3">Does a program ask for SOCKS5?</h3>
+            <span>That is a second language for programs that are not browsers. Every proxy here speaks it as well.</span>
+            <b>When to use a SOCKS5 proxy</b>
+          </NuxtLink>
+        </div>
       </div>
     </section>
 
@@ -269,7 +298,7 @@ const faq = computed<Question[]>(() => [
       </div>
     </section>
 
-    <section class="pp-band !pt-0">
+    <section id="sees" class="pp-band !pt-0">
       <div class="pp-in">
         <div class="pp-stack">
           <h2 class="pp-h2">What does a proxy do to what websites see?</h2>
@@ -297,11 +326,23 @@ const faq = computed<Question[]>(() => [
       </div>
     </section>
 
+    <section class="pp-band pp-dim">
+      <div class="pp-in">
+        <div class="pp-stack">
+          <h2 class="pp-h2">Proxy service online: a page, an app or a setting?</h2>
+          <p class="pp-lead">With any proxy service, web or app, ask first where it sits: in a website, in an extra program, or in the settings your device already has.</p>
+        </div>
+        <ul class="pp-uses pp-trio">
+          <li v-for="s in shapes" :key="s.h3"><h3 class="pp-h3">{{ s.h3 }}</h3><p class="pp-soft">{{ s.text }}</p></li>
+        </ul>
+      </div>
+    </section>
+
     <section class="pp-band pp-light">
       <div class="pp-in">
         <div class="pp-stack">
-          <h2 class="pp-h2">A proxy company that fits on one page</h2>
-          <p class="pp-lead">ProxyPal is a proxy server service for people who have never used one. Picture a small proxy shop: three kinds of address on the shelf and one balance to pay from. Here are six things worth asking a proxy service before it gets your money, and what we say to each. Put them to any other proxy provider too.</p>
+          <h2 class="pp-h2">An online proxy service that fits on one page</h2>
+          <p class="pp-lead">ProxyPal is a proxy server service for people who have never used one. Picture a small proxy shop: three kinds of address on the shelf and one balance to pay from. Here are six things worth asking a proxy company before it gets your money, and what we say to each. Put them to any other proxy provider too.</p>
         </div>
         <dl class="pp-rows mt-9">
           <div v-for="h in house" :key="h.q"><dt>{{ h.q }}</dt><dd>{{ h.a }} <NuxtLink v-if="h.more" :to="h.more.to" class="pp-link">{{ h.more.text }}</NuxtLink></dd></div>
@@ -314,7 +355,7 @@ const faq = computed<Question[]>(() => [
 
     <section id="questions" class="pp-band">
       <div class="pp-in">
-        <h2 class="pp-h2">Before you start</h2>
+        <h2 class="pp-h2">Ten questions before the first proxy</h2>
         <QuestionList :items="faq" />
       </div>
     </section>

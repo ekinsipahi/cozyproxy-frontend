@@ -19,13 +19,17 @@ const languages = INTL_MARKETS.filter(m => LAUNCHED_MARKETS.includes(m.code))
   <footer class="pp-foot" lang="en" dir="ltr">
     <div class="pp-in">
       <div class="pp-cols">
-        <div class="pp-stack">
+        <div class="pp-stack pp-sender">
           <NuxtLink to="/" class="pp-logo"><LogoMark :size="38" />{{ SITE.name }}</NuxtLink>
           <p>An address in {{ FACTS.countries }} countries, lent by the gigabyte. Stuck? Write us a ticket from your dashboard, and a person answers.</p>
         </div>
         <nav aria-labelledby="pp-f1">
           <h2 id="pp-f1">Read up</h2>
           <ul><li v-for="p in column('guides')" :key="p.path"><NuxtLink :to="p.path">{{ p.label }}</NuxtLink></li></ul>
+        </nav>
+        <nav aria-labelledby="pp-f4">
+          <h2 id="pp-f4">Kinds of proxy</h2>
+          <ul><li v-for="p in column('kinds')" :key="p.path"><NuxtLink :to="p.path">{{ p.label }}</NuxtLink></li></ul>
         </nav>
         <nav aria-labelledby="pp-f2">
           <h2 id="pp-f2">The shop</h2>

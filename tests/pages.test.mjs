@@ -1,6 +1,6 @@
 // The public pages of the site, held against the one list they are meant to come from (app/data/pages.ts):
-// page files, cache rules, sitemap, robots.txt, titles, links between the pages, and the languages that are
-// written but not switched on (app/data/launched-markets.ts).
+// page files, cache rules, sitemap, robots.txt, titles, links between the pages, the way to the kinds of proxy
+// and to buying one, and the languages that are written but not switched on (app/data/launched-markets.ts).
 //   node tests/pages.test.mjs      (Node 22.18 or newer, no packages)
 import assert from 'node:assert/strict'
 import fs from 'node:fs'
@@ -25,7 +25,7 @@ const { PUBLIC_PAGES } = await import('../app/data/pages.ts')
 const { LAUNCHED_MARKETS } = await import('../app/data/launched-markets.ts')
 const { GROUP_EN, INTL_MARKETS, INTL_PAGES, alternatesOf } = await import('../app/data/intl.ts')
 const { DEVICE_GUIDES } = await import('../app/data/device-guides.ts')
-const { SITE } = await import('../app/data/site.ts')
+const { FACTS, LADDERS, PAY_WITH, SITE } = await import('../app/data/site.ts')
 
 const sorted = list => [...list].sort()
 const serve = async (route) => { const event = {}; const body = await (await import(`../server/routes/${route}.ts`)).default(event); return { body, type: event['Content-Type'] } }
@@ -123,6 +123,31 @@ for (const file of shown) {
   }
 }
 assert.ok(code('app/components/SiteFooter.vue').includes('PUBLIC_PAGES.filter'), 'the footer links every public page from this list')
+
+// ── Buying: the menu and the home page lead to every kind of proxy, the guide names the buttons as the dashboard
+// does, every coin has its line, and no page has a price of its own ──
+const holds = (file, target) => new RegExp(`["']${target}["'#]`).test(code(file))
+assert.ok(code('app/components/SiteHeader.vue').includes("p.column === 'kinds'"), 'the menu takes the kinds of proxy from the list')
+for (const p of PUBLIC_PAGES.filter(p => p.column === 'kinds')) {
+  assert.match(p.label, /^[^:]+: [^:]+$/, `${p.path}: the menu wants a link text like "its name: the same in everyday words"`)
+  assert.ok(holds('app/pages/index.vue', p.path), `the home page does not lead to ${p.path}`)
+}
+for (const file of ['app/components/SiteHeader.vue', 'app/pages/index.vue', 'app/pages/pricing.vue']) assert.ok(holds(file, '/buy-proxy'), `${file} does not lead to the guide for buying`)
+const wordsOf = part => (typeof part === 'string' ? [part] : Object.values(part).flatMap(wordsOf))
+const onButtons = new Set(wordsOf(JSON.parse(fs.readFileSync('i18n/locales/en.json', 'utf8'))))
+for (const button of ['Balance', 'Card', 'Crypto', 'Create proxy', 'Residential', 'Mobile', 'Datacenter', 'Country', 'City', 'Session mode', 'Rotating', 'Sticky', 'Test proxy settings', 'Host', 'Port', 'Username', 'Password']) {
+  assert.ok(onButtons.has(button), `the dashboard does not say "${button}" any more: change the steps on /buy-proxy too`)
+  assert.ok(code(fileOf('/buy-proxy')).includes(button), `the steps on /buy-proxy do not name "${button}"`)
+}
+for (const c of PAY_WITH) if (c.slug !== 'card') assert.match(code(fileOf('/pricing')), new RegExp(`\\b${c.slug}: '`), `/pricing says nothing about ${c.name}`)
+for (const path of paths) assert.doesNotMatch(code(fileOf(path)), /\$\d+\.\d\d/, `${path} has a typed price: take it from usePricing()`)
+// /pricing, /datacenter-proxy and /rotating-proxy say which kinds the first top-up opens next to each other. Every open
+// proxy sets the credit for about one gigabyte aside, at the first step of its prices.
+const aside = (...kinds) => kinds.reduce((sum, kind) => sum + LADDERS[kind][0][1], 0)
+const withExtra = dollars => dollars * (100 + FACTS.firstTopUpBonusPct) / 100
+const all = aside('residential', 'mobile', 'datacenter')
+assert.ok(FACTS.minCrypto >= Math.max(...Object.keys(LADDERS).map(kind => aside(kind))), 'the smallest top-up no longer covers a gigabyte of every kind: see /pricing and step 3 on /buy-proxy')
+assert.ok(withExtra(FACTS.minCrypto) >= aside('residential', 'datacenter') && withExtra(FACTS.minCrypto) < aside('residential', 'mobile') && withExtra(FACTS.minCard) >= all, 'the first top-up opens other kinds than the pages say: search app/pages for "next to each other"')
 
 // ── What people type stays out of the address bar: no email behind a question mark, and no field with a
 // name, which a form sent before the page is ready would write there (the password too) ──
