@@ -3,9 +3,10 @@
  *
  * The shop explains proxies in everyday words, for people who have never used one.
  * Prices on the pages come from the pricing API when it answers (usePricing); the
- * ladders below are the fallback and mirror the backend. Public pages show the lowest
- * price of each kind ("from"), the full table lives in the dashboard. Prices are never
- * rounded to a dollar: they read $0.99, $1.79.
+ * ladders below are the fallback and mirror this shop's own price list in the backend
+ * (apps/billing/shop_prices.py). Public pages show the lowest price of each kind ("from"),
+ * the full table lives in the dashboard. Prices are never rounded to a dollar: they read
+ * $1.04, $1.74.
  * Server routes and nuxt.config read this file too, so it imports nothing.
  */
 export const SITE = {
@@ -33,9 +34,9 @@ export type PoolSlug = 'residential' | 'mobile' | 'datacenter'
 
 /** [biggest single top-up in USD, price per GB]. The first row is the entry rate. */
 export const LADDERS: Record<PoolSlug, Array<[number, number]>> = {
-  residential: [[0, 1.79], [50, 1.59], [250, 1.39], [1000, 1.19], [2000, 0.99]],
-  mobile: [[0, 3.99], [50, 3.59], [250, 3.19], [1000, 2.89], [2000, 2.75], [3500, 2.62], [5000, 2.49]],
-  datacenter: [[0, 0.99], [50, 0.89], [250, 0.79], [1000, 0.69], [2000, 0.66], [3500, 0.63], [5000, 0.59]],
+  residential: [[0, 1.74], [40, 1.54], [180, 1.34], [600, 1.14], [1800, 1.04]],
+  mobile: [[0, 3.84], [40, 3.44], [180, 3.04], [600, 2.74], [1800, 2.54]],
+  datacenter: [[0, 0.94], [40, 0.84], [180, 0.74], [600, 0.64], [1800, 0.61]],
 }
 
 export const usd = (n: number) => `$${n.toFixed(2)}`

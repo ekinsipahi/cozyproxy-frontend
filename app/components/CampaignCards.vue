@@ -83,7 +83,7 @@ const view = computed(() =>
         </div>
       </div>
 
-      <!-- Win-back: capped King (Tier 5, the $2,000 → $0.99 floor) rate for a returning customer -->
+      <!-- Win-back: capped King (the top step, its lowest rate) for a returning customer -->
       <div v-else-if="c.type === 'winback_offer'" class="cc cc--vip">
         <div class="cc__bar" />
         <div class="cc__body">

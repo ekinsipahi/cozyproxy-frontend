@@ -1,16 +1,16 @@
 <script setup lang="ts">
-/** The agreement, for people who do not read agreements. The operator is named in the dashboard only. */
+/** The agreement, for people who do not read agreements. No page names the company: whoever asks is told. */
 const title = 'Terms of service in plain words | ProxyPal'
 const description = 'What you agree to when you open an account at ProxyPal: who can have one, how prepaid credit works, what we promise and what we do not, and how either side ends it.'
 useSeoMeta({ title, description, ogTitle: title, ogDescription: description, ogType: 'website' })
 </script>
 
 <template>
-  <LawSheet trail="Terms" title="Terms of service, in plain words" changed="25 December 2026">
+  <LawSheet trail="Terms" title="Terms of service, in plain words" changed="26 December 2026">
     <template #short>You pay in advance and use it up by the gigabyte. Stay within the law and keep your login to yourself. We work to keep the service running, but we do not promise perfection. Either of us can stop.</template>
 
     <h2>Who agrees with whom</h2>
-    <p>You, and the company that operates ProxyPal (“we”). Its name, registration and address are shown in your dashboard when you are signed in. The agreement covers this website, your account and every proxy you use through it. Together we call that the service.</p>
+    <p>You, and the company that operates ProxyPal (“we”). We send you its name, registration and address when you ask for them: <SupportLink />. The agreement covers this website, your account and every proxy you use through it. Together we call that the service.</p>
     <p>Three more pages belong to the agreement: <NuxtLink to="/legal/privacy" class="pp-link">privacy</NuxtLink>, <NuxtLink to="/legal/refunds" class="pp-link">refunds</NuxtLink> and <NuxtLink to="/legal/acceptable-use" class="pp-link">acceptable use</NuxtLink>. If you open an account or use the service, you have read all four and accept them. If you do not accept them, please do not use it.</p>
 
     <h2>What you get</h2>

@@ -12,11 +12,11 @@ useSeoMeta({ title, description, ogTitle: title, ogDescription: description, ogT
 </script>
 
 <template>
-  <LawSheet trail="Privacy" title="Your data: what stays with us, and what does not" changed="25 December 2026">
+  <LawSheet trail="Privacy" title="Your data: what stays with us, and what does not" changed="26 December 2026">
     <template #short>We keep your email, your payments, how many gigabytes you used, a few IP addresses for security, and what you write to us. We do not keep which websites you open or what you do there. We sell none of it.</template>
 
     <h2>Who holds your data</h2>
-    <p>The company that operates ProxyPal (“we”) is the controller of your data. Its name and registration are shown in your dashboard when you are signed in.</p>
+    <p>The company that operates ProxyPal (“we”) is the controller of your data. Ask for its name and registration here and you get them: <SupportLink />.</p>
 
     <h2>What we keep</h2>
     <ul>

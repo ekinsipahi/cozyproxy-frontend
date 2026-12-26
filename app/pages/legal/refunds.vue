@@ -6,10 +6,10 @@ useSeoMeta({ title, description, ogTitle: title, ogDescription: description, ogT
 </script>
 
 <template>
-  <LawSheet trail="Refunds" title="When you get your money back" changed="25 December 2026">
+  <LawSheet trail="Refunds" title="When you get your money back" changed="26 December 2026">
     <template #short>Unused credit can go back to you if you ask no later than 14 days after the top-up. What you have used is spent. If something broke on our side, tell us, also within 14 days.</template>
 
-    <p>This page is part of the <NuxtLink to="/legal/terms" class="pp-link">terms of service</NuxtLink>. The company behind ProxyPal is named in your dashboard.</p>
+    <p>This page is part of the <NuxtLink to="/legal/terms" class="pp-link">terms of service</NuxtLink>.</p>
 
     <h2>How the credit works</h2>
     <p>You pay first, and the money becomes credit on your balance. Every gigabyte (GB) that travels through your proxies takes something off it. Credit does not expire, so there is no hurry to use it up.</p>

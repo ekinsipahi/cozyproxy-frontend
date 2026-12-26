@@ -85,9 +85,9 @@ const endpoints = [
   "balance_usd": "54.36",
   "currency": "USD",
   "rates": [
-    { "proxy_type": "residential", "name": "Residential Proxies", "price_per_gb": "1.59" },
-    { "proxy_type": "datacenter",  "name": "Datacenter Proxies",  "price_per_gb": "0.89" },
-    { "proxy_type": "mobile",      "name": "Mobile Proxies",       "price_per_gb": "3.59" }
+    { "proxy_type": "residential", "name": "Residential Proxies", "price_per_gb": "1.54" },
+    { "proxy_type": "datacenter",  "name": "Datacenter Proxies",  "price_per_gb": "0.84" },
+    { "proxy_type": "mobile",      "name": "Mobile Proxies",       "price_per_gb": "3.44" }
   ]
 }`,
   },

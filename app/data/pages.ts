@@ -29,8 +29,8 @@ export const PUBLIC_PAGES: PublicPage[] = [
   { path: '/buy-proxy', label: 'How to buy a proxy', line: 'three questions that find the right kind, every click until the first page opens, how to judge a proxy provider, and what private, shared, premium and anonymous mean', changed: '2026-12-26', column: 'shop' },
   { path: '/pricing', label: 'What it costs', line: 'what a gigabyte is, how many you need and what that comes to, what the first top-up buys, how to spend less, and how to pay by card or with a coin', changed: '2026-12-26', column: 'shop' },
   { path: '/contact', label: 'Contact', line: 'how to reach a person', changed: '2026-12-25', column: 'shop' },
-  { path: '/legal/terms', label: 'Terms', line: 'the contract in plain words', changed: '2026-12-25', column: 'rules' },
-  { path: '/legal/privacy', label: 'Privacy', line: 'what is stored about a customer, who else receives something, and for how long', changed: '2026-12-25', column: 'rules' },
-  { path: '/legal/refunds', label: 'Refunds', line: 'when unused credit goes back', changed: '2026-12-25', column: 'rules' },
+  { path: '/legal/terms', label: 'Terms', line: 'the contract in plain words', changed: '2026-12-26', column: 'rules' },
+  { path: '/legal/privacy', label: 'Privacy', line: 'what is stored about a customer, who else receives something, and for how long', changed: '2026-12-26', column: 'rules' },
+  { path: '/legal/refunds', label: 'Refunds', line: 'when unused credit goes back', changed: '2026-12-26', column: 'rules' },
   { path: '/legal/acceptable-use', label: 'Acceptable use', line: 'what a proxy from here may not be used for', changed: '2026-12-25', column: 'rules' },
 ]

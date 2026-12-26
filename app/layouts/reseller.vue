@@ -1,6 +1,4 @@
 <script setup lang="ts">
-import { API } from '~/config/api'
-
 const { t } = useI18n()
 const localePath = useLocalePath()
 const auth = useAuthStore()
@@ -77,7 +75,6 @@ function logout() {
         >
           🚪 {{ t('panel.logout') }}
         </button>
-        <OperatorLine />
       </div>
     </aside>
 
