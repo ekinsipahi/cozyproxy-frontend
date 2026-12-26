@@ -1,6 +1,7 @@
 # ProxyPal
 
-The website and the customer dashboard of proxypal.com. Nuxt 4, rendered on the server, made for Netlify. The proxies,
+The website and the customer dashboard of proxypal.com. Nuxt 4, a Node server on Render: a push to
+`main` goes online. The proxies,
 accounts and payments live in a shared Django backend, which has a repository of its own.
 
 The shop explains proxies to people who have never used one. Its picture is a letter: every website reads the sender's
@@ -20,7 +21,9 @@ It is not online yet. **What has to happen on the day of the domain stands in [L
 | `app/assets/css/post.css` | the look of the public pages (classes `pp-…`); `main.css` belongs to the signed-in part |
 | `server/api/whoami.get.ts` | tells a visitor their own address. Stores and logs nothing |
 | `server/routes` | robots.txt, sitemaps, llms.txt, web manifest |
-| `netlify/edge-functions/crawl-log.js` | reports the visits of search engines |
+| `server/plugins/own-server.ts` | one kept copy per page, Render's own name closed to Google, patient connections |
+| `server/utils/crawl-log.ts` | reports the visits of search engines |
+| `render.yaml`, `.node-version` | how Render builds and starts the shop |
 
 ## Rules
 
@@ -36,9 +39,10 @@ It is not online yet. **What has to happen on the day of the domain stands in [L
 
 ```sh
 npm run dev            # needs the backend on localhost:8000
-npm test               # pages, counting question, crawl log (Node 22.18 or newer)
+npm test               # pages, counting question, server and render.yaml (Node 22.18 or newer)
 npm run test:builder   # the line builder of the dashboard (needs the packages installed)
 npm run build
+npm start              # what was built, the way Render starts it
 ```
 
 The variables are explained in `.env.example`.

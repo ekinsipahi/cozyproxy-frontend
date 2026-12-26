@@ -3,13 +3,13 @@
  * guides. It goes back to the visitor it belongs to and nowhere else: nothing is stored or
  * logged here, and no cache may keep the answer.
  *
- *  - The address: Cloudflare names it when the domain runs through it (cf-connecting-ip),
- *    otherwise Netlify does (x-nf-client-connection-ip). Somebody who writes such a header
- *    himself fools only himself: nothing else reads this answer.
- *  - The place: Netlify describes whoever connected to Netlify (x-nf-geo, JSON in base64).
- *    Behind Cloudflare that would be Cloudflare, so there only Cloudflare's own word counts:
- *    the country always, the city, region and time zone when "Add visitor location headers"
- *    is switched on (Rules > Settings > Managed Transforms).
+ *  - The address and the country: Cloudflare stands in front of Render and names both
+ *    (cf-connecting-ip, cf-ipcountry). Without it, on a computer at home, the connection itself
+ *    is read. Somebody who writes such a header himself fools only himself: nothing else reads
+ *    this answer.
+ *  - City, region and time zone: Cloudflare adds them when it is told to, under its own names
+ *    (cf-ipcity …) or under ours (x-visitor-city …). LAUNCH.md, step 1, says how, and why there
+ *    are two ways. Without them the letter shows the country alone.
  */
 const word = (value: unknown, max = 60) => String(value ?? '').replace(/[\u0000-\u001F\u007F<>]/g, '').trim().slice(0, max)
 
@@ -22,26 +22,12 @@ function utf8(value: unknown): string {
 
 export default defineEventHandler((event) => {
   const h = getRequestHeaders(event)
-  const cloudflare = String(h['cf-connecting-ip'] || '').trim()
-  const ip = (cloudflare || String(h['x-nf-client-connection-ip'] || '').trim()
-    || String(h['x-forwarded-for'] || '').split(',')[0]!.trim() || event.node.req.socket?.remoteAddress || '')
-    .replace(/^::ffff:/i, '')
-
-  let code = '', region = '', city = '', zone = ''
-  if (cloudflare) {
-    code = word(h['cf-ipcountry'], 2)
-    region = word(utf8(h['cf-region']))
-    city = word(utf8(h['cf-ipcity']))
-    zone = word(h['cf-timezone'])
-  } else if (h['x-nf-geo']) {
-    try {
-      const geo = JSON.parse(Buffer.from(String(h['x-nf-geo']), 'base64').toString('utf8'))
-      code = word(geo?.country?.code, 2)
-      region = word(geo?.subdivision?.name)
-      city = word(geo?.city)
-      zone = word(geo?.timezone)
-    } catch { /* no place this time: the address alone is shown */ }
-  }
+  const ip = (String(h['cf-connecting-ip'] || '').trim() || String(h['x-forwarded-for'] || '').split(',')[0]!.trim()
+    || event.node.req.socket?.remoteAddress || '').replace(/^::ffff:/i, '')
+  const code = word(h['cf-ipcountry'], 2).toUpperCase()
+  const region = word(utf8(h['x-visitor-region'] || h['cf-region']))
+  const city = word(utf8(h['x-visitor-city'] || h['cf-ipcity']))
+  const zone = word(h['x-visitor-zone'] || h['cf-timezone'])
 
   setHeader(event, 'Cache-Control', 'private, no-store')
   setHeader(event, 'X-Robots-Tag', 'noindex')

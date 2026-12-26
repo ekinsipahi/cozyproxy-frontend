@@ -78,8 +78,8 @@ assert.deepEqual(sources.filter(file => /googlebot/i.test(code(file))), [])
 const today = await config()
 const cached = Object.entries(today.routeRules).filter(([, rule]) => rule.swr)
 assert.deepEqual(sorted(cached.map(([path]) => path)), sorted(paths))
-for (const [path, rule] of cached) assert.deepEqual(rule, { swr: 3600, headers: { 'Netlify-Vary': 'query=offer' } }, path)
-assert.deepEqual(Object.keys(today.routeRules['/**'].headers), ['X-Frame-Options', 'Content-Security-Policy', 'Referrer-Policy', 'Permissions-Policy'])
+for (const [path, rule] of cached) assert.deepEqual(rule, { swr: 3600 }, path)
+assert.deepEqual(Object.keys(today.routeRules['/**'].headers), ['Strict-Transport-Security', 'X-Content-Type-Options', 'X-Frame-Options', 'Content-Security-Policy', 'Referrer-Policy', 'Permissions-Policy'])
 assert.equal(today.routeRules['/reset-password'].headers['Referrer-Policy'], 'strict-origin')
 assert.ok(!/noindex/i.test(JSON.stringify(today.routeRules)))
 
@@ -161,11 +161,11 @@ const KNOWN = [
   'api.ipify.org', // in the test command a customer copies in the dashboard
 ]
 const foreign = new Set()
-for (const file of [...sources, ...filesIn('server'), ...filesIn('netlify'), ...filesIn('i18n'), 'nuxt.config.ts']) {
+for (const file of [...sources, ...filesIn('server'), ...filesIn('i18n'), 'nuxt.config.ts']) {
   for (const [, host] of code(file).replace(/(^|\s)\/\/.*$/gm, '$1').matchAll(/https?:\/\/([a-z0-9.-]+\.[a-z]{2,})/gi)) if (!KNOWN.includes(host)) foreign.add(`${host} in ${file}`)
 }
-// The crawl log sends its lines to one address, from the edge of the network. No page may carry it.
-assert.deepEqual([...foreign].filter(where => !where.endsWith(' in netlify/edge-functions/crawl-log.js')), [], 'a web address nobody knows about')
+// The crawl log sends its lines to one address, from the server. No page may carry it.
+assert.deepEqual([...foreign].filter(where => !where.endsWith(' in server/utils/crawl-log.ts')), [], 'a web address nobody knows about')
 
 // ── The languages that are written and not switched on ──
 assert.deepEqual(LAUNCHED_MARKETS, [], 'English only at launch: switch a language on in launched-markets.ts and change this line')
@@ -178,7 +178,7 @@ for (const path of Object.values(GROUP_EN)) assert.ok(paths.includes(path), `GRO
 LAUNCHED_MARKETS.push('hu')
 const after = await config()
 assert.deepEqual(pagesBuilt(after), [native, home])
-assert.deepEqual(after.routeRules['/hu/**'], { swr: 3600, headers: { 'Netlify-Vary': 'query=offer' } })
+assert.deepEqual(after.routeRules['/hu/**'], { swr: 3600 })
 const both = await readList(), hungarian = INTL_PAGES.filter(p => p.market === 'hu')
 assert.equal(both.length, paths.length + hungarian.length)
 assert.ok(both.every(u => /^\/(?!uz|bn|bg|az|sr)/.test(u.path)), 'only the language that was switched on')

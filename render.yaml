@@ -1,0 +1,27 @@
+# What Render has to know to build and start ProxyPal: New > Blueprint > this repository. It asks for the one value that
+# says "sync: false" and does the rest. From then on every push to main goes online.
+# Other variables are typed in on Render when there is something to type (Environment); they stay. A value that stands
+# here is changed here: the file wins over the dashboard. Names: .env.example. The whole way: LAUNCH.md.
+services:
+  - type: web
+    name: proxypal
+    runtime: node                 # which version: .node-version
+    region: virginia              # for good. Close to Googlebot and to most people who search in English
+    plan: free                    # falls asleep after 15 minutes without a visitor. Always awake: 0.5c-512mb
+    branch: main
+    autoDeployTrigger: commit
+    buildCommand: npm ci && npm run build
+    startCommand: node .output/server/index.mjs
+    healthCheckPath: /robots.txt
+    maxShutdownDelaySeconds: 30
+    domains:                      # www comes by itself and leads here
+      - proxypal.com
+    envVars:
+      - key: HOST                 # open to Render, not only to the machine itself
+        value: 0.0.0.0
+      - key: NUXT_PUBLIC_SITE_URL
+        value: https://proxypal.com
+      - key: NUXT_PUBLIC_API_BASE # goes into the scripts, so a change needs a new build
+        value: https://api.proxypal.com/api
+      - key: NUXT_PUBLIC_TURNSTILE_SITE_KEY
+        sync: false

@@ -10,26 +10,33 @@ The guides are `/`, `/proxy-settings` and `/change-ip-address`; buying is `/buy-
 proxy are `/residential-proxy`, `/mobile-proxy`, `/datacenter-proxy`, `/rotating-proxy` and `/socks5-proxy`; then
 `/contact` and four pages under `/legal/`.
 
-## 0. Two things to look at first
+## 0. Two things to know first
 
-1. **Netlify.** On 25 December nothing was released on the account any more from 04:43 on. Open Deploys before the
-   push: most likely the credits of the month were used up. One release costs 15 credits, so this site goes up with one push.
+1. **Render, and only Render.** The shop is a Node server that Render builds and starts by the file `render.yaml`. Every
+   push to `main` goes online by itself, there is no other way in.
 2. **The domain.** On 25 December proxypal.com belonged to somebody else and showed a parking page.
 
 ## 1. Domain and DNS
 
-1. Buy proxypal.com and move its DNS to Cloudflare, as with the other shops.
-2. Records (each one first as "DNS only", grey cloud, until the certificate of Netlify or Render is there, then orange):
+1. Buy proxypal.com and add it to Cloudflare, as with the other shops.
+2. Records (each one first as "DNS only", grey cloud, until Render shows its certificate, then orange):
 
 | Name | Type | Goes to | When |
 |---|---|---|---|
 | `api` | CNAME | `proxysterr-backend.onrender.com` | after step 2 |
-| `@` | CNAME (Cloudflare flattens it) | `<site name>.netlify.app` | after step 4 |
-| `www` | CNAME | `<site name>.netlify.app` | after step 4 |
+| `@` | CNAME (Cloudflare flattens it) | the `….onrender.com` name of the shop's service | after step 4 |
+| `www` | CNAME | the same | after step 4 |
 
-3. Cloudflare, SSL/TLS: "Full (strict)".
-4. Cloudflare, Rules > Settings > Managed Transforms: switch on **Add visitor location headers**. Without it the
-   letter on the home page shows the country of the visitor, but no city and no time zone.
+   No AAAA records: Render has no IPv6 addresses.
+3. Cloudflare, SSL/TLS: "Full".
+4. **City and time zone in the letter.** The country comes by itself. For the rest switch on Rules > Settings > Managed
+   Transforms > **Add visitor location headers**, and look at the letter after the release. Render has a Cloudflare of
+   its own in front, and nobody has tried yet whether these headers get past it. If the city stays away, make one rule
+   under Rules > Transform Rules > Modify Request Header, for all requests, "Set dynamic", with three names of our own:
+   `x-visitor-city` = `ip.src.city`, `x-visitor-region` = `ip.src.region`, `x-visitor-zone` = `ip.src.timezone.name`.
+   Without all this the letter shows the country alone, and nothing is broken.
+5. Security > Settings, filter "Bot traffic": the three policies for AI crawlers and agents stay on "Allow", as they are
+   on a new domain. Somebody who asks an assistant how to change an IP address should find us.
 
 ## 2. Backend: one commit, released before the site
 
@@ -59,19 +66,28 @@ visible on the first day:
 ## 3. Repository
 
 A new private repository, then `git remote add origin …` and `git push -u origin main`. One push with everything in it.
-Before that, the trial build has to end with "exit 0":
-`bash seo-audits/denemeler/sira.sh bash seo-audits/netlify-denemesi.sh proxypal`.
+Before that, the trial has to end with "exit 0". It builds the shop with Render's own commands and Node version, starts
+it with the memory of the small instance and walks all pages:
+`bash seo-audits/denemeler/sira.sh bash seo-audits/render-denemesi.sh proxypal`.
 
-## 4. Netlify
+## 4. Render
 
-1. New site from the repository. Command, folder and Node version stand in `netlify.toml`.
-2. Set the variables **before** the first build. The API address is compiled into the scripts, the others are read when
-   the site starts; after a change trigger a new build.
+1. New > Blueprint > the repository. Everything stands in `render.yaml`; Render asks for one value, the public key of
+   step 5. After a few minutes the shop is open under the `….onrender.com` name of the service.
+2. Settings > Custom Domains: `proxypal.com` is there, and Render has added `www`, which leads to it. Set the two records
+   of step 1, then Verify.
+3. When proxypal.com shows the shop: "Render Subdomain" in the same place, Disabled. Until then every page under
+   Render's name says "noindex", so that Google sees one shop and not two.
+4. **Sleep.** With `plan: free` the shop falls asleep after 15 minutes without a visitor, and the next one waits about a
+   minute. That is fine for looking around, not for customers and not for Googlebot. Before step 9 write
+   `plan: 0.5c-512mb` into `render.yaml` and push ($7 a month in December 2026).
+5. The variables. The first three are in `render.yaml` and are changed there. The others are typed in under Environment
+   when they exist, and then "Save, rebuild, and deploy": some of them become part of the scripts.
 
 | Name | On the first day | If it is empty |
 |---|---|---|
-| `NUXT_PUBLIC_SITE_URL` | yes | the built-in https://proxypal.com is used, which is right |
-| `NUXT_PUBLIC_API_BASE` | yes, the address from step 1 with `/api` at the end | the built-in https://api.proxypal.com/api is used |
+| `NUXT_PUBLIC_SITE_URL` | in `render.yaml` | the built-in https://proxypal.com is used, which is right |
+| `NUXT_PUBLIC_API_BASE` | in `render.yaml`, the address from step 1 with `/api` at the end | the built-in https://api.proxypal.com/api is used |
 | `NUXT_PUBLIC_TURNSTILE_SITE_KEY` | yes, step 5 | nobody can sign up or log in with a password |
 | `NUXT_PUBLIC_GOOGLE_CLIENT_ID` | when step 6 is done | there is no Google button |
 | `NUXT_PUBLIC_SUPPORT_EMAIL`, `NUXT_PUBLIC_ABUSE_EMAIL` | when there is a mailbox | the pages name the ticket in the dashboard |
@@ -79,8 +95,6 @@ Before that, the trial build has to end with "exit 0":
 | `NUXT_PUBLIC_GADS_ID`, `NUXT_PUBLIC_GADS_PURCHASE` | no | no Google Ads |
 | `NUXT_PUBLIC_X_PIXEL_ID` | no | no X pixel |
 | `CRAWL_KEY` | only if the collector in step 7 has one | reports go without a key |
-
-3. Domain management: `proxypal.com` is the main name, `www` is sent to it.
 
 ## 5. Turnstile (needed on the first day)
 
@@ -95,8 +109,8 @@ The shops share no ids (owner, 23 December), so ProxyPal gets a Google Cloud pro
 customer reads in Google's window.
 
 1. OAuth client of the type "Web application", JavaScript origins `https://proxypal.com` and `https://www.proxypal.com`.
-2. Its id goes to Netlify (`NUXT_PUBLIC_GOOGLE_CLIENT_ID`) and to Render (`GOOGLE_ALLOWED_CLIENT_IDS`). The variable on
-   Render replaces the built-in list, so write the id that is used today next to the new one, with a comma between.
+2. Its id goes to the service of the shop (`NUXT_PUBLIC_GOOGLE_CLIENT_ID`) and to the service of the backend
+   (`GOOGLE_ALLOWED_CLIENT_IDS`). The variable there replaces the built-in list, so write the id that is used today next to the new one, with a comma between.
 
 ## 7. Crawl log
 

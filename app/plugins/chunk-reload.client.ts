@@ -1,9 +1,9 @@
 /**
  * Recover from post-deploy asset cache mismatches.
  *
- * After a new deploy, a client still holding the OLD HTML — served from the SWR
- * edge cache or the browser's back/forward cache — requests hashed chunk/CSS
- * filenames that no longer exist on the CDN. That surfaces as "Unable to preload
+ * After a new deploy, a client still holding the OLD HTML — from the kept
+ * copy or the browser's back/forward cache — requests hashed chunk/CSS
+ * filenames that no longer exist on the server. That surfaces as "Unable to preload
  * CSS/JS" or a failed dynamic import, and blanks the page. Reload once to pull
  * the fresh HTML + assets. A short time-guard prevents reload loops while still
  * allowing recovery from a later deploy in the same tab.

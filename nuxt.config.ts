@@ -4,29 +4,32 @@ import { LAUNCHED_MARKETS } from './app/data/launched-markets'
 import { PUBLIC_PAGES } from './app/data/pages'
 import { SITE } from './app/data/site'
 
-// Public pages are cached at the edge: a copy is served from the cache and renewed in the
-// background, so crawlers and visitors never wait for a cold function or the backend. Only
-// the pages named in app/data/pages.ts are cached, plus the native-language folders that are
-// switched on (app/data/launched-markets.ts). Sign-in, sign-up and the panels never are.
+// The server keeps a finished public page in its memory and gives everybody that copy. After an
+// hour the next visitor still gets it at once, and a new one is made behind the scenes, so nobody
+// waits for a page to be put together or for the backend. Only the pages named in
+// app/data/pages.ts are kept, plus the native-language folders that are switched on
+// (app/data/launched-markets.ts). Sign-in, sign-up and the panels never are.
 // No public page reads a query, a cookie or the account while it is rendered, so one copy is right
-// for everybody: the cache key leaves out ?utm_source=..., ?ref=... and the rest (naming one
-// parameter is how Netlify is told to ignore the others), and app/plugins/shared-copy.server.ts
-// keeps them out of the copy itself.
-const CACHED = { swr: 3600, headers: { 'Netlify-Vary': 'query=offer' } } // fresh for 1h, then renewed in the background
+// for everybody. server/plugins/own-server.ts finds it under the plain address, without
+// ?utm_source=..., ?ref=... and the rest, and app/plugins/shared-copy.server.ts keeps them out of
+// the copy itself. A new release starts with an empty memory.
+const CACHED = { swr: 3600 } // fresh for 1h, then renewed in the background
 type PublicRule = Partial<typeof CACHED> | { headers: Record<string, string> }
 function publicRules(): Record<string, PublicRule> {
   const rules: Record<string, PublicRule> = {}
   for (const { path } of PUBLIC_PAGES) rules[path] = CACHED
   for (const code of LAUNCHED_MARKETS) rules[`/${code}/**`] = CACHED
+  // A font that changes gets a new name, so a browser may keep the file it has. (The files in
+  // /_nuxt/ come with this header by themselves.)
+  rules['/fonts/**'] = { headers: { 'Cache-Control': 'public, max-age=31536000, immutable' } }
   // Reached from the password mail with a one-time token in the address, which must not travel
   // on as "came from" when a link is opened from there.
   rules['/reset-password'] = { headers: { 'Referrer-Policy': 'strict-origin' } }
   return rules
 }
 
-// Sent with every response: server-rendered pages get them from Nitro, static
-// files from the Netlify _headers file Nitro writes at build. Netlify already
-// adds HSTS and nosniff; these close what was missing.
+// Sent with every response, with pages and with files: one server gives out both.
+//  - Come back by https only, and take a file for what we say it is.
 //  - No other site may put ours in a frame (clickjacking). Frames WE embed
 //    (Turnstile, Google sign-in) are not affected.
 //  - The referrer rule is today's browser default, pinned.
@@ -36,6 +39,8 @@ function publicRules(): Record<string, PublicRule> {
 // analytics and the inline JSON-LD would each need allow-listing, and one miss
 // breaks login or checkout.
 const SECURITY_HEADERS = {
+  'Strict-Transport-Security': 'max-age=31536000',
+  'X-Content-Type-Options': 'nosniff',
   'X-Frame-Options': 'SAMEORIGIN',
   'Content-Security-Policy': "frame-ancestors 'self'",
   'Referrer-Policy': 'strict-origin-when-cross-origin',
@@ -61,6 +66,10 @@ export default defineNuxtConfig({
       if (native >= 0) pages.splice(native, 1)
     },
   },
+
+  // A Node server, started by Render (render.yaml). It is named here because the build would
+  // otherwise guess a host from the variables it finds.
+  nitro: { preset: 'node-server' },
 
   compatibilityDate: '2025-07-15',
   devtools: { enabled: true },
@@ -120,9 +129,9 @@ export default defineNuxtConfig({
 
   i18n: {
     // 27 UI languages (dashboard + site chrome). Strategy is no_prefix and the
-    // server ALWAYS renders English: public pages are SWR-cached at the edge by
-    // path only, so a server-picked locale would leak one visitor's language
-    // into the cached HTML that Googlebot gets. The visitor's language is
+    // server ALWAYS renders English: everybody gets the same copy of a public
+    // page, so a server-picked locale would leak one visitor's language into
+    // the HTML that Googlebot gets. The visitor's language is
     // restored client-side (plugins/locale.client.ts). Search-facing localized
     // copy lives at addresses of its own: /<market>/<slug> (app/data/intl.ts).
     strategy: 'no_prefix',
