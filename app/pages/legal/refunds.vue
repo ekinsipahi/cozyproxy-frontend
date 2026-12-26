@@ -20,13 +20,13 @@ useSeoMeta({ title, description, ogTitle: title, ogDescription: description, ogT
     <h2>Gigabytes you have used</h2>
     <p>They have been delivered, so they <strong>cannot be returned</strong>. Your dashboard shows how many there were.</p>
 
-    <h2>When the fault was ours</h2>
+    <h2>A fault on our side</h2>
     <p>Something you had paid for did not work because of a technical fault on our side? Tell us within 14 days. We check it honestly, and if the fault turns out to be ours, you get the amount concerned as credit or as a refund, whichever fits.</p>
 
-    <h2>When we say no</h2>
+    <h2>When a refund can be refused</h2>
     <p>We can say no, or wait until we have looked into it, if the payment was not genuine, if somebody misuses a chargeback, or if the rules on <NuxtLink to="/legal/acceptable-use" class="pp-link">acceptable use</NuxtLink> were broken.</p>
 
-    <h2>How to ask</h2>
+    <h2>Where to send your request</h2>
     <p>Write to us from the account it is about, through <SupportLink />, and name the top-up. We aim to answer within 3 business days.</p>
 
     <p>If the law of your country gives you consumer rights that no contract can take away, this page does not touch them.</p>

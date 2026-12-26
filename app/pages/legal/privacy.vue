@@ -15,7 +15,7 @@ useSeoMeta({ title, description, ogTitle: title, ogDescription: description, ogT
   <LawSheet trail="Privacy" title="Your data: what stays with us, and what does not" changed="25 December 2026">
     <template #short>We keep your email, your payments, how many gigabytes you used, a few IP addresses for security, and what you write to us. We do not keep which websites you open or what you do there. We sell none of it.</template>
 
-    <h2>Who is responsible</h2>
+    <h2>Who holds your data</h2>
     <p>The company that operates ProxyPal (“we”) is the controller of your data. Its name and registration are shown in your dashboard when you are signed in.</p>
 
     <h2>What we keep</h2>
@@ -56,7 +56,7 @@ useSeoMeta({ title, description, ogTitle: title, ogDescription: description, ogT
     <p>Your account and your payments: as long as the account is active, and after that as long as the law, our accounting or the defense against misuse requires. Then they are deleted or made anonymous for good. Your tickets and the IP addresses in your account go when the account is deleted.</p>
     <p>Two things stay longer than the account: a copy of what was written in the chat, with your email address, and the notes about refused cards.</p>
 
-    <h2>What you can ask for</h2>
+    <h2>Your rights over this data</h2>
     <p>Depending on the law where you live, you can ask to see your data, to have it corrected, moved or deleted, and you can object to some uses or have them restricted. The data protection authority of the place where you live or work takes complaints as well.</p>
 
     <h2>Where to ask</h2>
