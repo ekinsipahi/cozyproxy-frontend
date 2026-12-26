@@ -320,6 +320,7 @@ const faq = computed<Question[]>(() => [
               <li><EyeMark /><span>The clock of your device<small>{{ mine.clock.replaceAll('_', ' ') || 'whatever you have set' }}</small></span></li>
               <li><EyeMark /><span>Accounts you are logged in to<small>log out, or use a second browser</small></span></li>
               <li><EyeMark /><span>Cookies from earlier visits<small>a private window starts without them</small></span></li>
+              <li><EyeMark /><span>Your own address, when a page sets up a call<small>video and voice go around the proxy</small></span></li>
             </ul>
           </div>
         </div>

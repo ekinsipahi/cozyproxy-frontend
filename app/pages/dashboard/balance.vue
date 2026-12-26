@@ -45,13 +45,21 @@ const ladder = computed<Tier[]>(() => {
   const res = (ptypes.value || []).find(p => p.slug === 'residential') || (ptypes.value || [])[0]
   return res ? [...res.tiers].sort((a, b) => Number(a.min_deposit_usd) - Number(b.min_deposit_usd)) : []
 })
+// What sets the price after this top-up: the biggest single one, this one included.
+// Once one of them was $1,000 or more, everything paid in counts together
+// (backend: Wallet.tier_deposit).
+const best = computed(() => Math.max(Number(wallet.value?.best_deposit_usd) || 0, Number(amount.value) || 0))
+const cumulative = computed(() => best.value >= 1000)
+const basis = computed(() => cumulative.value
+  ? Math.round(((Number(wallet.value?.lifetime_deposited_usd) || 0) + (Number(amount.value) || 0)) * 100) / 100
+  : best.value)
 const activeTier = computed<Tier | null>(() => {
   let tier: Tier | null = null
-  for (const tr of ladder.value) if (amount.value >= Number(tr.min_deposit_usd)) tier = tr
+  for (const tr of ladder.value) if (basis.value >= Number(tr.min_deposit_usd)) tier = tr
   return tier || ladder.value[0] || null
 })
 const nextTier = computed<Tier | null>(() =>
-  ladder.value.find(tr => Number(tr.min_deposit_usd) > amount.value
+  ladder.value.find(tr => Number(tr.min_deposit_usd) > basis.value
     && (!activeTier.value || Number(tr.price_per_gb) < Number(activeTier.value.price_per_gb))) || null,
 )
 
@@ -210,7 +218,7 @@ function exportCsv() {
           <!-- Deposit ladder: load more at once, unlock a lower per-GB rate -->
           <div v-if="ladder.length" class="rounded-xl border border-line bg-surface-2 p-3">
             <div class="flex items-center justify-between text-xs">
-              <span class="font-semibold text-fg">{{ t('balancePage.ladderTitle') }}</span>
+              <span class="font-semibold text-fg">{{ t('panel.residential') }}: {{ t('balancePage.ladderTitle') }}</span>
               <span v-if="activeTier" class="font-bold text-brand">${{ Number(activeTier.price_per_gb).toFixed(2) }}/GB</span>
             </div>
             <div class="mt-2 space-y-1">
@@ -225,8 +233,9 @@ function exportCsv() {
               </button>
             </div>
             <p v-if="nextTier" class="mt-2 text-[11px] text-brand">
-              🎉 {{ t('balancePage.ladderNudge', { amount: (Number(nextTier.min_deposit_usd) - amount).toLocaleString('en-US'), rate: Number(nextTier.price_per_gb).toFixed(2) }) }}
+              🎉 {{ t('balancePage.ladderNudge', { amount: (Number(nextTier.min_deposit_usd) - (cumulative ? basis : amount)).toLocaleString('en-US'), rate: Number(nextTier.price_per_gb).toFixed(2) }) }}
             </p>
+            <NuxtLink to="/dashboard" class="mt-2 block text-[11px] text-muted underline hover:text-fg">{{ t('balancePage.ladderOther') }}</NuxtLink>
           </div>
 
           <p v-if="error" class="text-sm text-red-400">{{ error }}</p>

@@ -7,10 +7,10 @@ const localePath = useLocalePath()
 useSeoMeta({ title: () => `${t('panel.faq')} | ${t('brand')}` })
 
 // Written for somebody whose first proxy this is. The price steps themselves are not typed here:
-// the balance page reads them from the pricing API.
+// the dashboard shows all of them, for all three kinds, from the pricing API.
 const items: Array<{ q: string; a: string; to?: string; label?: string }> = [
   { q: 'How am I billed?', a: 'You add credit, and every gigabyte you use comes off it. Nothing renews by itself, and credit does not expire.' },
-  { q: 'Does a bigger top-up make a gigabyte cheaper?', a: 'Yes. The biggest amount you ever added in one go decides your price per GB, and you keep that price when you add less later. Once you have added $1,000 in one go, everything you add counts together. Only what you paid counts, not the extra credit on top.', to: '/dashboard/balance', label: 'All the steps' },
+  { q: 'Does a bigger top-up make a gigabyte cheaper?', a: 'Yes. The biggest amount you ever added in one go decides your price per GB, and you keep that price when you add less later. Once you have added $1,000 or more in one go, everything you ever paid in counts together. Only what you paid counts, not the extra credit on top.', to: '/dashboard', label: 'All the steps' },
   { q: 'Rotating or sticky?', a: `Rotating gives every new connection a new IP. Sticky keeps one for a while: on residential ${FACTS.stickyMinMinutes} to ${FACTS.stickyMaxMinutes} minutes, as long as that home stays online, on mobile about a minute. A datacenter line holds an IP for about ten minutes, and that cannot be set.` },
   { q: 'Where do I put the proxy?', a: 'Open it under My proxies and copy host, port, username and password into the proxy settings of your phone, your computer or your program.', to: '/proxy-settings', label: 'Where that is on your device' },
   { q: 'What is the smallest top-up?', a: `$${FACTS.minCrypto} with crypto, $${FACTS.minCard} by card, every time.` },

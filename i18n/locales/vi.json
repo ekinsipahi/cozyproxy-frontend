@@ -90,6 +90,7 @@
     "testFailRetry": "Bài kiểm tra không thành công sau ba lần thử. Luồng của bạn vẫn đang hoạt động: hãy thử lại sau ít phút hoặc chọn quốc gia khác.",
     "provisioning": "Đang thiết lập…",
     "region": "Khu vực",
+    "regionHint": "Khu vực chỉ giúp rút ngắn danh sách thành phố. Hãy chọn thêm thành phố, nếu không IP của bạn có thể đến từ bất kỳ đâu trong nước.",
     "city": "Thành phố",
     "any": "Bất kỳ",
     "listName": "Tên danh sách",
@@ -181,11 +182,11 @@
     "cumulativeOn": "Chế độ tích lũy",
     "tierExplainTitle": "Cách tính giá của bạn",
     "tierExplainBody": "Giá mỗi GB của bạn được quyết định bởi lần nạp đơn lớn nhất — nạp một lần càng nhiều, mỗi GB càng rẻ, khóa mãi mãi. 7 bậc: $0, $50, $250, $1,000, $2,000, $3,500, $5,000.",
-    "tierExplainCumulative": "Nạp $1,000 trong một lần và bậc thang chuyển sang TÍCH LŨY: mỗi đô la sau đó được cộng dồn hướng tới tổng $2,000 — nơi giá giảm còn $0.99/GB, khóa mãi mãi.",
+    "tierExplainCumulative": "Nạp $1,000 trong một lần và bậc thang chuyển sang TÍCH LŨY: mỗi đô la sau đó được cộng dồn hướng tới tổng $2,000 — nơi giá giảm còn $0.99/GB (Dân cư), khóa mãi mãi.",
     "nextTierCumul": "Nạp thêm ${amount} (tổng) → ${rate}/GB",
     "depositCol": "Deposit",
     "youAreHere": "You're here",
-    "unlockNext": "Deposit ${amount} more to unlock the next tier",
+    "unlockNext": "One top-up of ${amount} unlocks the next tier",
     "levelUpTitle": "Level up! 🎉",
     "levelUpBody": "You reached Tier {n} of {total} — a cheaper per-GB rate, locked in for good.",
     "balanceLoading": "Đang tải số dư của bạn…",
@@ -205,15 +206,16 @@
     "processing": "Đã nhận thanh toán — đang ghi có vào số dư của bạn…",
     "ladderTitle": "Bậc thang nạp tiền — nạp lớn hơn, GB rẻ hơn",
     "ladderBase": "Số tiền bất kỳ",
-    "ladderNudge": "Thêm ${amount} nữa vào lần nạp này → ${rate}/GB, khóa mãi mãi"
+    "ladderNudge": "Thêm ${amount} nữa vào lần nạp này → ${rate}/GB, khóa mãi mãi",
+    "ladderOther": "Di động và datacenter có giá riêng: xem trong bảng điều khiển"
   },
   "referralPage": {
-    "subtitle": "Kiếm {rate}% từ mỗi lần nạp mà người bạn giới thiệu thực hiện — mãi mãi.",
+    "subtitle": "Kiếm {rate}% từ mỗi lần nạp của những người đăng ký qua liên kết của bạn bằng địa chỉ email và mật khẩu.",
     "referred": "Người đã giới thiệu",
     "earned": "Tổng kiếm được",
     "code": "Mã của bạn",
     "yourLink": "Liên kết giới thiệu của bạn",
-    "how": "Chia sẻ liên kết của bạn. Khi ai đó đăng ký qua nó, bạn nhận {rate}% từ mỗi lần nạp họ từng thực hiện, được ghi có ngay vào số dư của bạn."
+    "how": "Chia sẻ liên kết của bạn. Khi ai đó đăng ký qua nó bằng địa chỉ email và mật khẩu, bạn nhận {rate}% từ mỗi lần nạp của họ, được ghi có vào số dư của bạn. Đăng ký bằng nút Google, tài khoản được dùng từ cùng địa chỉ IP với bạn và lần nạp đã được hoàn tiền đều không mang lại gì."
   },
   "lang": "Ngôn ngữ",
   "assistant": {
@@ -249,7 +251,7 @@
     "request": "Yêu cầu",
     "response": "Phản hồi",
     "rateTitle": "Giới hạn tốc độ",
-    "rateBody": "120 yêu cầu mỗi phút cho mỗi khóa. Vượt quá sẽ trả về 429.",
+    "rateBody": "120 yêu cầu mỗi phút cho mỗi tài khoản, tính chung tất cả các khóa. Vượt quá sẽ trả về 429.",
     "errorsTitle": "Lỗi",
     "depositNote": "You need to add credit to your wallet before you can create an API key."
   },

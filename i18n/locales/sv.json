@@ -90,6 +90,7 @@
     "testFailRetry": "Testet gick inte igenom efter tre försök. Din linje är fortfarande aktiv: försök igen om en stund eller välj ett annat land.",
     "provisioning": "Ställer in…",
     "region": "Region",
+    "regionHint": "Regionen gör bara listan över städer kortare. Välj även en stad, annars kan din IP komma från var som helst i landet.",
     "city": "Stad",
     "any": "Valfri",
     "listName": "Listnamn",
@@ -181,11 +182,11 @@
     "cumulativeOn": "Kumulativt läge",
     "tierExplainTitle": "Så funkar din taxa",
     "tierExplainBody": "Ditt pris per GB bestäms av din största enskilda påfyllning — ju mer du fyller på på en gång, desto billigare blir varje GB, låst för gott. 7 nivåer: $0, $50, $250, $1,000, $2,000, $3,500, $5,000.",
-    "tierExplainCumulative": "Sätt in $1,000 på en gång så växlar det till KUMULATIVT: varje dollar därefter räknas mot totalt $2,000 — där GB sjunker till $0.99/GB, låst för alltid.",
+    "tierExplainCumulative": "Sätt in $1,000 på en gång så växlar det till KUMULATIVT: varje dollar därefter räknas mot totalt $2,000 — där GB sjunker till $0.99/GB (Residentiell), låst för alltid.",
     "nextTierCumul": "Sätt in ${amount} till (totalt) → ${rate}/GB",
     "depositCol": "Deposit",
     "youAreHere": "You're here",
-    "unlockNext": "Deposit ${amount} more to unlock the next tier",
+    "unlockNext": "One top-up of ${amount} unlocks the next tier",
     "levelUpTitle": "Level up! 🎉",
     "levelUpBody": "You reached Tier {n} of {total} — a cheaper per-GB rate, locked in for good.",
     "balanceLoading": "Laddar ditt saldo…",
@@ -205,15 +206,16 @@
     "processing": "Betalning mottagen — krediterar ditt saldo…",
     "ladderTitle": "Insättningstrappa — större påfyllning, billigare GB",
     "ladderBase": "Valfritt belopp",
-    "ladderNudge": "Lägg till ${amount} till på denna påfyllning → ${rate}/GB, låst permanent"
+    "ladderNudge": "Lägg till ${amount} till på denna påfyllning → ${rate}/GB, låst permanent",
+    "ladderOther": "Mobil och datacenter har egna priser: de finns i panelen"
   },
   "referralPage": {
-    "subtitle": "Tjäna {rate} % av varje insättning dina värvade gör — för alltid.",
+    "subtitle": "Tjäna {rate} % av varje påfyllning som görs av personer som registrerar sig via din länk med en e-postadress och ett lösenord.",
     "referred": "Värvade personer",
     "earned": "Totalt tjänat",
     "code": "Din kod",
     "yourLink": "Din värvningslänk",
-    "how": "Dela din länk. När någon registrerar sig via den får du {rate} % av varje påfyllning de någonsin gör, krediterat direkt till ditt saldo."
+    "how": "Dela din länk. När någon registrerar sig via den med en e-postadress och ett lösenord får du {rate} % av varje påfyllning de gör, krediterat till ditt saldo. En registrering med Google-knappen, ett konto som används från samma IP-adress som din och en återbetald påfyllning ger ingenting."
   },
   "lang": "Språk",
   "assistant": {
@@ -249,7 +251,7 @@
     "request": "Förfrågan",
     "response": "Svar",
     "rateTitle": "Hastighetsgränser",
-    "rateBody": "120 anrop per minut per nyckel. Överskridande ger 429.",
+    "rateBody": "120 anrop per minut per konto, alla nycklar tillsammans. Överskridande ger 429.",
     "errorsTitle": "Fel",
     "depositNote": "You need to add credit to your wallet before you can create an API key."
   },

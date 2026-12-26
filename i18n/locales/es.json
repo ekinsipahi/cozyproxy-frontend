@@ -90,6 +90,7 @@
     "testFailRetry": "La prueba no funcionó tras tres intentos. Tu línea sigue activa: vuelve a intentarlo en un momento o elige otro país.",
     "provisioning": "Configurando…",
     "region": "Región",
+    "regionHint": "La región solo acorta la lista de ciudades. Elige también una ciudad; si no, tu IP puede ser de cualquier lugar del país.",
     "city": "ciudad",
     "any": "Cualquiera",
     "listName": "Nombre de la lista",
@@ -181,11 +182,11 @@
     "cumulativeOn": "Modo acumulativo",
     "tierExplainTitle": "Cómo funciona tu tarifa",
     "tierExplainBody": "Tu precio por GB lo fija tu mayor recarga individual: cuanto más cargas de una vez, más barato es cada GB, y queda fijado para siempre. 7 niveles: $0, $50, $250, $1,000, $2,000, $3,500, $5,000.",
-    "tierExplainCumulative": "Deposita $1,000 de una vez y pasa a modo ACUMULATIVO: cada dólar posterior cuenta para llegar a $2,000 en total, donde el GB baja a $0.99/GB, fijado para siempre.",
+    "tierExplainCumulative": "Deposita $1,000 de una vez y pasa a modo ACUMULATIVO: cada dólar posterior cuenta para llegar a $2,000 en total, donde el GB baja a $0.99/GB (Residencial), fijado para siempre.",
     "nextTierCumul": "Deposita ${amount} más (total) → ${rate}/GB",
     "depositCol": "Deposit",
     "youAreHere": "You're here",
-    "unlockNext": "Deposit ${amount} more to unlock the next tier",
+    "unlockNext": "One top-up of ${amount} unlocks the next tier",
     "levelUpTitle": "Level up! 🎉",
     "levelUpBody": "You reached Tier {n} of {total} — a cheaper per-GB rate, locked in for good.",
     "balanceLoading": "Cargando tu saldo…",
@@ -205,15 +206,16 @@
     "processing": "Pago recibido: acreditando su saldo...",
     "ladderTitle": "Escala de depósitos: recarga más grande, GB más baratos",
     "ladderBase": "cualquier cantidad",
-    "ladderNudge": "Añade ${amount} más a esta recarga → ${rate}/GB, bloqueado para siempre"
+    "ladderNudge": "Añade ${amount} más a esta recarga → ${rate}/GB, precio fijo para siempre",
+    "ladderOther": "Móvil y centro de datos tienen precios propios: están en tu panel de control"
   },
   "referralPage": {
-    "subtitle": "Gana un {rate} % de cada depósito que realicen tus referidos, para siempre.",
+    "subtitle": "Gana un {rate} % de cada recarga que hagan las personas que se registren a través de tu enlace con una dirección de correo electrónico y una contraseña.",
     "referred": "Personas referidas",
     "earned": "Total ganado",
     "code": "tu codigo",
     "yourLink": "Tu enlace de referencia",
-    "how": "Comparte tu enlace. Cuando alguien se registra a través de él, obtienes el {rate}% de cada recarga que realice, acreditada instantáneamente en tu saldo."
+    "how": "Comparte tu enlace. Cuando alguien se registra a través de él con una dirección de correo electrónico y una contraseña, obtienes el {rate} % de cada recarga que realice, acreditado en tu saldo. Un registro con el botón de Google, una cuenta usada desde la misma dirección IP que la tuya y una recarga reembolsada no generan nada."
   },
   "lang": "Idioma",
   "assistant": {
@@ -249,7 +251,7 @@
     "request": "Solicitud",
     "response": "Respuesta",
     "rateTitle": "Límites de tasa",
-    "rateBody": "120 solicitudes por minuto por clave. Superarlo devuelve 429.",
+    "rateBody": "120 solicitudes por minuto por cuenta, sumando todas las claves. Superarlo devuelve 429.",
     "errorsTitle": "Errores",
     "depositNote": "You need to add credit to your wallet before you can create an API key."
   },

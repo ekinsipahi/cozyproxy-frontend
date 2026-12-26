@@ -90,6 +90,7 @@
     "testFailRetry": "Test nie przeszedł po trzech próbach. Twoja linia nadal jest aktywna: spróbuj ponownie za chwilę lub wybierz inny kraj.",
     "provisioning": "Konfigurowanie…",
     "region": "Region",
+    "regionHint": "Region tylko skraca listę miast. Wybierz też miasto, inaczej twój adres IP może pochodzić z dowolnego miejsca w kraju.",
     "city": "Miasto",
     "any": "Dowolne",
     "listName": "Nazwa listy",
@@ -181,11 +182,11 @@
     "cumulativeOn": "Tryb skumulowany",
     "tierExplainTitle": "Jak działa Twoja stawka",
     "tierExplainBody": "Twoja cena za GB zależy od największego jednorazowego doładowania — im więcej wpłacisz na raz, tym tańszy każdy GB, zablokowane na stałe. 7 poziomów: $0, $50, $250, $1,000, $2,000, $3,500, $5,000.",
-    "tierExplainCumulative": "Wpłać $1,000 za jednym razem, a drabinka przełączy się w tryb SKUMULOWANY: każdy kolejny dolar liczy się do łącznej kwoty $2,000 — przy której cena spada do $0.99/GB, zablokowana na zawsze.",
+    "tierExplainCumulative": "Wpłać $1,000 za jednym razem, a drabinka przełączy się w tryb SKUMULOWANY: każdy kolejny dolar liczy się do łącznej kwoty $2,000 — przy której cena spada do $0.99/GB (Rezydencjalne), zablokowana na zawsze.",
     "nextTierCumul": "Wpłać ${amount} więcej (łącznie) → ${rate}/GB",
     "depositCol": "Deposit",
     "youAreHere": "You're here",
-    "unlockNext": "Deposit ${amount} more to unlock the next tier",
+    "unlockNext": "One top-up of ${amount} unlocks the next tier",
     "levelUpTitle": "Level up! 🎉",
     "levelUpBody": "You reached Tier {n} of {total} — a cheaper per-GB rate, locked in for good.",
     "balanceLoading": "Ładowanie salda…",
@@ -205,15 +206,16 @@
     "processing": "Płatność otrzymana — księgujemy środki…",
     "ladderTitle": "Drabinka wpłat — większe doładowanie, tańszy GB",
     "ladderBase": "Dowolna kwota",
-    "ladderNudge": "Dodaj jeszcze ${amount} do tego doładowania → ${rate}/GB, zablokowane na stałe"
+    "ladderNudge": "Dodaj jeszcze ${amount} do tego doładowania → ${rate}/GB, cena zostaje na stałe",
+    "ladderOther": "Mobilne i serwerowe mają własne ceny: znajdziesz je w panelu"
   },
   "referralPage": {
-    "subtitle": "Zarabiaj {rate}% z każdej wpłaty osób, które polecisz — na zawsze.",
+    "subtitle": "Zarabiaj {rate}% z każdego doładowania osób, które zarejestrują się przez twój link za pomocą adresu e-mail i hasła.",
     "referred": "Poleconych osób",
     "earned": "Łącznie zarobione",
     "code": "Twój kod",
     "yourLink": "Twój link polecający",
-    "how": "Udostępnij swój link. Gdy ktoś zarejestruje się przez niego, otrzymasz {rate}% z każdego jego doładowania, księgowane natychmiast na twoje saldo."
+    "how": "Udostępnij swój link. Gdy ktoś zarejestruje się przez niego za pomocą adresu e-mail i hasła, otrzymasz {rate}% z każdego jego doładowania, księgowane na twoje saldo. Rejestracja przyciskiem Google, konto używane z tego samego adresu IP co twoje oraz zwrócone doładowanie nie przynoszą żadnej prowizji."
   },
   "lang": "Język",
   "assistant": {
@@ -249,7 +251,7 @@
     "request": "Żądanie",
     "response": "Odpowiedź",
     "rateTitle": "Limity",
-    "rateBody": "120 żądań na minutę na klucz. Przekroczenie zwraca 429.",
+    "rateBody": "120 żądań na minutę na konto, łącznie dla wszystkich kluczy. Przekroczenie zwraca 429.",
     "errorsTitle": "Błędy",
     "depositNote": "You need to add credit to your wallet before you can create an API key."
   },

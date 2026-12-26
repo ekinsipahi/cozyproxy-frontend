@@ -19,6 +19,8 @@ export const FACTS = {
   /** addresses in the home (residential) pool */
   pool: '26M+',
   countries: '180+',
+  /** Countries with phone addresses: fewer than with home addresses. */
+  mobileCountries: '130+',
   minCrypto: 5,
   minCard: 15,
   firstTopUpBonusPct: 10,

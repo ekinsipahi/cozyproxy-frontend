@@ -202,7 +202,7 @@ const faq: Question[] = [
           <li><h3 class="pp-h3">How do I hide my IP address in one browser only?</h3><p class="pp-soft">Set the proxy in Firefox. That window shows the other address, and everything else on your computer keeps yours.</p></li>
           <li><h3 class="pp-h3">How to hide my IP address on my phone</h3><p class="pp-soft">On an iPhone with iCloud+, Private Relay does it in Safari and keeps your country. A Pixel 7 or newer comes with a VPN by Google where Google offers it, without a choice of country. If the country should change as well, put a proxy into the Wi-Fi settings.</p></li>
           <li><h3 class="pp-h3">How to hide IP address and location at the same time</h3><p class="pp-soft">Pick an address in another place, and say no when a page asks for your location. Further down is the list of what else gives a place away.</p></li>
-          <li><h3 class="pp-h3">Who still knows the real one?</h3><p class="pp-soft">Whoever stands in between: the VPN, Apple, or the proxy. So choose somebody you can reach, and read what they keep. <NuxtLink to="/legal/privacy" class="pp-link">Here is what we keep</NuxtLink></p></li>
+          <li><h3 class="pp-h3">Who still knows the real one?</h3><p class="pp-soft">Whoever stands in between: the VPN, Apple, or the proxy. So choose somebody you can reach, and read what they keep. <NuxtLink to="/legal/privacy" class="pp-link">Here is what we keep</NuxtLink>. A page that sets up a video or voice call can read it as well, because calls go around a proxy.</p></li>
         </ul>
         <div class="pp-stack mt-14">
           <h2 class="pp-h2">Can I make up a fake IP address?</h2>

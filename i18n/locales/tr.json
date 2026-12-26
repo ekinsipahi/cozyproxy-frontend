@@ -90,6 +90,7 @@
     "testFailRetry": "Test üç denemenin ardından geçemedi. Hattın hâlâ aktif: birazdan tekrar dene ya da başka bir ülke seç.",
     "provisioning": "Kuruluyor…",
     "region": "Bölge",
+    "regionHint": "Bölge yalnızca şehir listesini kısaltır. Bir şehir de seç, yoksa IP'n ülkenin herhangi bir yerinden olabilir.",
     "city": "Şehir",
     "any": "Hepsi",
     "listName": "Liste adı",
@@ -181,11 +182,11 @@
     "cumulativeOn": "Kümülatif mod",
     "tierExplainTitle": "Fiyatın nasıl işliyor",
     "tierExplainBody": "GB fiyatını en büyük tek seferlik yüklemen belirler — tek seferde ne kadar çok yüklersen her GB o kadar ucuzlar ve kalıcı olarak kilitlenir. 7 kademe: $0, $50, $250, $1,000, $2,000, $3,500, $5,000.",
-    "tierExplainCumulative": "Tek seferde $1,000 yükle, mod KÜMÜLATİF'e geçsin: sonrasında yüklediğin her dolar toplam $2,000 hedefine sayılır — orada GB $0.99/GB'ye düşer ve sonsuza dek kilitlenir.",
+    "tierExplainCumulative": "Tek seferde $1,000 yükle, mod KÜMÜLATİF'e geçsin: sonrasında yüklediğin her dolar toplam $2,000 hedefine sayılır — orada GB $0.99/GB (Residential (Ev))'ye düşer ve sonsuza dek kilitlenir.",
     "nextTierCumul": "${amount} daha yükle (toplam) → ${rate}/GB",
     "depositCol": "Deposit",
     "youAreHere": "You're here",
-    "unlockNext": "Deposit ${amount} more to unlock the next tier",
+    "unlockNext": "One top-up of ${amount} unlocks the next tier",
     "levelUpTitle": "Level up! 🎉",
     "levelUpBody": "You reached Tier {n} of {total} — a cheaper per-GB rate, locked in for good.",
     "balanceLoading": "Bakiyen yükleniyor…",
@@ -205,15 +206,16 @@
     "processing": "Ödeme alındı — bakiyene ekleniyor…",
     "ladderTitle": "Yükleme merdiveni — tek seferde çok yükle, GB ucuzlasın",
     "ladderBase": "Herhangi bir tutar",
-    "ladderNudge": "Bu yüklemeye ${amount} daha ekle → ${rate}/GB, kalıcı kilit"
+    "ladderNudge": "Bu yüklemeye ${amount} daha ekle → ${rate}/GB, kalıcı kilit",
+    "ladderOther": "Mobil ve datacenter'ın kendi fiyatları var: panelinde görebilirsin"
   },
   "referralPage": {
-    "subtitle": "Refer ettiğin kişilerin her yüklemesinin %{rate}'ini kazan — ömür boyu.",
+    "subtitle": "Linkinden e-posta adresi ve şifreyle kayıt olan kişilerin her yüklemesinden yüzde {rate} kazan.",
     "referred": "Refer edilen kişi",
     "earned": "Toplam kazanç",
     "code": "Kodun",
     "yourLink": "Referans linkin",
-    "how": "Linkini paylaş. Biri onunla kayıt olursa, yaptığı her yüklemenin %{rate}'i anında bakiyene eklenir."
+    "how": "Linkini paylaş. Biri onunla e-posta adresi ve şifre kullanarak kayıt olursa, yaptığı her yüklemenin yüzde {rate} kadarı bakiyene eklenir. Google düğmesiyle yapılan kayıt, seninkiyle aynı IP adresinden kullanılan hesap ve iade edilen yükleme hiçbir şey kazandırmaz."
   },
   "lang": "Dil",
   "assistant": {
@@ -249,7 +251,7 @@
     "request": "İstek",
     "response": "Yanıt",
     "rateTitle": "Rate limit",
-    "rateBody": "Anahtar başına dakikada 120 istek. Aşarsan 429 döner.",
+    "rateBody": "Hesap başına dakikada 120 istek, tüm anahtarlar birlikte. Aşarsan 429 döner.",
     "errorsTitle": "Hatalar",
     "depositNote": "You need to add credit to your wallet before you can create an API key."
   },

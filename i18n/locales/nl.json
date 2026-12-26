@@ -90,6 +90,7 @@
     "testFailRetry": "De test is na drie pogingen niet gelukt. Je lijn is nog steeds actief: probeer het zo dadelijk opnieuw of kies een ander land.",
     "provisioning": "Instellen…",
     "region": "Regio",
+    "regionHint": "De regio maakt alleen de lijst met steden korter. Kies ook een stad, anders kan je IP overal in het land vandaan komen.",
     "city": "Stad",
     "any": "Elke",
     "listName": "Lijstnaam",
@@ -181,11 +182,11 @@
     "cumulativeOn": "Cumulatieve modus",
     "tierExplainTitle": "Hoe je tarief werkt",
     "tierExplainBody": "Je prijs per GB wordt bepaald door je grootste enkele opwaardering — hoe meer je in één keer oplaadt, hoe goedkoper elke GB, voorgoed vastgezet. 7 niveaus: $0, $50, $250, $1,000, $2,000, $3,500, $5,000.",
-    "tierExplainCumulative": "Stort $1,000 in één keer en het schakelt over naar CUMULATIEF: elke dollar daarna telt mee voor $2,000 in totaal — waar de prijs daalt naar $0.99/GB, voor altijd vastgezet.",
+    "tierExplainCumulative": "Stort $1,000 in één keer en het schakelt over naar CUMULATIEF: elke dollar daarna telt mee voor $2,000 in totaal — waar de prijs daalt naar $0.99/GB (Residentieel), voor altijd vastgezet.",
     "nextTierCumul": "Stort ${amount} meer (totaal) → ${rate}/GB",
     "depositCol": "Deposit",
     "youAreHere": "You're here",
-    "unlockNext": "Deposit ${amount} more to unlock the next tier",
+    "unlockNext": "One top-up of ${amount} unlocks the next tier",
     "levelUpTitle": "Level up! 🎉",
     "levelUpBody": "You reached Tier {n} of {total} — a cheaper per-GB rate, locked in for good.",
     "balanceLoading": "Je saldo wordt geladen…",
@@ -205,15 +206,16 @@
     "processing": "Betaling ontvangen — je saldo bijschrijven…",
     "ladderTitle": "Stortingsladder — grotere opwaardering, goedkopere GB",
     "ladderBase": "Elk bedrag",
-    "ladderNudge": "Voeg nog ${amount} toe aan deze opwaardering → ${rate}/GB, voorgoed vastgezet"
+    "ladderNudge": "Voeg nog ${amount} toe aan deze opwaardering → ${rate}/GB, voorgoed vastgezet",
+    "ladderOther": "Mobiel en datacenter hebben eigen prijzen: die staan in je dashboard"
   },
   "referralPage": {
-    "subtitle": "Verdien {rate}% van elke storting die je referrals doen — voor altijd.",
+    "subtitle": "Verdien {rate}% van elke opwaardering door mensen die zich via je link aanmelden met een e-mailadres en een wachtwoord.",
     "referred": "Aangebrachte mensen",
     "earned": "Totaal verdiend",
     "code": "Je code",
     "yourLink": "Je referrallink",
-    "how": "Deel je link. Als iemand zich via de link aanmeldt, krijg je {rate}% van elke opwaardering die diegene ooit doet, direct bijgeschreven op je saldo."
+    "how": "Deel je link. Als iemand zich via de link aanmeldt met een e-mailadres en een wachtwoord, krijg je {rate}% van elke opwaardering die diegene doet, bijgeschreven op je saldo. Een aanmelding met de Google-knop, een account dat vanaf hetzelfde IP-adres als het jouwe wordt gebruikt en een terugbetaalde opwaardering leveren niets op."
   },
   "lang": "Taal",
   "assistant": {
@@ -249,7 +251,7 @@
     "request": "Verzoek",
     "response": "Antwoord",
     "rateTitle": "Ratelimieten",
-    "rateBody": "120 verzoeken per minuut per sleutel. Daarboven volgt 429.",
+    "rateBody": "120 verzoeken per minuut per account, alle sleutels samen. Daarboven volgt 429.",
     "errorsTitle": "Fouten",
     "depositNote": "You need to add credit to your wallet before you can create an API key."
   },

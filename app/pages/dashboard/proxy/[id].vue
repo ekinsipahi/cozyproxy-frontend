@@ -582,6 +582,7 @@ function downloadList() {
             <option value="">{{ t('builder.any') }}</option>
             <option v-for="r in regions" :key="r" :value="r">{{ r.replace(/\+/g, ' ') }}</option>
           </select>
+          <p v-if="region && !city" class="mt-1 text-xs font-medium text-fg">{{ t('builder.regionHint') }}</p>
         </div>
         <p v-if="geoLoading" class="mt-3 text-xs text-muted" role="status">{{ t('builder.geoLoading') }}</p>
         <p v-if="geoError" class="mt-3 text-xs text-red-400" role="alert">{{ t('builder.geoError') }}</p>

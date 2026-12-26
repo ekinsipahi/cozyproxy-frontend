@@ -90,6 +90,7 @@
     "testFailRetry": "テストは3回試行しても完了しませんでした。回線は引き続き有効です。しばらくしてから再度お試しいただくか、別の国をお選びください。",
     "provisioning": "セットアップ中…",
     "region": "地域",
+    "regionHint": "地域は市の一覧を絞り込むだけです。市も選んでください。選ばない場合、IP は国内のどこのものにもなる可能性があります。",
     "city": "市",
     "any": "どれでも",
     "listName": "リスト名",
@@ -181,11 +182,11 @@
     "cumulativeOn": "累積モード",
     "tierExplainTitle": "料金の仕組み",
     "tierExplainBody": "GB単価は、1回あたりの最大チャージ額で決まります — 一度に多くチャージするほど、すべてのGBが安くなり、その単価は永久に固定されます。全7ティア：$0、$50、$250、$1,000、$2,000、$3,500、$5,000。",
-    "tierExplainCumulative": "一度に$1,000を入金すると「累積」モードに切り替わります：以降の入金はすべて合計$2,000に向けて加算され、到達するとGB単価が$0.99/GBに下がり、永久に固定されます。",
+    "tierExplainCumulative": "一度に$1,000を入金すると「累積」モードに切り替わります：以降の入金はすべて合計$2,000に向けて加算され、到達するとGB単価が$0.99/GB (住宅用)に下がり、永久に固定されます。",
     "nextTierCumul": "あと${amount}入金（合計）→ ${rate}/GB",
     "depositCol": "Deposit",
     "youAreHere": "You're here",
-    "unlockNext": "Deposit ${amount} more to unlock the next tier",
+    "unlockNext": "One top-up of ${amount} unlocks the next tier",
     "levelUpTitle": "Level up! 🎉",
     "levelUpBody": "You reached Tier {n} of {total} — a cheaper per-GB rate, locked in for good.",
     "balanceLoading": "残高を読み込み中…",
@@ -205,15 +206,16 @@
     "processing": "支払いを受領しました - 残高に入金されています…",
     "ladderTitle": "デポジットラダー — より大きなチャージ、より安価な GB",
     "ladderBase": "いくらでも",
-    "ladderNudge": "このトップアップにさらに ${amount} を追加 → ${rate}/GB、永久にロックされます"
+    "ladderNudge": "このトップアップにさらに ${amount} を追加 → ${rate}/GB、永久にロックされます",
+    "ladderOther": "モバイルとデータセンターは別料金です。ダッシュボードで確認できます"
   },
   "referralPage": {
-    "subtitle": "紹介による入金ごとに {rate}% を永久に獲得できます。",
+    "subtitle": "メールアドレスとパスワードを使ってあなたのリンクから登録した人のチャージごとに、{rate}% を獲得できます。",
     "referred": "紹介された人",
     "earned": "獲得総額",
     "code": "あなたのコード",
     "yourLink": "あなたの紹介リンク",
-    "how": "リンクを共有してください。誰かがそれを介してサインアップすると、その人が行ったすべてのチャージの {rate}% が即座に残高に入金されます。"
+    "how": "リンクを共有してください。誰かがそのリンクからメールアドレスとパスワードで登録すると、その人が行うすべてのチャージの {rate}% が残高に入金されます。Google ボタンでの登録、あなたと同じ IP アドレスから利用されたアカウント、返金されたチャージは報酬の対象外です。"
   },
   "lang": "言語",
   "assistant": {
@@ -249,7 +251,7 @@
     "request": "リクエスト",
     "response": "レスポンス",
     "rateTitle": "レート制限",
-    "rateBody": "キーごとに毎分120リクエスト。超過すると429を返します。",
+    "rateBody": "アカウントごとに毎分120リクエスト（すべてのキーの合計）。超過すると429を返します。",
     "errorsTitle": "エラー",
     "depositNote": "You need to add credit to your wallet before you can create an API key."
   },

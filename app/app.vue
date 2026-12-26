@@ -43,7 +43,7 @@ useJsonLd(() => ({
       name: SITE.name,
       url: requestURL.origin,
       logo: { '@type': 'ImageObject', url: `${requestURL.origin}/favicon-512.png`, width: 512, height: 512 },
-      description: 'Proxies for people who have never used one: home, phone and server addresses in 180+ countries, paid by the gigabyte.',
+      description: 'Proxies for people who have never used one: home addresses in 180+ countries, phone and server addresses too, paid by the gigabyte.',
     },
     {
       '@type': 'WebSite',

@@ -45,8 +45,8 @@ const note = computed(() => {
       : slug === 'residential' && stays.value
         ? 'It can leave earlier, when that home goes offline.'
         : opens.value === 'unsure'
-          ? 'A home address suits most pages. If it turns out to be the wrong kind, take another one: the credit is the same.'
-          : 'If a page does not open with this kind, try another one: the credit is the same.'
+          ? 'A home address suits most pages. If it turns out to be the wrong kind, delete that proxy and open another kind: the credit it has not used is free again.'
+          : 'If a page does not open with this kind, delete that proxy and try another kind: the credit it has not used is free again.'
   return { ...KINDS[slug], slug, setting, word, place: city.value ? 'A country, then a city' : 'A country' }
 })
 
@@ -60,17 +60,17 @@ const words = [
 ]
 
 const steps = [
-  { h3: 'Open an account', shot: [['Email', 'you@example.com'], ['Password', '••••••••']], text: 'You type in an email address, choose a password, and that is the whole form. No ID, no phone number.' },
+  { h3: 'Open an account', shot: [['Email', 'you@example.com'], ['Password', '••••••••']], text: 'An email address and a password are enough. The field for a name can stay empty. No ID, no phone number.' },
   { h3: 'Add a little credit', shot: [['Balance', 'Card | Crypto'], ['Amount', `$${FACTS.minCrypto}.00`]], text: `Choose Balance, then Card or Crypto, then the amount. The least is $${FACTS.minCrypto} with crypto and $${FACTS.minCard} by card, and your first top-up counts for ${FACTS.firstTopUpBonusPct}% more.` },
   { h3: 'Choose the kind', shot: [['Create proxy', ''], ['Residential', 'home'], ['Mobile', 'phone'], ['Datacenter', 'server']], text: 'Press Create proxy, then Configure under the kind from your note. A proxy opens when your balance covers about one gigabyte of its kind, and the smallest top-up does. The four details are there a moment later.' },
   { h3: 'Choose the country', shot: [['Country', 'Canada'], ['City', 'Any'], ['Session mode', 'Sticky']], text: 'Say which country the address should be in, and which city if that matters. Session mode starts on Rotating, a new address with every connection. That is fine for reading. Before you log in anywhere or fill a basket, set it to Sticky. On a phone address that holds for about a minute only, on a home address for as long as you set it, up to two hours.' },
-  { h3: 'Copy four details', shot: [['Host', 'HOST'], ['Port', 'PORT'], ['Username', '••••'], ['Password', '••••']], text: 'Press Test proxy settings first. It answers with the address a website would read. Then copy the four, one button each, and paste them into the proxy page of your phone or computer. If you change something in the dashboard later, copy them again.', more: { to: '/proxy-settings#devices', text: 'Where that page is' } },
+  { h3: 'Copy four details', shot: [['Host', 'HOST'], ['Port', 'PORT'], ['Username', '••••'], ['Password', '••••']], text: 'Press Test proxy settings first. If it answers with an address, your proxy works. The pages you open will usually show another address in the country you chose, so do not compare the two. Then copy the four, one button each, and paste them into the proxy page of your phone or computer. If you change something in the dashboard later, copy them again, and close the browser completely before you use them: it remembers the old username until then.', more: { to: '/proxy-settings#devices', text: 'Where that page is' } },
   { h3: 'Open your first page', shot: [['Before', 'your country'], ['Now', 'Canada']], text: 'Start with our own front page: the letter at the top shows the country you arrive from. Then go to the page you wanted. Finished? Switch the proxy off where you switched it on. The credit stays.' },
 ]
 
 const compare = computed(() => [
   ['Who runs it', 'Somebody you cannot ask', 'A company with terms, a privacy page and a person who answers'],
-  ['Who uses it with you', 'Everybody who found the same list', 'Other customers of the same shop'],
+  ['Who uses it with you', 'Everybody who found the same list', 'Other paying customers'],
   ['The country', 'The one it happens to stand in', 'The one you choose'],
   ['When it stops working', 'You look for the next one', 'You take another address, and the credit is the same'],
   ['What it costs', 'Nothing in money', `Here from ${usd(floor('datacenter'))} a gigabyte`],
@@ -146,7 +146,7 @@ const faq = computed<Question[]>(() => [
             </li>
             <li>
               <h3 id="ask-3" class="pp-h3">Is the country enough, or must it be a city?</h3>
-              <p class="pp-soft">You choose the country for every kind, out of {{ FACTS.countries }}. Home and phone addresses can also be narrowed down to a city where there are some. Server addresses go by country.</p>
+              <p class="pp-soft">You choose the country for every kind: out of {{ FACTS.countries }} for home addresses, out of {{ FACTS.mobileCountries }} for phone addresses. Home and phone addresses can also be narrowed down to a city where there are some. Server addresses go by country.</p>
               <div class="pp-opts" role="group" aria-labelledby="ask-3">
                 <button type="button" class="pp-pick" :aria-pressed="!city" @click="city = false">The country is enough</button>
                 <button type="button" class="pp-pick" :aria-pressed="city" @click="city = true">It must be a city</button>

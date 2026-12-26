@@ -122,7 +122,7 @@ const faq = computed<Question[]>(() => [
         <ol class="pp-steps">
           <li><span class="pp-n" aria-hidden="true">1</span><h3 class="pp-h3">Start small</h3><p class="pp-soft">${{ FACTS.minCrypto }} with crypto, ${{ FACTS.minCard }} by card. Either covers at least one gigabyte of any kind.</p></li>
           <li><span class="pp-n" aria-hidden="true">2</span><h3 class="pp-h3">Get the first-time extra</h3><p class="pp-soft">The first top-up counts for {{ FACTS.firstTopUpBonusPct }}% more: pay $50 and use ${{ 50 + 50 * FACTS.firstTopUpBonusPct / 100 }}.</p></li>
-          <li><span class="pp-n" aria-hidden="true">3</span><h3 class="pp-h3">Top up more only when you know you need it</h3><p class="pp-soft">A bigger amount in one go lowers the price from then on. Five small ones do not add up for this.</p></li>
+          <li><span class="pp-n" aria-hidden="true">3</span><h3 class="pp-h3">Top up more only when you know you need it</h3><p class="pp-soft">A bigger amount in one go lowers the price from then on. Five small ones do not add up for this. Only after one top-up of $1,000 or more does everything you ever paid in count together.</p></li>
         </ol>
         <h3 id="first" class="pp-h3 mt-14">What your first top-up buys</h3>
         <table class="pp-table !mt-5">

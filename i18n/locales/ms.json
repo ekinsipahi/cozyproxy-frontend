@@ -90,6 +90,7 @@
     "testFailRetry": "Ujian tidak berjaya selepas tiga percubaan. Talian anda masih aktif: cuba lagi sebentar lagi atau pilih negara lain.",
     "provisioning": "Menyediakan…",
     "region": "Wilayah",
+    "regionHint": "Wilayah hanya memendekkan senarai bandar. Pilih bandar juga, jika tidak IP anda boleh datang dari mana-mana sahaja di negara itu.",
     "city": "Bandar",
     "any": "Mana-mana",
     "listName": "Nama senarai",
@@ -181,11 +182,11 @@
     "cumulativeOn": "Mod kumulatif",
     "tierExplainTitle": "Cara kadar anda berfungsi",
     "tierExplainBody": "Harga per GB anda ditetapkan oleh tambah nilai tunggal terbesar anda — semakin banyak anda tambah sekali gus, semakin murah setiap GB, dikunci untuk selamanya. 7 peringkat: $0, $50, $250, $1,000, $2,000, $3,500, $5,000.",
-    "tierExplainCumulative": "Deposit $1,000 sekali gus dan ia bertukar kepada KUMULATIF: setiap dolar selepas itu dikira ke arah jumlah $2,000 — di mana GB turun ke $0.99/GB, dikunci selamanya.",
+    "tierExplainCumulative": "Deposit $1,000 sekali gus dan ia bertukar kepada KUMULATIF: setiap dolar selepas itu dikira ke arah jumlah $2,000 — di mana GB turun ke $0.99/GB (Kediaman), dikunci selamanya.",
     "nextTierCumul": "Deposit ${amount} lagi (jumlah) → ${rate}/GB",
     "depositCol": "Deposit",
     "youAreHere": "You're here",
-    "unlockNext": "Deposit ${amount} more to unlock the next tier",
+    "unlockNext": "One top-up of ${amount} unlocks the next tier",
     "levelUpTitle": "Level up! 🎉",
     "levelUpBody": "You reached Tier {n} of {total} — a cheaper per-GB rate, locked in for good.",
     "balanceLoading": "Memuatkan baki anda…",
@@ -205,15 +206,16 @@
     "processing": "Bayaran diterima — mengkreditkan baki anda…",
     "ladderTitle": "Tangga deposit — tambah nilai lebih besar, GB lebih murah",
     "ladderBase": "Sebarang jumlah",
-    "ladderNudge": "Tambah ${amount} lagi pada tambah nilai ini → ${rate}/GB, dikunci kekal"
+    "ladderNudge": "Tambah ${amount} lagi pada tambah nilai ini → ${rate}/GB, dikunci kekal",
+    "ladderOther": "Mudah alih dan pusat data ada harga sendiri: lihat di papan pemuka"
   },
   "referralPage": {
-    "subtitle": "Peroleh {rate}% daripada setiap deposit yang dibuat oleh orang yang anda rujuk — selamanya.",
+    "subtitle": "Peroleh {rate}% daripada setiap tambah nilai yang dibuat oleh orang yang mendaftar melalui pautan anda dengan alamat e-mel dan kata laluan.",
     "referred": "Orang dirujuk",
     "earned": "Jumlah diperoleh",
     "code": "Kod anda",
     "yourLink": "Pautan rujukan anda",
-    "how": "Kongsi pautan anda. Apabila seseorang mendaftar melaluinya, anda memperoleh {rate}% daripada setiap tambah nilai yang mereka buat, dikreditkan terus ke baki anda."
+    "how": "Kongsi pautan anda. Apabila seseorang mendaftar melaluinya dengan alamat e-mel dan kata laluan, anda memperoleh {rate}% daripada setiap tambah nilai yang mereka buat, dikreditkan ke baki anda. Pendaftaran dengan butang Google, akaun yang digunakan dari alamat IP yang sama dengan anda dan tambah nilai yang telah dibayar balik tidak menghasilkan apa-apa."
   },
   "lang": "Bahasa",
   "assistant": {
@@ -249,7 +251,7 @@
     "request": "Permintaan",
     "response": "Respons",
     "rateTitle": "Had kadar",
-    "rateBody": "120 permintaan seminit setiap kunci. Melebihinya memulangkan 429.",
+    "rateBody": "120 permintaan seminit setiap akaun, gabungan semua kunci. Melebihinya memulangkan 429.",
     "errorsTitle": "Ralat",
     "depositNote": "You need to add credit to your wallet before you can create an API key."
   },

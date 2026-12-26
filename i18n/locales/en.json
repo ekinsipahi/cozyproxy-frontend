@@ -93,6 +93,7 @@
     "testFailRetry": "The test did not get through after three tries. Your line is still active: try again in a moment or pick another country.",
     "provisioning": "Setting up…",
     "region": "Region",
+    "regionHint": "The region only shortens the list of cities. Pick a city too, or your IP can come from anywhere in the country.",
     "city": "City",
     "any": "Any",
     "listName": "List name",
@@ -185,11 +186,11 @@
     "cumulativeOn": "Cumulative mode",
     "tierExplainTitle": "How your rate works",
     "tierExplainBody": "Your per-GB price is set by your biggest single top-up — the more you load at once, the cheaper every GB, locked in for good. 7 tiers: $0, $50, $250, $1,000, $2,000, $3,500, $5,000.",
-    "tierExplainCumulative": "Deposit $1,000 in one go and it switches to CUMULATIVE: every dollar after that counts toward $2,000 total — where GB drops to $0.99/GB, locked forever.",
+    "tierExplainCumulative": "Deposit $1,000 in one go, and from then on everything you have ever paid in counts together. At $2,000 in total a residential GB costs $0.99. The table below shows the mobile and datacenter rates of every step.",
     "nextTierCumul": "Deposit ${amount} more (total) → ${rate}/GB",
     "depositCol": "Deposit",
     "youAreHere": "You're here",
-    "unlockNext": "Deposit ${amount} more to unlock the next tier",
+    "unlockNext": "One top-up of ${amount} unlocks the next tier",
     "levelUpTitle": "Level up! 🎉",
     "levelUpBody": "You reached Tier {n} of {total} — a cheaper per-GB rate, locked in for good.",
     "balanceLoading": "Loading your balance…",
@@ -209,15 +210,16 @@
     "processing": "Payment received — crediting your balance…",
     "ladderTitle": "Deposit ladder — bigger top-up, cheaper GB",
     "ladderBase": "Any amount",
-    "ladderNudge": "Add ${amount} more to this top-up → ${rate}/GB, locked in for good"
+    "ladderNudge": "Add ${amount} more to this top-up → ${rate}/GB, locked in for good",
+    "ladderOther": "Mobile and datacenter have prices of their own: see your dashboard"
   },
   "referralPage": {
-    "subtitle": "Earn {rate}% of every deposit your referrals make — forever.",
+    "subtitle": "You get {rate}% of every top-up made by people who open an account through your link with an email and a password.",
     "referred": "People referred",
     "earned": "Total earned",
     "code": "Your code",
     "yourLink": "Your referral link",
-    "how": "Share your link. When someone signs up through it, you get {rate}% of every top-up they ever make, credited instantly to your balance."
+    "how": "Share your link. When someone opens an account through it with an email and a password, you get {rate}% of every top-up they make, credited to your balance. Accounts opened with the Google button, or from the same network address as yours, do not count. If a top-up is refunded, your share of it goes back too."
   },
   "lang": "Language",
   "assistant": {
@@ -253,7 +255,7 @@
     "request": "Request",
     "response": "Response",
     "rateTitle": "Rate limits",
-    "rateBody": "120 requests per minute per key. Exceeding it returns 429.",
+    "rateBody": "120 requests per minute per account, all keys together. Exceeding it returns 429.",
     "errorsTitle": "Errors",
     "depositNote": "You need to add credit to your wallet before you can create an API key."
   },

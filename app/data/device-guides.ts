@@ -61,7 +61,7 @@ export const DEVICE_GUIDES: DeviceGuide[] = [
       'Turn on <b>Web proxy (HTTP)</b> and <b>Secure web proxy (HTTPS)</b>. Type the same address and port into both.',
       'In both, turn on <b>Proxy server requires password</b> and add your username and password. Confirm with <b>OK</b>.',
     ],
-    tip: 'Safari uses all of it. Chrome takes the address from here and asks for the username and password itself, once.',
+    tip: 'Safari uses all of it. Chrome takes the address from here and asks for the username and password itself, each time you start it.',
     off: '<b>System Settings</b>, <b>Network</b>, your connection, <b>Details</b>, <b>Proxies</b>. Turn both proxies off and confirm with <b>OK</b>.',
   },
   {

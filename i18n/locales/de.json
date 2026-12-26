@@ -90,6 +90,7 @@
     "testFailRetry": "Der Test ist nach drei Versuchen nicht durchgekommen. Ihre Leitung ist weiterhin aktiv: Versuchen Sie es gleich noch einmal oder wählen Sie ein anderes Land.",
     "provisioning": "Einrichten…",
     "region": "Region",
+    "regionHint": "Die Region verkürzt nur die Liste der Städte. Wählen Sie auch eine Stadt, sonst kann Ihre IP von überall im Land stammen.",
     "city": "Stadt",
     "any": "Irgendein",
     "listName": "Listenname",
@@ -181,11 +182,11 @@
     "cumulativeOn": "Kumulativer Modus",
     "tierExplainTitle": "So funktioniert dein Preis",
     "tierExplainBody": "Ihr Preis pro GB richtet sich nach Ihrer größten Einzelaufladung — je mehr Sie auf einmal aufladen, desto günstiger wird jedes GB, dauerhaft gesichert. 7 Stufen: $0, $50, $250, $1,000, $2,000, $3,500, $5,000.",
-    "tierExplainCumulative": "Zahlen Sie $1,000 auf einmal ein, und es wird auf KUMULATIV umgestellt: Jeder weitere Dollar zählt auf insgesamt $2,000 — dort sinkt der Preis auf $0.99/GB, dauerhaft gesichert.",
+    "tierExplainCumulative": "Zahlen Sie $1,000 auf einmal ein, und es wird auf KUMULATIV umgestellt: Jeder weitere Dollar zählt auf insgesamt $2,000 — dort sinkt der Preis auf $0.99/GB (Wohnen), dauerhaft gesichert.",
     "nextTierCumul": "Zahle ${amount} mehr ein (gesamt) → ${rate}/GB",
     "depositCol": "Deposit",
     "youAreHere": "You're here",
-    "unlockNext": "Deposit ${amount} more to unlock the next tier",
+    "unlockNext": "One top-up of ${amount} unlocks the next tier",
     "levelUpTitle": "Level up! 🎉",
     "levelUpBody": "You reached Tier {n} of {total} — a cheaper per-GB rate, locked in for good.",
     "balanceLoading": "Ihr Guthaben wird geladen…",
@@ -205,15 +206,16 @@
     "processing": "Zahlung erhalten – Gutschrift Ihres Restbetrags…",
     "ladderTitle": "Einzahlungsleiter – größere Aufladung, günstigere GB",
     "ladderBase": "Beliebiger Betrag",
-    "ladderNudge": "Fügen Sie dieser Aufladung weitere ${amount} hinzu → ${rate}/GB, dauerhaft gebunden"
+    "ladderNudge": "Fügen Sie dieser Aufladung weitere ${amount} hinzu → ${rate}/GB, dauerhaft gebunden",
+    "ladderOther": "Mobil und Rechenzentrum haben eigene Preise: Sie stehen im Dashboard"
   },
   "referralPage": {
-    "subtitle": "Verdienen Sie {rate} % jeder Einzahlung, die Ihre Empfehlungen tätigen – für immer.",
+    "subtitle": "Verdienen Sie {rate} % jeder Aufladung von Personen, die sich über Ihren Link mit E-Mail-Adresse und Passwort registrieren.",
     "referred": "Personen, die verwiesen wurden",
     "earned": "Insgesamt verdient",
     "code": "Ihr Code",
     "yourLink": "Ihr Empfehlungslink",
-    "how": "Teilen Sie Ihren Link. Wenn sich jemand darüber anmeldet, erhalten Sie {rate} % jeder jemals getätigten Aufladung, die Ihrem Guthaben sofort gutgeschrieben wird."
+    "how": "Teilen Sie Ihren Link. Wenn sich jemand darüber mit E-Mail-Adresse und Passwort registriert, erhalten Sie {rate} % jeder Aufladung dieser Person, gutgeschrieben auf Ihrem Guthaben. Eine Registrierung über die Google-Schaltfläche, ein Konto, das von derselben IP-Adresse wie Ihrer genutzt wird, und eine erstattete Aufladung bringen keine Provision."
   },
   "lang": "Sprache",
   "assistant": {
@@ -249,7 +251,7 @@
     "request": "Anfrage",
     "response": "Antwort",
     "rateTitle": "Ratenlimits",
-    "rateBody": "120 Anfragen pro Minute pro Schlüssel. Bei Überschreitung folgt 429.",
+    "rateBody": "120 Anfragen pro Minute pro Konto, alle Schlüssel zusammen. Bei Überschreitung folgt 429.",
     "errorsTitle": "Fehler",
     "depositNote": "You need to add credit to your wallet before you can create an API key."
   },

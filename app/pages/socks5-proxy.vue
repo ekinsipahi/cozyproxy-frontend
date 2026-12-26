@@ -145,7 +145,7 @@ const faq = computed<Question[]>(() => [
         </div>
         <ol class="pp-steps">
           <li><span class="pp-n" aria-hidden="true">1</span><h3 class="pp-h3">Add credit</h3><p class="pp-soft">The least is ${{ FACTS.minCrypto }} with crypto, ${{ FACTS.minCard }} by card. It does not expire.</p></li>
-          <li><span class="pp-n" aria-hidden="true">2</span><h3 class="pp-h3">Open a line</h3><p class="pp-soft">For a first SOCKS5 proxy, buy the <NuxtLink to="/datacenter-proxy" class="pp-link">server kind</NuxtLink>, from {{ usd(floor('datacenter')) }} a GB. A <NuxtLink to="/residential-proxy" class="pp-link">home address</NuxtLink> is from {{ usd(floor('residential')) }}, a <NuxtLink to="/mobile-proxy" class="pp-link">phone address</NuxtLink> from {{ usd(floor('mobile')) }}. You choose from {{ FACTS.countries }} countries.</p></li>
+          <li><span class="pp-n" aria-hidden="true">2</span><h3 class="pp-h3">Open a line</h3><p class="pp-soft">For a first SOCKS5 proxy, buy the <NuxtLink to="/datacenter-proxy" class="pp-link">server kind</NuxtLink>, from {{ usd(floor('datacenter')) }} a GB. A <NuxtLink to="/residential-proxy" class="pp-link">home address</NuxtLink> is from {{ usd(floor('residential')) }}, a <NuxtLink to="/mobile-proxy" class="pp-link">phone address</NuxtLink> from {{ usd(floor('mobile')) }}. You choose the country, out of {{ FACTS.countries }} for a home address and {{ FACTS.mobileCountries }} for a phone address.</p></li>
           <li><span class="pp-n" aria-hidden="true">3</span><h3 class="pp-h3">Switch to SOCKS5</h3><p class="pp-soft">Under Protocol, on the page of your line. Then copy the four details into your program.</p></li>
         </ol>
         <div class="pp-pair">

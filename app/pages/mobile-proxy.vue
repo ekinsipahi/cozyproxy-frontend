@@ -59,7 +59,7 @@ const faq = computed<Question[]>(() => [
           <ul class="pp-facts">
             <li>from <b>{{ price }}</b> a GB</li>
             <li><b>4G and 5G</b> networks</li>
-            <li><b>{{ FACTS.countries }}</b> countries</li>
+            <li><b>{{ FACTS.mobileCountries }}</b> countries</li>
           </ul>
         </div>
         <PhoneMinute />
@@ -90,7 +90,7 @@ const faq = computed<Question[]>(() => [
         <div class="pp-pair">
           <div>
             <h3 class="pp-h3">What do I buy: 4G proxy or 5G proxy?</h3>
-            <p class="pp-soft">An address from a phone network in the country you choose. There is no separate mobile 4G proxy on our shelf: you open one mobile proxy, 5G one minute and 4G the next. The network decides.</p>
+            <p class="pp-soft">An address from a phone network in the country you choose. Ireland, Belgium, Singapore and Hong Kong are not on the list: for those, take a home address. There is no separate mobile 4G proxy on our shelf: you open one mobile proxy, 5G one minute and 4G the next. The network decides.</p>
           </div>
           <div>
             <h3 class="pp-h3">4G mobile proxies and 5G mobile proxies cost the same here</h3>

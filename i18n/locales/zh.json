@@ -90,6 +90,7 @@
     "testFailRetry": "测试在三次尝试后仍未成功。您的线路仍然有效：请稍后再试，或选择其他国家。",
     "provisioning": "正在设置...",
     "region": "地区",
+    "regionHint": "地区只会缩短城市列表。请同时选择城市，否则您的 IP 可能来自该国任何地方。",
     "city": "城市",
     "any": "任意",
     "listName": "名单名称",
@@ -181,11 +182,11 @@
     "cumulativeOn": "累计模式",
     "tierExplainTitle": "你的费率如何计算",
     "tierExplainBody": "您的每 GB 价格由单笔最大充值决定——单次充值越多，每 GB 越便宜，并永久锁定。共 7 个等级：$0、$50、$250、$1,000、$2,000、$3,500、$5,000。",
-    "tierExplainCumulative": "单笔充值 $1,000 即切换为“累计”模式：此后每一美元都计入 $2,000 的累计目标——达到后价格降至 $0.99/GB，永久锁定。",
+    "tierExplainCumulative": "单笔充值 $1,000 即切换为“累计”模式：此后每一美元都计入 $2,000 的累计目标——达到后价格降至 $0.99/GB (住宅)，永久锁定。",
     "nextTierCumul": "再充 ${amount}（累计）→ ${rate}/GB",
     "depositCol": "Deposit",
     "youAreHere": "You're here",
-    "unlockNext": "Deposit ${amount} more to unlock the next tier",
+    "unlockNext": "One top-up of ${amount} unlocks the next tier",
     "levelUpTitle": "Level up! 🎉",
     "levelUpBody": "You reached Tier {n} of {total} — a cheaper per-GB rate, locked in for good.",
     "balanceLoading": "正在加载余额…",
@@ -203,17 +204,18 @@
     "payCard": "用卡支付",
     "payCrypto": "继续加密支付",
     "processing": "付款已收到 - 记入您的余额...",
-    "ladderTitle": "存款阶梯——充值金额更大，英镑更便宜",
+    "ladderTitle": "充值阶梯——单次充值越多，每 GB 越便宜",
     "ladderBase": "任意金额",
-    "ladderNudge": "在此充值中再添加 ${amount} → ${rate}/GB，永久锁定"
+    "ladderNudge": "在此充值中再添加 ${amount} → ${rate}/GB，永久锁定",
+    "ladderOther": "手机和数据中心另有价格：请见仪表板"
   },
   "referralPage": {
-    "subtitle": "您推荐的每笔存款均可永久赚取 {rate}%。",
+    "subtitle": "凡是通过您的链接、使用电子邮件地址和密码注册的人，其每次充值您都可赚取 {rate}%。",
     "referred": "人们提到",
     "earned": "总收入",
     "code": "你的代码",
     "yourLink": "您的推荐链接",
-    "how": "分享您的链接。当有人通过它注册时，您将获得他们每次充值的 {rate}%，并立即记入您的余额。"
+    "how": "分享您的链接。当有人通过它使用电子邮件地址和密码注册时，您将获得他们每次充值的 {rate}%，并记入您的余额。使用 Google 按钮注册、与您从相同 IP 地址使用的账户，以及已退款的充值，均不会带来任何收益。"
   },
   "lang": "语言",
   "assistant": {
@@ -249,7 +251,7 @@
     "request": "请求",
     "response": "响应",
     "rateTitle": "速率限制",
-    "rateBody": "每个密钥每分钟 120 次请求，超出返回 429。",
+    "rateBody": "每个账户每分钟 120 次请求，所有密钥合并计算。超出返回 429。",
     "errorsTitle": "错误",
     "depositNote": "You need to add credit to your wallet before you can create an API key."
   },

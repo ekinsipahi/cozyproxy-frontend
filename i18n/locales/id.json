@@ -90,6 +90,7 @@
     "testFailRetry": "Pengujian belum berhasil setelah tiga kali percobaan. Jalur Anda masih aktif: coba lagi sebentar lagi atau pilih negara lain.",
     "provisioning": "Menyiapkan…",
     "region": "Wilayah",
+    "regionHint": "Wilayah hanya memperpendek daftar kota. Pilih juga kota, jika tidak IP Anda bisa berasal dari mana saja di negara tersebut.",
     "city": "Kota",
     "any": "Apa pun",
     "listName": "Nama daftar",
@@ -181,11 +182,11 @@
     "cumulativeOn": "Mode kumulatif",
     "tierExplainTitle": "Cara tarif Anda bekerja",
     "tierExplainBody": "Harga per-GB Anda ditentukan oleh isi ulang tunggal terbesar Anda — makin banyak yang Anda isi sekaligus, makin murah setiap GB, terkunci selamanya. 7 tingkat: $0, $50, $250, $1,000, $2,000, $3,500, $5,000.",
-    "tierExplainCumulative": "Deposit $1,000 sekaligus dan tangga Anda beralih ke KUMULATIF: setiap dolar setelahnya dihitung menuju total $2,000 — di mana harga turun ke $0.99/GB, terkunci selamanya.",
+    "tierExplainCumulative": "Deposit $1,000 sekaligus dan tangga Anda beralih ke KUMULATIF: setiap dolar setelahnya dihitung menuju total $2,000 — di mana harga turun ke $0.99/GB (Residensial), terkunci selamanya.",
     "nextTierCumul": "Setor ${amount} lagi (total) → ${rate}/GB",
     "depositCol": "Deposit",
     "youAreHere": "You're here",
-    "unlockNext": "Deposit ${amount} more to unlock the next tier",
+    "unlockNext": "One top-up of ${amount} unlocks the next tier",
     "levelUpTitle": "Level up! 🎉",
     "levelUpBody": "You reached Tier {n} of {total} — a cheaper per-GB rate, locked in for good.",
     "balanceLoading": "Memuat saldo Anda…",
@@ -205,15 +206,16 @@
     "processing": "Pembayaran diterima — mengkreditkan saldo Anda…",
     "ladderTitle": "Tangga deposit — isi ulang lebih besar, GB lebih murah",
     "ladderBase": "Jumlah berapa pun",
-    "ladderNudge": "Tambah ${amount} lagi ke isi ulang ini → ${rate}/GB, terkunci selamanya"
+    "ladderNudge": "Tambah ${amount} lagi ke isi ulang ini → ${rate}/GB, terkunci selamanya",
+    "ladderOther": "Seluler dan datacenter punya harga sendiri: lihat di dasbor"
   },
   "referralPage": {
-    "subtitle": "Dapatkan {rate}% dari setiap deposit yang dibuat referral Anda — selamanya.",
+    "subtitle": "Dapatkan {rate}% dari setiap isi ulang yang dilakukan orang yang mendaftar melalui tautan Anda dengan alamat email dan kata sandi.",
     "referred": "Orang direferralkan",
     "earned": "Total penghasilan",
     "code": "Kode Anda",
     "yourLink": "Tautan referral Anda",
-    "how": "Bagikan tautan Anda. Saat seseorang mendaftar melaluinya, Anda mendapat {rate}% dari setiap isi ulang yang pernah mereka buat, dikreditkan langsung ke saldo Anda."
+    "how": "Bagikan tautan Anda. Saat seseorang mendaftar melaluinya dengan alamat email dan kata sandi, Anda mendapat {rate}% dari setiap isi ulang yang mereka lakukan, dikreditkan ke saldo Anda. Pendaftaran dengan tombol Google, akun yang dipakai dari alamat IP yang sama dengan Anda, dan isi ulang yang dananya dikembalikan tidak menghasilkan apa pun."
   },
   "lang": "Bahasa",
   "assistant": {
@@ -249,7 +251,7 @@
     "request": "Permintaan",
     "response": "Respons",
     "rateTitle": "Batas laju",
-    "rateBody": "120 permintaan per menit per kunci. Melebihi itu mengembalikan 429.",
+    "rateBody": "120 permintaan per menit per akun, gabungan semua kunci. Melebihi itu mengembalikan 429.",
     "errorsTitle": "Kesalahan",
     "depositNote": "You need to add credit to your wallet before you can create an API key."
   },

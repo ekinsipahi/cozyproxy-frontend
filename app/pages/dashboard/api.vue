@@ -150,7 +150,7 @@ const endpoints = [
   },
   {
     id: 'generate', method: 'POST', path: '/proxies/{id}/list',
-    desc: 'Generate a proxy list. Body fields (all optional): count (1–3000, default 10), format (1–3), protocol (http|socks5), country (ISO code), region, city, session_mode (rotating|sticky), session_lifetime (minutes, sticky only).',
+    desc: 'Generate a proxy list. Body fields (all optional): count (1–3000, default 10), format (1–3), protocol (http|socks5), country (ISO code), city (residential and mobile, together with a country), session_mode (rotating|sticky), session_lifetime (minutes, sticky on a residential line).',
     curl: `curl -X POST ${base}/proxies/{id}/list \\\n  -H "Authorization: Bearer psk_live_xxx" \\\n  -H "Content-Type: application/json" \\\n  -d '{"count": 5, "country": "US", "session_mode": "rotating"}'`,
     resp: `{
   "count": 5,
@@ -181,7 +181,7 @@ const errors = [
   { code: '402', text: 'Not enough wallet credit to open the line — add funds and retry.' },
   { code: '403', text: 'Wallet has never been funded — add credit before creating an API key.' },
   { code: '404', text: 'The proxy line was not found on your account.' },
-  { code: '429', text: 'Rate limit exceeded (120 requests/minute per key).' },
+  { code: '429', text: 'Rate limit exceeded (120 requests/minute per account, or too many new lines in an hour).' },
   { code: '502', text: 'The upstream proxy provider is temporarily unavailable.' },
 ]
 </script>

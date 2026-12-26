@@ -51,6 +51,13 @@ const showTierInfo = ref(false)
 const tiers = computed(() => summary.value?.rates || null)
 // Best tier at the TOP → the coral gets stronger as you climb.
 const ladderTopFirst = computed(() => [...(tiers.value?.ladder || [])].reverse())
+// The one top-up that reaches the next step: the full step while the biggest single
+// top-up sets the price, only the rest of it once everything paid in counts together.
+const nextStepAmount = computed(() => {
+  const r = tiers.value
+  const next = r?.ladder.find(row => Number(row.min_deposit) > Number(r.deposit_usd))
+  return r && next ? Number(next.min_deposit) - (r.cumulative ? Number(r.deposit_usd) : 0) : 0
+})
 const shortName = (name: string) => name.replace(/\s*prox(y|ies)\s*$/i, '')
 // The coral climbs with the tier level (1..total): higher = stronger.
 function tierBg(level: number, total: number) {
@@ -224,8 +231,8 @@ const rows = computed(() => {
       </div>
 
       <!-- next-tier nudge -->
-      <p v-if="tiers.next_deposit_more" class="mt-2 text-sm font-medium text-brand">
-        🎉 {{ t('panel.unlockNext', { amount: fmtUsd(tiers.next_deposit_more) }) }}
+      <p v-if="nextStepAmount" class="mt-2 text-sm font-medium text-brand">
+        🎉 {{ t('panel.unlockNext', { amount: fmtUsd(nextStepAmount) }) }}
       </p>
       <p v-else class="mt-2 text-sm font-semibold text-brand">👑 {{ t('panel.bestRate') }}</p>
     </div>

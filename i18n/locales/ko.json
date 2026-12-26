@@ -90,6 +90,7 @@
     "testFailRetry": "세 번 시도했지만 테스트가 완료되지 않았습니다. 라인은 여전히 활성 상태입니다. 잠시 후 다시 시도하거나 다른 국가를 선택해 주세요.",
     "provisioning": "설정 중…",
     "region": "지역",
+    "regionHint": "지역은 도시 목록을 줄여 주기만 합니다. 도시도 선택하세요. 그렇지 않으면 IP가 해당 국가의 어느 곳이든 될 수 있습니다.",
     "city": "도시",
     "any": "모두",
     "listName": "목록 이름",
@@ -181,11 +182,11 @@
     "cumulativeOn": "누적 모드",
     "tierExplainTitle": "요금 작동 방식",
     "tierExplainBody": "GB당 가격은 가장 큰 단일 충전액으로 정해집니다 — 한 번에 많이 충전할수록 모든 GB가 저렴해지며, 영구 고정됩니다. 7개 티어: $0, $50, $250, $1,000, $2,000, $3,500, $5,000.",
-    "tierExplainCumulative": "$1,000를 한 번에 입금하면 ‘누적’ 방식으로 전환됩니다: 이후의 모든 달러가 총 $2,000에 합산되며 — 그 시점에 가격이 $0.99/GB로 내려가 영구 고정됩니다.",
+    "tierExplainCumulative": "$1,000를 한 번에 입금하면 ‘누적’ 방식으로 전환됩니다: 이후의 모든 달러가 총 $2,000에 합산되며 — 그 시점에 가격이 $0.99/GB (주거용)로 내려가 영구 고정됩니다.",
     "nextTierCumul": "${amount} 더 입금 (누적) → ${rate}/GB",
     "depositCol": "Deposit",
     "youAreHere": "You're here",
-    "unlockNext": "Deposit ${amount} more to unlock the next tier",
+    "unlockNext": "One top-up of ${amount} unlocks the next tier",
     "levelUpTitle": "Level up! 🎉",
     "levelUpBody": "You reached Tier {n} of {total} — a cheaper per-GB rate, locked in for good.",
     "balanceLoading": "잔액을 불러오는 중…",
@@ -205,15 +206,16 @@
     "processing": "결제가 접수되었습니다 — 잔액에 반영하는 중…",
     "ladderTitle": "입금 사다리 — 충전이 클수록 GB가 저렴하게",
     "ladderBase": "금액 무관",
-    "ladderNudge": "이번 충전에 ${amount} 더 추가 → ${rate}/GB, 영구 고정"
+    "ladderNudge": "이번 충전에 ${amount} 더 추가 → ${rate}/GB, 영구 고정",
+    "ladderOther": "모바일과 데이터센터는 가격이 따로 있습니다. 대시보드에서 확인하세요"
   },
   "referralPage": {
-    "subtitle": "추천한 사람이 입금할 때마다 {rate}%를 받으세요 — 영원히.",
+    "subtitle": "이메일 주소와 비밀번호로 내 링크를 통해 가입한 사람이 충전할 때마다 {rate}%를 받으세요.",
     "referred": "추천한 사람 수",
     "earned": "총 수익",
     "code": "내 코드",
     "yourLink": "내 추천 링크",
-    "how": "링크를 공유하세요. 누군가 링크를 통해 가입하면, 그들이 하는 모든 충전의 {rate}%가 즉시 당신의 잔액으로 적립됩니다."
+    "how": "링크를 공유하세요. 누군가 링크를 통해 이메일 주소와 비밀번호로 가입하면, 그 사람이 하는 모든 충전의 {rate}%가 당신의 잔액으로 적립됩니다. Google 버튼으로 가입한 경우, 당신과 같은 IP 주소에서 사용된 계정, 환불된 충전에는 아무것도 적립되지 않습니다."
   },
   "lang": "언어",
   "assistant": {
@@ -249,7 +251,7 @@
     "request": "요청",
     "response": "응답",
     "rateTitle": "속도 제한",
-    "rateBody": "키당 분당 120요청. 초과 시 429를 반환합니다.",
+    "rateBody": "계정당 분당 120요청이며 모든 키를 합산합니다. 초과 시 429를 반환합니다.",
     "errorsTitle": "오류",
     "depositNote": "You need to add credit to your wallet before you can create an API key."
   },

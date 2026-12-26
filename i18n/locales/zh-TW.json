@@ -90,6 +90,7 @@
     "testFailRetry": "測試在三次嘗試後仍未成功。您的線路仍然有效：請稍後再試，或選擇其他國家。",
     "provisioning": "正在設定...",
     "region": "地區",
+    "regionHint": "地區只會縮短城市清單。請同時選擇城市，否則您的 IP 可能來自該國任何地方。",
     "city": "城市",
     "any": "任意",
     "listName": "名單名稱",
@@ -181,11 +182,11 @@
     "cumulativeOn": "累計模式",
     "tierExplainTitle": "你的費率如何計算",
     "tierExplainBody": "您的每 GB 價格取決於您單筆最大的充值金額 — 一次充值越多，每 GB 就越便宜，並永久鎖定。共 7 個等級：$0、$50、$250、$1,000、$2,000、$3,500、$5,000。",
-    "tierExplainCumulative": "單筆存入 $1,000 後即切換為「累計」模式：之後的每一塊錢都會計入 $2,000 的累計總額 — 達標後每 GB 降至 $0.99/GB，永久鎖定。",
+    "tierExplainCumulative": "單筆存入 $1,000 後即切換為「累計」模式：之後的每一塊錢都會計入 $2,000 的累計總額 — 達標後每 GB 降至 $0.99/GB (住宅)，永久鎖定。",
     "nextTierCumul": "再儲 ${amount}（累計）→ ${rate}/GB",
     "depositCol": "Deposit",
     "youAreHere": "You're here",
-    "unlockNext": "Deposit ${amount} more to unlock the next tier",
+    "unlockNext": "One top-up of ${amount} unlocks the next tier",
     "levelUpTitle": "Level up! 🎉",
     "levelUpBody": "You reached Tier {n} of {total} — a cheaper per-GB rate, locked in for good.",
     "balanceLoading": "正在載入餘額…",
@@ -203,17 +204,18 @@
     "payCard": "用卡支付",
     "payCrypto": "繼續加密支付",
     "processing": "付款已收到 - 記入您的餘額...",
-    "ladderTitle": "存款階梯——充值金額更大，英鎊更便宜",
+    "ladderTitle": "儲值階梯——單次儲值越多，每 GB 越便宜",
     "ladderBase": "任意金額",
-    "ladderNudge": "在此充值中再新增 ${amount} → ${rate}/GB，永久鎖定"
+    "ladderNudge": "在此充值中再新增 ${amount} → ${rate}/GB，永久鎖定",
+    "ladderOther": "手機與資料中心另有價格：請見儀表板"
   },
   "referralPage": {
-    "subtitle": "您推薦的每筆存款均可永久賺取 {rate}%。",
+    "subtitle": "凡是透過您的連結、使用電子郵件地址和密碼註冊的人，其每次充值您都可賺取 {rate}%。",
     "referred": "人們提到",
     "earned": "總收入",
     "code": "你的程式碼",
     "yourLink": "您的推薦連結",
-    "how": "分享您的連結。當有人通過它註冊時，您將獲得他們每次充值的 {rate}%，並立即記入您的餘額。"
+    "how": "分享您的連結。當有人透過它使用電子郵件地址和密碼註冊時，您將獲得他們每次充值的 {rate}%，並記入您的餘額。使用 Google 按鈕註冊、與您從相同 IP 位址使用的帳戶，以及已退款的充值，均不會帶來任何收益。"
   },
   "lang": "語言",
   "assistant": {
@@ -249,7 +251,7 @@
     "request": "請求",
     "response": "回應",
     "rateTitle": "速率限制",
-    "rateBody": "每個金鑰每分鐘 120 次請求，超出回傳 429。",
+    "rateBody": "每個帳戶每分鐘 120 次請求，所有金鑰合併計算。超出回傳 429。",
     "errorsTitle": "錯誤",
     "depositNote": "You need to add credit to your wallet before you can create an API key."
   },

@@ -38,7 +38,7 @@ const fields = [
 
 const coverage = [
   { where: 'Windows', yes: 'Chrome, Edge and other programs that follow the Windows setting', no: 'Programs with network settings of their own; VPN connections', login: 'Asked by the browser' },
-  { where: 'Mac', yes: 'Safari, Chrome and other apps that follow the network setting', no: 'Your other networks: each has its own page', login: 'Typed into the setting' },
+  { where: 'Mac', yes: 'Safari, Chrome and other apps that follow the network setting', no: 'Your other networks: each has its own page', login: 'Typed into the setting; Chrome asks for it' },
   { where: 'Firefox', yes: 'Firefox', no: 'Everything else on the computer', login: 'Asked by Firefox' },
   { where: 'iPhone, iPad', yes: 'Safari and other apps that follow the setting, in that one Wi-Fi network', no: 'Mobile data and every other network', login: 'Typed into the setting' },
   { where: 'Android', yes: 'The browser, in that one Wi-Fi network', no: 'Mobile data, and many other apps', login: 'Asked by the browser' },
@@ -56,7 +56,7 @@ const faq = computed<Question[]>(() => [
   { q: 'How do I find proxy server address and port on a computer that already uses one?', a: 'Open the same page as for setting one up. On Windows that is Settings, Network & internet, Proxy; on a Mac it is System Settings, Network, Details, Proxies. If the fields are empty, the computer uses none.' },
   { q: 'What is “Proxy settings” in my browser’s menu?', a: 'A shortcut. Chrome, Edge and Safari have no proxy page of their own: the entry opens the one of your computer. Only Firefox can keep settings for itself.' },
   { q: 'What is a proxy server for WiFi, and do I need one?', a: 'At home, no: your Wi-Fi works without one, and an empty field is the normal state. A school or a company sometimes demands its own proxy in its Wi-Fi, and then its administrator gives you the address.' },
-  { q: 'Do I have to do this every day?', a: 'No. Set proxy settings once, and the device remembers them until you turn them off. To change proxy settings later, for another country, open the same page and paste the new username.' },
+  { q: 'Do I have to do this every day?', a: 'No. Set proxy settings once, and the device remembers them until you turn them off. To change proxy settings later, for another country, copy the new username. On an iPhone, and on a Mac for Safari, paste it into the same page. Chrome, Edge, Firefox and the browser on Android keep the old one until you close them completely. Open the browser again, and it asks for the login: paste the new username there.' },
   { q: 'Does everything on my device go through the proxy then?', a: 'No, and the table above says what does. A browser is the safe assumption, everything else you should check.' },
   { q: 'Can I use one proxy on two devices?', a: 'Yes, at the same time. Both draw on the same credit.' },
 ])
@@ -69,7 +69,7 @@ const faq = computed<Question[]>(() => [
         <div class="pp-say">
           <PageTrail name="Proxy settings" />
           <h1 class="pp-h1">Proxy settings on your phone and computer, one device at a time</h1>
-          <p class="pp-lead">Configuring proxy settings sounds like a job for an expert. It is one page where your device remembers which proxy to use, and it asks for four things. You type them in once.</p>
+          <p class="pp-lead">Configuring proxy settings sounds like a job for an expert. It is one page where your device remembers which proxy to use, and it asks for four things: an address, a port, a username and a password. Some browsers ask for the last two again each time you start them.</p>
           <nav class="pp-jump" aria-label="Your device">
             <a v-for="g in DEVICE_GUIDES" :key="g.id" :href="`#${g.id}`" :class="{ 'pp-yours': g.id === own }">{{ g.name }}<span v-if="g.id === own" class="text-sm font-medium">yours</span></a>
           </nav>

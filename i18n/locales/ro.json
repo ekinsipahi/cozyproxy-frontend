@@ -90,6 +90,7 @@
     "testFailRetry": "Testul nu a reușit după trei încercări. Linia ta este încă activă: încearcă din nou peste puțin timp sau alege o altă țară.",
     "provisioning": "Se configurează…",
     "region": "Regiune",
+    "regionHint": "Regiunea doar scurtează lista orașelor. Alege și un oraș, altfel IP-ul tău poate fi de oriunde din țară.",
     "city": "Oraș",
     "any": "Oricare",
     "listName": "Nume listă",
@@ -181,11 +182,11 @@
     "cumulativeOn": "Mod cumulativ",
     "tierExplainTitle": "Cum funcționează tariful",
     "tierExplainBody": "Prețul tău pe GB e stabilit de cea mai mare reîncărcare unică — cu cât încarci mai mult odată, cu atât fiecare GB e mai ieftin, blocat definitiv. 7 niveluri: $0, $50, $250, $1,000, $2,000, $3,500, $5,000.",
-    "tierExplainCumulative": "Depune $1,000 dintr-odată și treci pe CUMULATIV: fiecare dolar de după se adună spre totalul de $2,000 — unde GB scade la $0.99/GB, blocat pentru totdeauna.",
+    "tierExplainCumulative": "Depune $1,000 dintr-odată și treci pe CUMULATIV: fiecare dolar de după se adună spre totalul de $2,000 — unde GB scade la $0.99/GB (Rezidențial), blocat pentru totdeauna.",
     "nextTierCumul": "Depune ${amount} în plus (total) → ${rate}/GB",
     "depositCol": "Deposit",
     "youAreHere": "You're here",
-    "unlockNext": "Deposit ${amount} more to unlock the next tier",
+    "unlockNext": "One top-up of ${amount} unlocks the next tier",
     "levelUpTitle": "Level up! 🎉",
     "levelUpBody": "You reached Tier {n} of {total} — a cheaper per-GB rate, locked in for good.",
     "balanceLoading": "Se încarcă soldul…",
@@ -205,15 +206,16 @@
     "processing": "Plată primită — îți creditam soldul…",
     "ladderTitle": "Scara depunerilor — reîncărcare mai mare, GB mai ieftin",
     "ladderBase": "Orice sumă",
-    "ladderNudge": "Adaugă încă ${amount} la această reîncărcare → ${rate}/GB, blocat permanent"
+    "ladderNudge": "Adaugă încă ${amount} la această reîncărcare → ${rate}/GB, blocat permanent",
+    "ladderOther": "Mobil și datacenter au prețuri proprii: le găsești în panou"
   },
   "referralPage": {
-    "subtitle": "Câștigă {rate}% din fiecare depunere pe care o fac cei recomandați de tine — pentru totdeauna.",
+    "subtitle": "Câștigă {rate}% din fiecare reîncărcare făcută de cei care se înregistrează prin linkul tău cu o adresă de e-mail și o parolă.",
     "referred": "Persoane recomandate",
     "earned": "Total câștigat",
     "code": "Codul tău",
     "yourLink": "Linkul tău de recomandare",
-    "how": "Distribuie-ți linkul. Când cineva se înregistrează prin el, primești {rate}% din fiecare reîncărcare pe care o face vreodată, creditat instant în soldul tău."
+    "how": "Distribuie-ți linkul. Când cineva se înregistrează prin el cu o adresă de e-mail și o parolă, primești {rate}% din fiecare reîncărcare pe care o face, creditat în soldul tău. O înregistrare cu butonul Google, un cont folosit de la aceeași adresă IP ca a ta și o reîncărcare rambursată nu aduc nimic."
   },
   "lang": "Limbă",
   "assistant": {
@@ -249,7 +251,7 @@
     "request": "Cerere",
     "response": "Răspuns",
     "rateTitle": "Limite de rată",
-    "rateBody": "120 de cereri pe minut per cheie. Depășirea returnează 429.",
+    "rateBody": "120 de cereri pe minut per cont, toate cheile la un loc. Depășirea returnează 429.",
     "errorsTitle": "Erori",
     "depositNote": "You need to add credit to your wallet before you can create an API key."
   },

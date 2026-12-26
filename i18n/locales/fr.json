@@ -90,6 +90,7 @@
     "testFailRetry": "Le test n'a pas abouti après trois tentatives. Votre ligne est toujours active : réessayez dans un instant ou choisissez un autre pays.",
     "provisioning": "Mise en place…",
     "region": "Région",
+    "regionHint": "La région ne fait que raccourcir la liste des villes. Choisissez aussi une ville, sinon votre IP peut provenir de n'importe où dans le pays.",
     "city": "Ville",
     "any": "N'importe lequel",
     "listName": "Nom de la liste",
@@ -181,11 +182,11 @@
     "cumulativeOn": "Mode cumulatif",
     "tierExplainTitle": "Comment fonctionne votre tarif",
     "tierExplainBody": "Votre prix au GB est fixé par votre plus grosse recharge unique — plus vous chargez en une fois, moins chaque GB coûte cher, et c'est acquis pour de bon. 7 paliers : $0, $50, $250, $1,000, $2,000, $3,500, $5,000.",
-    "tierExplainCumulative": "Déposez $1,000 en une seule fois et le mode passe en CUMULATIF : chaque dollar suivant compte pour atteindre $2,000 au total — là où le GB descend à $0.99/GB, verrouillé à vie.",
+    "tierExplainCumulative": "Déposez $1,000 en une seule fois et le mode passe en CUMULATIF : chaque dollar suivant compte pour atteindre $2,000 au total — là où le GB descend à $0.99/GB (Résidentiel), verrouillé à vie.",
     "nextTierCumul": "Déposez ${amount} de plus (total) → ${rate}/Go",
     "depositCol": "Deposit",
     "youAreHere": "You're here",
-    "unlockNext": "Deposit ${amount} more to unlock the next tier",
+    "unlockNext": "One top-up of ${amount} unlocks the next tier",
     "levelUpTitle": "Level up! 🎉",
     "levelUpBody": "You reached Tier {n} of {total} — a cheaper per-GB rate, locked in for good.",
     "balanceLoading": "Chargement de votre solde…",
@@ -205,15 +206,16 @@
     "processing": "Paiement reçu — créditant votre solde…",
     "ladderTitle": "Échelle de dépôt : recharge plus importante, GB moins cher",
     "ladderBase": "N'importe quel montant",
-    "ladderNudge": "Ajoutez {amount} $ de plus à cette recharge → {rate} $/Go, bloqués pour de bon"
+    "ladderNudge": "Ajoutez {amount} $ de plus à cette recharge → {rate} $/Go, bloqués pour de bon",
+    "ladderOther": "Mobile et centre de données ont leurs propres prix : voir le tableau de bord"
   },
   "referralPage": {
-    "subtitle": "Gagnez {rate} % de chaque dépôt effectué par vos filleuls, pour toujours.",
+    "subtitle": "Gagnez {rate} % de chaque recharge effectuée par les personnes qui s'inscrivent via votre lien avec une adresse e-mail et un mot de passe.",
     "referred": "Personnes référées",
     "earned": "Total gagné",
     "code": "Votre code",
     "yourLink": "Votre lien de parrainage",
-    "how": "Partagez votre lien. Lorsqu'une personne s'inscrit via ce service, vous recevez {rate} % de chaque recharge effectuée, créditée instantanément sur votre solde."
+    "how": "Partagez votre lien. Lorsqu'une personne s'inscrit par ce lien avec une adresse e-mail et un mot de passe, vous recevez {rate} % de chaque recharge qu'elle effectue, créditée sur votre solde. Une inscription avec le bouton Google, un compte utilisé depuis la même adresse IP que la vôtre et une recharge remboursée ne rapportent rien."
   },
   "lang": "Langue",
   "assistant": {
@@ -249,7 +251,7 @@
     "request": "Requête",
     "response": "Réponse",
     "rateTitle": "Limites de débit",
-    "rateBody": "120 requêtes par minute par clé. Au-delà, réponse 429.",
+    "rateBody": "120 requêtes par minute par compte, toutes clés confondues. Au-delà, réponse 429.",
     "errorsTitle": "Erreurs",
     "depositNote": "You need to add credit to your wallet before you can create an API key."
   },

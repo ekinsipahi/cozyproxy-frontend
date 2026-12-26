@@ -90,6 +90,7 @@
     "testFailRetry": "Test se ani po třech pokusech nepovedl. Vaše linka je stále aktivní: zkuste to za chvíli znovu nebo vyberte jinou zemi.",
     "provisioning": "Nastavuji…",
     "region": "Region",
+    "regionHint": "Region pouze zkracuje seznam měst. Vyberte také město, jinak může vaše IP pocházet odkudkoli v dané zemi.",
     "city": "Město",
     "any": "Jakékoli",
     "listName": "Název seznamu",
@@ -181,11 +182,11 @@
     "cumulativeOn": "Kumulativní režim",
     "tierExplainTitle": "Jak funguje vaše cena",
     "tierExplainBody": "Vaši cenu za GB určuje vaše největší jednorázové dobití — čím více dobijete najednou, tím levnější je každé GB, a to natrvalo. 7 úrovní: $0, $50, $250, $1,000, $2,000, $3,500, $5,000.",
-    "tierExplainCumulative": "Vložte najednou $1,000 a režim se přepne na KUMULATIVNÍ: každý další dolar se počítá do celkových $2,000 — kde GB klesne na $0.99/GB, zamčeno navždy.",
+    "tierExplainCumulative": "Vložte najednou $1,000 a režim se přepne na KUMULATIVNÍ: každý další dolar se počítá do celkových $2,000 — kde GB klesne na $0.99/GB (Rezidenční), zamčeno navždy.",
     "nextTierCumul": "Vložte ${amount} navíc (celkem) → ${rate}/GB",
     "depositCol": "Deposit",
     "youAreHere": "You're here",
-    "unlockNext": "Deposit ${amount} more to unlock the next tier",
+    "unlockNext": "One top-up of ${amount} unlocks the next tier",
     "levelUpTitle": "Level up! 🎉",
     "levelUpBody": "You reached Tier {n} of {total} — a cheaper per-GB rate, locked in for good.",
     "balanceLoading": "Načítáme váš zůstatek…",
@@ -205,15 +206,16 @@
     "processing": "Platba přijata — připisujeme na váš zůstatek…",
     "ladderTitle": "Vkladový žebříček — větší dobití, levnější GB",
     "ladderBase": "Jakákoli částka",
-    "ladderNudge": "Přidejte k tomuto dobití dalších ${amount} → ${rate}/GB, zamčeno natrvalo"
+    "ladderNudge": "Přidejte k tomuto dobití dalších ${amount} → ${rate}/GB, zamčeno natrvalo",
+    "ladderOther": "Mobilní a datacentrové mají vlastní ceny: najdete je v panelu"
   },
   "referralPage": {
-    "subtitle": "Vydělávejte {rate} % z každého vkladu vašich referralů — navždy.",
+    "subtitle": "Vydělávejte {rate} % z každého dobití od lidí, kteří se přes váš odkaz zaregistrují pomocí e-mailové adresy a hesla.",
     "referred": "Doporučených lidí",
     "earned": "Celkem vyděláno",
     "code": "Váš kód",
     "yourLink": "Váš referral odkaz",
-    "how": "Sdílejte svůj odkaz. Když se přes něj někdo zaregistruje, dostanete {rate} % z každého dobití, které kdy provede, připsané okamžitě na váš zůstatek."
+    "how": "Sdílejte svůj odkaz. Když se přes něj někdo zaregistruje pomocí e-mailové adresy a hesla, dostanete {rate} % z každého jeho dobití, připsané na váš zůstatek. Registrace přes tlačítko Google, účet používaný ze stejné IP adresy jako váš a vrácené dobití nepřinášejí žádnou provizi."
   },
   "lang": "Jazyk",
   "assistant": {
@@ -249,7 +251,7 @@
     "request": "Požadavek",
     "response": "Odpověď",
     "rateTitle": "Limity",
-    "rateBody": "120 požadavků za minutu na klíč. Při překročení vrátí 429.",
+    "rateBody": "120 požadavků za minutu na účet, všechny klíče dohromady. Při překročení vrátí 429.",
     "errorsTitle": "Chyby",
     "depositNote": "You need to add credit to your wallet before you can create an API key."
   },
