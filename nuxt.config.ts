@@ -13,8 +13,10 @@ import { SITE } from './app/data/site'
 // for everybody. server/plugins/own-server.ts finds it under the plain address, without
 // ?utm_source=..., ?ref=... and the rest, and app/plugins/shared-copy.server.ts keeps them out of
 // the copy itself. A new release starts with an empty memory.
-const CACHED = { swr: 3600 } // fresh for 1h, then renewed in the background
-type PublicRule = Partial<typeof CACHED> | { headers: Record<string, string> }
+// On Netlify its own cache does that job, under the address without the query (Netlify-Vary).
+const ON_NETLIFY = !!process.env.NETLIFY
+type PublicRule = { swr?: number, isr?: number, headers?: Record<string, string> }
+const CACHED: PublicRule = ON_NETLIFY ? { isr: 3600, headers: { 'Netlify-Vary': 'query=offer' } } : { swr: 3600 } // fresh for 1h, then renewed in the background
 function publicRules(): Record<string, PublicRule> {
   const rules: Record<string, PublicRule> = {}
   for (const { path } of PUBLIC_PAGES) rules[path] = CACHED
@@ -61,9 +63,8 @@ export default defineNuxtConfig({
     },
   },
 
-  // A Node server, started by Render (render.yaml). It is named here because the build would
-  // otherwise guess a host from the variables it finds.
-  nitro: { preset: 'node-server' },
+  // A Node server on Render (render.yaml), or a function on Netlify (netlify.toml).
+  nitro: { preset: ON_NETLIFY ? 'netlify' : 'node-server' },
 
   compatibilityDate: '2025-07-15',
   devtools: { enabled: true },
@@ -87,6 +88,10 @@ export default defineNuxtConfig({
   },
 
   runtimeConfig: {
+    // Server only. A function on Netlify does not see the values of netlify.toml while it runs, so they are kept from the
+    // build (server/api/[...path].ts, server/utils/visitor.ts).
+    onNetlify: ON_NETLIFY,
+    backendApi: process.env.BACKEND_API || '',
     // Server only: the sign-in forms ask /api/signin for these two.
     // Turnstile is Cloudflare's bot check on register, login and password reset;
     // empty = widget hidden and the forms work as before (the backend gate is

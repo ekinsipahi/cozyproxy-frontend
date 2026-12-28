@@ -12,8 +12,8 @@ proxy are `/residential-proxy`, `/mobile-proxy`, `/datacenter-proxy`, `/rotating
 
 ## 0. Two things to know first
 
-1. **Render, and only Render.** The shop is a Node server that Render builds and starts by the file `render.yaml`. Every
-   push to `main` goes online by itself, there is no other way in.
+1. **Render or Netlify.** On Render the shop is a Node server (`render.yaml`), on Netlify a function (`netlify.toml`). Every
+   push to `main` goes online by itself. The steps are written for Render; Netlify's way stands at the end of step 4.
 2. **The domain.** Until 28 December the shop was called ProxyPal; that domain belonged to somebody else, so it became CozyProxy (cozyproxy.com, bought by the owner).
 
 ## 1. Domain and DNS
@@ -96,6 +96,15 @@ it with the memory of the small instance and walks all pages:
 | `NUXT_PUBLIC_GADS_ID`, `NUXT_PUBLIC_GADS_PURCHASE` | no | no Google Ads |
 | `NUXT_PUBLIC_X_PIXEL_ID` | no | no X pixel |
 | `CRAWL_KEY` | only if the collector in step 7 has one | reports go without a key |
+
+### Netlify instead of Render
+
+1. Add new project > Import from GitHub > this repository. Build command `npm run build` and publish folder `dist` come from
+   `netlify.toml`, and so do `NUXT_PUBLIC_SITE_URL` and `BACKEND_API`. If the form shows a base directory, it stays empty.
+2. Environment variables: `RELAY_KEY` and `NUXT_PUBLIC_TURNSTILE_SITE_KEY`, for all scopes. The second one is public: do not
+   tick "secret" for it, or Netlify stops the build when it finds it. After a change: Trigger deploy.
+3. Domain management > Add a domain > `cozyproxy.com`, then in Cloudflare `@` and `www` as CNAME to the `….netlify.app` name.
+4. Every deploy costs credits, and so do the calls to `/api`, which run through the function.
 
 ## 5. Turnstile (needed on the first day)
 

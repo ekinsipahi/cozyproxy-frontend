@@ -23,7 +23,7 @@ It is not online yet. **What has to happen on the day of the domain stands in [L
 | `server/routes` | robots.txt, sitemaps, llms.txt, web manifest |
 | `server/plugins/own-server.ts` | one kept copy per page, Render's own name closed to Google, patient connections |
 | `server/utils/crawl-log.ts` | reports the visits of search engines |
-| `render.yaml`, `.node-version` | how Render builds and starts the shop |
+| `render.yaml`, `netlify.toml`, `.node-version` | how Render builds and starts the shop, and how Netlify does |
 
 ## Rules
 

@@ -4,6 +4,19 @@
 import assert from 'node:assert/strict'
 import fs from 'node:fs'
 import http from 'node:http'
+import { registerHooks } from 'node:module'
+
+// The server's files name each other without ".ts", as Nuxt allows. Node has to be told.
+registerHooks({
+  resolve(specifier, context, nextResolve) {
+    try {
+      return nextResolve(specifier, context)
+    } catch (error) {
+      if (error.code !== 'ERR_MODULE_NOT_FOUND' || !/^\.{1,2}\//.test(specifier)) throw error
+      return nextResolve(`${specifier}.ts`, context)
+    }
+  },
+})
 
 const listen = server => new Promise(done => server.listen(0, '127.0.0.1', () => done(server.address().port)))
 const read = async (stream) => { const parts = []; for await (const part of stream) parts.push(part); return Buffer.concat(parts) }
@@ -17,8 +30,10 @@ process.env.NUXT_PUBLIC_SITE_URL = 'https://this-shop.example'
 delete process.env.RELAY_KEY
 
 // ── The site, with what Nitro hands to the file ──
+let onNetlify = false
 Object.assign(globalThis, {
-  defineEventHandler: handler => handler, useRuntimeConfig: () => ({ public: { siteUrl: 'https://this-shop.example' } }),
+  defineEventHandler: handler => handler, useRuntimeConfig: () => ({ onNetlify, backendApi: '', public: { siteUrl: 'https://this-shop.example' } }),
+  getRequestHeaders: event => event.node.req.headers,
   getHeader: (event, name) => event.node.req.headers[name], setHeader: (event, name, value) => event.node.res.setHeader(name, value),
   setResponseStatus: (event, status) => { event.node.res.statusCode = status }, readRawBody: event => read(event.node.req),
 })
@@ -47,6 +62,15 @@ for (const name of ['cookie', 'cf-connecting-ip', 'x-visitor-ip', 'x-relay-key']
 process.env.RELAY_KEY = 'k'
 await ask('/api/billing/proxy-types/', { headers: { 'cf-connecting-ip': '203.0.113.9', 'x-visitor-ip': '1.1.1.1' } })
 assert.deepEqual([got.headers['x-relay-key'], got.headers['x-visitor-ip']], ['k', '203.0.113.9'], 'the address Cloudflare names, never one the visitor claims')
+
+onNetlify = true
+const named = async headers => { await ask('/api/billing/proxy-types/', { headers }); return got.headers['x-visitor-ip'] }
+assert.equal(await named({ 'x-nf-client-connection-ip': '172.70.1.2', 'cf-connecting-ip': '203.0.113.9' }), '203.0.113.9', 'behind Cloudflare')
+assert.equal(await named({ 'x-nf-client-connection-ip': '2606:4700:10::1', 'cf-connecting-ip': '2001:db8::9' }), '2001:db8::9')
+assert.equal(await named({ 'x-nf-client-connection-ip': '198.51.100.7', 'cf-connecting-ip': '203.0.113.9' }), '198.51.100.7', 'past Cloudflare nobody picks his own address')
+assert.equal(await named({ 'x-nf-client-connection-ip': '198.51.100.7' }), '198.51.100.7')
+assert.equal(await named({ 'cf-connecting-ip': '203.0.113.9' }), undefined)
+onNetlify = false
 
 // ── What does not get through ──
 for (const path of ['/api/', '/api/admin/', '/api/../admin/login/', '/api/%2e%2e/admin/', '/admin/', '//somewhere.example/api/auth/login/x', '/api/tools/ip/', '/api/payments/stripe/webhook/', '/api/payments/nowpayments/ipn/']) {
@@ -83,9 +107,9 @@ silent(r)
 // ── Nothing a visitor can load names the backend or another shop ──
 const OTHERS = /ipsterr|proxysterr|linksterr|\bsterr\b|sterr ?(agency|marketing|technolog|tech\b)|maskaproxy|qualproxy|proxypal|haulproxy|basketproxy|labelproxy|burnerproxy/i
 const walk = dir => fs.existsSync(dir) ? fs.readdirSync(dir, { withFileTypes: true, recursive: true }).filter(f => f.isFile()).map(f => `${f.parentPath}/${f.name}`) : []
-const servedFiles = [...walk('public'), ...walk('.output/public')].filter(file => /\.(js|css|json|html|txt|xml|svg|webmanifest|map)$/.test(file))
+const servedFiles = [...walk('public'), ...walk('.output/public'), ...walk('dist')].filter(file => /\.(js|css|json|html|txt|xml|svg|webmanifest|map)$/.test(file))
 for (const file of servedFiles) assert.ok(!OTHERS.test(fs.readFileSync(file, 'utf8')), `${file} names ${fs.readFileSync(file, 'utf8').match(OTHERS)?.[0]}`)
-assert.deepEqual(walk('.output/public').filter(file => file.endsWith('.map')), [], 'source maps are served')
+assert.deepEqual([...walk('.output/public'), ...walk('dist')].filter(file => file.endsWith('.map')), [], 'source maps are served')
 
 console.log(`relay: what goes along, what stays, what comes back; ${servedFiles.length} files a visitor can load name no other shop`)
 process.exit(0)

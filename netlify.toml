@@ -1,0 +1,11 @@
+# How Netlify builds CozyProxy. It sets NETLIFY=true, and nuxt.config.ts then builds for it: files into dist/, the server
+# into a function. The Node version comes from .node-version. (Render has its own file, render.yaml.)
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+# Two values are typed in on Netlify, under Environment variables: RELAY_KEY and NUXT_PUBLIC_TURNSTILE_SITE_KEY.
+# BACKEND_API goes into the function only, never into a file a browser can load (tests/relay.test.mjs).
+[build.environment]
+  NUXT_PUBLIC_SITE_URL = "https://cozyproxy.com"
+  BACKEND_API = "https://api.proxysterr.com/api"

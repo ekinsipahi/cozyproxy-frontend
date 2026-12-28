@@ -154,7 +154,7 @@ const line = name => render.match(new RegExp(`^    ${name}: ([^#\\n]+)`, 'm'))?.
 const { scripts } = JSON.parse(read('package.json'))
 assert.equal(line('buildCommand'), 'npm ci && npm run build')
 assert.ok(scripts.build && scripts.start === line('startCommand'), 'package.json and render.yaml start the same thing')
-assert.match(read('nuxt.config.ts'), /preset: 'node-server'/)
+assert.match(read('nuxt.config.ts'), /preset: ON_NETLIFY \? 'netlify' : 'node-server'/)
 assert.equal(line('healthCheckPath'), '/robots.txt')
 assert.match(read('.node-version'), /^24\.\d+\.\d+\n$/)
 assert.match(render, new RegExp(`domains:[^\\n]*\\n      - ${SHOP}\\.com\\n`))
@@ -162,11 +162,11 @@ const asked = [...render.matchAll(/- key: (\w+)/g)].map(([, name]) => name).filt
 const explained = [...read('.env.example').matchAll(/^(\w+)=/gm)].map(([, name]) => name)
 assert.deepEqual(asked.filter(name => !explained.includes(name)), [], '.env.example explains every name in render.yaml')
 for (const name of explained) assert.ok(read('LAUNCH.md').includes(`\`${name}\``), `LAUNCH.md does not say when ${name} is set`)
-// This shop is released by Render only
-const tracked = ['nuxt.config.ts', 'package.json', '.env.example', 'README.md', 'LAUNCH.md', 'render.yaml',
-  ...['app', 'server', 'public'].flatMap(folder => fs.readdirSync(folder, { recursive: true }).map(name => `${folder}/${name}`)).filter(name => /\.(vue|ts|js|css|txt|webmanifest)$/.test(name))]
-assert.deepEqual(tracked.filter(file => /netlify/i.test(read(file))), [], 'another host is named')
-assert.ok(!fs.existsSync('netlify.toml') && !fs.existsSync('netlify'))
+// ── netlify.toml: the same shop on the other host ──
+const toml = read('netlify.toml')
+assert.ok(toml.includes('command = "npm run build"') && toml.includes('publish = "dist"'))
+for (const name of ['NUXT_PUBLIC_SITE_URL', 'BACKEND_API']) assert.equal(toml.split(`${name} = "`)[1]?.split('"')[0], render.split(`key: ${name}`)[1].split('value: ')[1].split('\n')[0].trim(), `${name} is the same on both`)
+for (const name of asked) assert.ok(toml.includes(name), `netlify.toml does not speak of ${name}`)
 
 server.closeAllConnections(); server.close()
 console.log('server: crawl log, shared copies, visitor address and render.yaml, all checks passed')
