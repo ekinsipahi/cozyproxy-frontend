@@ -1,5 +1,5 @@
 {
-  "brand": "ProxyPal",
+  "brand": "CozyProxy",
   "auth": {
     "loginTitle": "مرحبًا بعودتك",
     "registerTitle": "أنشئ حسابك",
@@ -219,7 +219,7 @@
   },
   "lang": "اللغة",
   "assistant": {
-    "title": "مساعد ProxyPal",
+    "title": "مساعد CozyProxy",
     "aiOnline": "AI · متصل",
     "human": "انضم أحد أعضاء الفريق",
     "team": "الفريق",
@@ -266,7 +266,7 @@
     "pickTicket": "اختر تذكرة لعرض المحادثة",
     "close": "إغلاق التذكرة",
     "closedNote": "هذه التذكرة مغلقة. افتح واحدة جديدة في أي وقت.",
-    "staff": "ProxyPal الدعم",
+    "staff": "CozyProxy الدعم",
     "you": "أنت",
     "replyPh": "اكتب رداً... (أدخل للإرسال)",
     "catProxies": "الوكلاء / الاتصال",

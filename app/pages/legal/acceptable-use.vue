@@ -1,7 +1,7 @@
 <script setup lang="ts">
 /** What an account is closed for, and where to report something. */
-const title = 'Acceptable use: what a proxy is not for | ProxyPal'
-const description = 'What nobody may do through ProxyPal, what happens to an account that does it all the same, and how to report something that came from one of our addresses.'
+const title = 'Acceptable use: what a proxy is not for | CozyProxy'
+const description = 'What nobody may do through CozyProxy, what happens to an account that does it all the same, and how to report something that came from one of our addresses.'
 useSeoMeta({ title, description, ogTitle: title, ogDescription: description, ogType: 'website' })
 </script>
 

@@ -1,5 +1,5 @@
 /**
- * Azerbaijani (az, Latin script) pages of ProxyPal, part A: buying, the guide,
+ * Azerbaijani (az, Latin script) pages of CozyProxy, part A: buying, the guide,
  * the three pools, Telegram, Azerbaijan and the address box. Figures come from az-util.ts.
  */
 import type { IntlPage } from '../intl-markets'
@@ -17,10 +17,10 @@ export const AZ_A: IntlPage[] = [
     nav: 'Proksi almaq',
     pool: 'datacenter',
     keywords: ['proksi server', 'proxy server', 'proxy', 'proksi', 'anonim proxy', 'proxy satın al', 'proksi almaq', 'proksi satın al', 'proxy almaq', 'gb başına proksi'],
-    title: 'Proksi server almaq: ölkə seçin, GB ilə ödəyin | ProxyPal',
+    title: 'Proksi server almaq: ölkə seçin, GB ilə ödəyin | CozyProxy',
     description: `Proksi server almaq üç addımdır: ölkəni seçin, logini köçürün, işlətdiyiniz GB üçün ödəyin. Kriptovalyuta ${C}-dan, kart ${K}-dan. Abunə yoxdur.`,
     h1: 'Proksi server almaq: üç sadə addım',
-    lead: `Proksi server sizinlə sayt arasında dayanan vasitəçidir. Sayt sizin ünvanınızı yox, proksinin ünvanını və ölkəsini görür. ProxyPal-da ölkəni seçirsiniz, verilən logini brauzerə və ya tətbiqə köçürürsünüz, sonra yalnız işlətdiyiniz məlumat üçün ödəyirsiniz. Heç bir texniki biliyə ehtiyac yoxdur.`,
+    lead: `Proksi server sizinlə sayt arasında dayanan vasitəçidir. Sayt sizin ünvanınızı yox, proksinin ünvanını və ölkəsini görür. CozyProxy-də ölkəni seçirsiniz, verilən logini brauzerə və ya tətbiqə köçürürsünüz, sonra yalnız işlətdiyiniz məlumat üçün ödəyirsiniz. Heç bir texniki biliyə ehtiyac yoxdur.`,
     sections: [
       {
         h2: 'Proksi almaq necə işləyir',
@@ -34,7 +34,7 @@ export const AZ_A: IntlPage[] = [
       },
       {
         h2: 'Hansı növü seçməli',
-        html: `<p>ProxyPal-da üç növ var və hamısı eyni hesabdan ödənilir:</p>
+        html: `<p>CozyProxy-də üç növ var və hamısı eyni hesabdan ödənilir:</p>
 <ul>
 <li><a href="/az/rezidensial-proksi">Rezidensial proksi</a>: ev internet bağlantılarının ünvanları. ${R}/GB-dan başlayır.</li>
 <li><a href="/az/mobil-proksi">Mobil proksi</a>: mobil operatorların 4G və 5G ünvanları. ${M}/GB-dan başlayır.</li>
@@ -73,7 +73,7 @@ export const AZ_A: IntlPage[] = [
     group: 'guide-proxy',
     nav: 'Proksi nədir',
     keywords: ['proksi nədir', 'proksi sayt', 'proxy sayt', 'proxy nedir', 'proksi internet', 'ip ünvanı', 'proxy nədir', 'proksi necə işləyir', 'proksi server nədir', 'proksi və vpn', 'vpn və proksi fərqi'],
-    title: 'Proksi nədir? Sadə dillə izah | ProxyPal',
+    title: 'Proksi nədir? Sadə dillə izah | CozyProxy',
     description: 'Proksi nədir, proksi sayt ilə şəxsi proksi arasında fərq nədir, proksi necə işləyir və VPN-dən nə ilə seçilir. İlk dəfə eşidənlər üçün sadə izah.',
     h1: 'Proksi nədir? Sadə dillə izah',
     lead: 'Proksi internetdə sizinlə sayt arasında dayanan vasitəçidir. Siz sorğunu əvvəlcə proksiyə göndərirsiniz, sayta isə proksi çatdırır. Beləcə sayt sizin yox, proksinin ünvanını və ölkəsini görür. Bu bələdçi heç vaxt proksi işlətməmiş adam üçündür.',
@@ -86,12 +86,12 @@ export const AZ_A: IntlPage[] = [
       {
         h2: 'Proksi sayt nədir və şəxsi proksidən fərqi',
         html: `<p>Proksi sayt, yəni axtarışda <code>proksi sayt</code> və ya <code>proxy sayt</code> yazanda tapılan səhifə, ünvan sətri olan veb səhifədir. Orada başqa saytın ünvanını yazırsınız və səhifə onu sizin əvəzinizə açır. Belə sayt tək səhifə üçün işləyir, ayarlamaq lazım deyil, amma brauzerdəki və ya tətbiqdəki digər fəaliyyətinizə aid deyil.</p>
-<p>Şəxsi ödənişli proksi başqa şeydir. Onu özünüz brauzerdə və ya tətbiqdə ayarlayırsınız, login və parolla qoruyursunuz, ölkəni siz seçirsiniz. ProxyPal məhz bu ikinci növü satır. Biz proksi sayt saxlamırıq və ünvan siyahısı da vermirik. Hər GB ödənişlidir, hesabınız isə yalnız sizindir.</p>`,
+<p>Şəxsi ödənişli proksi başqa şeydir. Onu özünüz brauzerdə və ya tətbiqdə ayarlayırsınız, login və parolla qoruyursunuz, ölkəni siz seçirsiniz. CozyProxy məhz bu ikinci növü satır. Biz proksi sayt saxlamırıq və ünvan siyahısı da vermirik. Hər GB ödənişlidir, hesabınız isə yalnız sizindir.</p>`,
       },
       {
         h2: 'Proksi və VPN: fərq nədir',
         html: `<p>Proksi və VPN tez-tez qarışdırılır. VPN bütün cihazın trafikini bir yerə yönəldir və şifrələyir. Proksi isə yalnız içində ayarlandığı brauzerə və ya tətbiqə aid olur və şifrələmir. VPN və proksi fərqi budur: proksi dar, lakin dəqiqdir, ölkəni hər dəfə seçə bilərsiniz, hətta hər sorğuda yeni ünvan ala bilərsiniz.</p>
-<p>ProxyPal VPN deyil. Burada yalnız proksi satılır.</p>`,
+<p>CozyProxy VPN deyil. Burada yalnız proksi satılır.</p>`,
       },
       {
         h2: 'Proksi internet nə üçün işlədilir',
@@ -103,7 +103,7 @@ export const AZ_A: IntlPage[] = [
 <p>Proksi internet bağlantınızı sürətləndirmir və dəyişmir, yalnız sayta görünən ünvanı dəyişir. Bunu <a href="/az/proksi-yoxlayici">ünvan qutusu</a> ilə yoxlaya bilərsiniz.</p>`,
       },
       {
-        h2: 'ProxyPal-da üç addım',
+        h2: 'CozyProxy-də üç addım',
         html: `<ol>
 <li>Ölkəni seçin.</li>
 <li>Ünvanı, portu, istifadəçi adını və parolu brauzerə və ya tətbiqə köçürün.</li>
@@ -115,7 +115,7 @@ export const AZ_A: IntlPage[] = [
     ],
     faqs: [
       { q: 'Proksi nədir, bir cümlə ilə?', a: 'Sizinlə sayt arasındakı vasitəçi: sayt sizin ünvanınızı yox, proksinin ünvanını və ölkəsini görür.' },
-      { q: 'Proksi sayt ilə ProxyPal arasında fərq nədir?', a: 'Proksi sayt ünvan yazdığınız veb səhifədir. ProxyPal isə özünüzün brauzerdə və ya tətbiqdə ayarladığınız şəxsi ödənişli proksi verir. Biz proksi sayt saxlamırıq və siyahı vermirik.' },
+      { q: 'Proksi sayt ilə CozyProxy arasında fərq nədir?', a: 'Proksi sayt ünvan yazdığınız veb səhifədir. CozyProxy isə özünüzün brauzerdə və ya tətbiqdə ayarladığınız şəxsi ödənişli proksi verir. Biz proksi sayt saxlamırıq və siyahı vermirik.' },
       { q: 'Proksi şifrələyir?', a: 'Xeyr. Proksi yalnız sayta görünən ünvanı dəyişir. Şifrələmə VPN işidir.' },
       { q: 'Bütün cihaz üçün işləyir?', a: 'Xeyr. Yalnız proksi ayarladığınız brauzer və ya tətbiq üçün.' },
       { q: 'Hər dəfə yeni ünvan almaq olar?', a: `Bəli. Rotasiya (hər sorğuda yeni ünvan) və ya sabit sessiya (eyni ünvan 1 dəqiqədən ${S} dəqiqəyə qədər) seçilir. Qiymət eynidir.` },
@@ -130,10 +130,10 @@ export const AZ_A: IntlPage[] = [
     nav: 'Rezidensial proksi',
     pool: 'residential',
     keywords: ['residential proxy', 'rezidensial proksi', 'ev proksisi', 'rotating proxy'],
-    title: 'Residential proxy: rezidensial proksi, GB ilə | ProxyPal',
+    title: 'Residential proxy: rezidensial proksi, GB ilə | CozyProxy',
     description: `Residential proxy yəni rezidensial proksi: ev bağlantılarının ünvanları. Ölkə seçin, hər sorğuda yeni ünvan alın. ${R}/GB-dan, işlətdiyiniz qədər.`,
     h1: 'Residential proxy: ev bağlantılarının ünvanları',
-    lead: `Rezidensial proksi adi evdə internetə qoşulan adamın ünvanı kimi görünən proksidir. Saytlar ünvanı serverə yox, ev istifadəçisinə aid kimi görür. ProxyPal-da bu növ ${R}/GB-dan başlayır və yalnız işlətdiyiniz məlumat üçün ödəyirsiniz.`,
+    lead: `Rezidensial proksi adi evdə internetə qoşulan adamın ünvanı kimi görünən proksidir. Saytlar ünvanı serverə yox, ev istifadəçisinə aid kimi görür. CozyProxy-də bu növ ${R}/GB-dan başlayır və yalnız işlətdiyiniz məlumat üçün ödəyirsiniz.`,
     sections: [
       {
         h2: 'Residential proxy nədir',
@@ -170,10 +170,10 @@ export const AZ_A: IntlPage[] = [
     nav: 'Mobil proksi',
     pool: 'mobile',
     keywords: ['mobil proxy', '4g proxy', 'mobil proksi', '4g proksi'],
-    title: 'Mobil proxy: 4G və 5G proksi ünvanları, GB ilə | ProxyPal',
+    title: 'Mobil proxy: 4G və 5G proksi ünvanları, GB ilə | CozyProxy',
     description: `Mobil proxy yəni mobil proksi: operatorların 4G və 5G ünvanları. Ölkə seçin, hər GB üçün ödəyin, ${M}/GB-dan. Abunə yoxdur, kredit qalır.`,
     h1: 'Mobil proxy: 4G və 5G operator ünvanları',
-    lead: `Mobil proksi ünvanını mobil operatorun şəbəkəsindən götürür, yəni sayt qarşısında telefon istifadəçisi kimi görünürsünüz. ProxyPal-da mobil xətlər ${M}/GB-dan başlayır. Hər GB ödənişlidir, abunə yoxdur.`,
+    lead: `Mobil proksi ünvanını mobil operatorun şəbəkəsindən götürür, yəni sayt qarşısında telefon istifadəçisi kimi görünürsünüz. CozyProxy-də mobil xətlər ${M}/GB-dan başlayır. Hər GB ödənişlidir, abunə yoxdur.`,
     sections: [
       {
         h2: 'Mobil proxy nədir',
@@ -215,7 +215,7 @@ export const AZ_A: IntlPage[] = [
     nav: 'Datasenter proksi',
     pool: 'datacenter',
     keywords: ['datacenter proxy', 'ipv4 proxy', 'datasenter proksi', 'sürətli proksi', 'ipv4 proksi'],
-    title: 'Datacenter proxy: datasenter proksi, GB ilə | ProxyPal',
+    title: 'Datacenter proxy: datasenter proksi, GB ilə | CozyProxy',
     description: `Datacenter proxy yəni datasenter proksi: serverlərdən çıxan ünvanlar, ən aşağı başlanğıc qiymət ${D}/GB. Ölkə seçin, işlətdiyiniz GB-a görə ödəyin.`,
     h1: 'Datacenter proxy: server ünvanları',
     lead: `Datasenter proksinin ünvanı ev və ya operator şəbəkəsindən yox, data mərkəzindəki serverdən gəlir. Üç növün ən aşağı başlanğıc qiyməti budur: ${D}/GB. Hər GB ödənişlidir və kredit müddətsiz qalır.`,
@@ -260,14 +260,14 @@ export const AZ_A: IntlPage[] = [
     nav: 'Telegram proksi',
     pool: 'datacenter',
     keywords: ['telegram proksi', 'telegram proxy', 'telegram üçün proksi', 'socks5 proxy', 'proxy ayarları'],
-    title: 'Telegram proksi: SOCKS5 loginini necə yazmalı | ProxyPal',
+    title: 'Telegram proksi: SOCKS5 loginini necə yazmalı | CozyProxy',
     description: 'Telegram proksi ayarı: SOCKS5 loginini (ünvan, port, istifadəçi adı, parol) Telegram-ın proksi bölməsinə addım-addım necə yazmaq olar. Sadə izah.',
     h1: 'Telegram proksi: SOCKS5 loginini ayara yazmaq',
-    lead: 'Telegram öz daxilində proksi ayarına malikdir. Orada SOCKS5 növünü seçib dörd şeyi yazırsınız: ünvan, port, istifadəçi adı və parol. Bu səhifə həmin addımları ümumi şəkildə göstərir. ProxyPal şəxsi ödənişli SOCKS5 login verir, GB başına.',
+    lead: 'Telegram öz daxilində proksi ayarına malikdir. Orada SOCKS5 növünü seçib dörd şeyi yazırsınız: ünvan, port, istifadəçi adı və parol. Bu səhifə həmin addımları ümumi şəkildə göstərir. CozyProxy şəxsi ödənişli SOCKS5 login verir, GB başına.',
     sections: [
       {
         h2: 'Telegram üçün proksi: nə lazımdır',
-        html: `<p>Telegram üçün proksi dörd məlumatdan ibarətdir. ProxyPal-da onlar hesabda xəttin yanında yazılıb:</p>
+        html: `<p>Telegram üçün proksi dörd məlumatdan ibarətdir. CozyProxy-də onlar hesabda xəttin yanında yazılıb:</p>
 <ul>
 <li><strong>Ünvan (host)</strong>: proksi serverin adı.</li>
 <li><strong>Port</strong>: ünvanın "qapı nömrəsi".</li>
@@ -288,11 +288,11 @@ export const AZ_A: IntlPage[] = [
       },
       {
         h2: 'Telegram proxy: nəyi satırıq',
-        html: `<p>Çoxları <code>telegram proxy</code> yazır. ProxyPal şəxsi ödənişli SOCKS5 login satır: hər xətt login və parolla qorunur. Hər GB ödənişlidir, kredit müddətsiz qalır. Başlamaq üçün <a href="/az/proksi-almaq">proksi almaq</a> səhifəsinə baxın, ünvanın doğru görünüb-görünmədiyini isə <a href="/az/proksi-yoxlayici">ünvan qutusu</a> ilə yoxlaya bilərsiniz.</p>`,
+        html: `<p>Çoxları <code>telegram proxy</code> yazır. CozyProxy şəxsi ödənişli SOCKS5 login satır: hər xətt login və parolla qorunur. Hər GB ödənişlidir, kredit müddətsiz qalır. Başlamaq üçün <a href="/az/proksi-almaq">proksi almaq</a> səhifəsinə baxın, ünvanın doğru görünüb-görünmədiyini isə <a href="/az/proksi-yoxlayici">ünvan qutusu</a> ilə yoxlaya bilərsiniz.</p>`,
       },
       {
         h2: 'Nəyi vəd etmirik',
-        html: `<p>ProxyPal Telegram üçün xüsusi xidmət deyil. Telegram-ın işləməsi ilə bağlı heç bir vəd vermirik, siyahı və ya hazır keçid də təqdim etmirik. Yalnız öz login və parolunuzu alırsınız, qalanı ayarlardadır. Qiymət növdən asılıdır: datasenter xətti ${D}/GB-dan başlayır.</p>`,
+        html: `<p>CozyProxy Telegram üçün xüsusi xidmət deyil. Telegram-ın işləməsi ilə bağlı heç bir vəd vermirik, siyahı və ya hazır keçid də təqdim etmirik. Yalnız öz login və parolunuzu alırsınız, qalanı ayarlardadır. Qiymət növdən asılıdır: datasenter xətti ${D}/GB-dan başlayır.</p>`,
       },
     ],
     faqs: [
@@ -310,7 +310,7 @@ export const AZ_A: IntlPage[] = [
     group: 'geo-az',
     nav: 'Azərbaycan proksisi',
     keywords: ['azerbaijan proxy', 'azerbaycan proxy', 'azərbaycan proksi', 'azərbaycan ip', 'azərbaycan ip ünvanı', 'bakı proksi'],
-    title: 'Azerbaijan proxy: Azərbaycan proksisi, GB ilə | ProxyPal',
+    title: 'Azerbaijan proxy: Azərbaycan proksisi, GB ilə | CozyProxy',
     description: `Azerbaijan proxy yəni Azərbaycan proksisi: Bakı, Gəncə və digər şəhərlərdən yerli IP. Rezidensial ${R}/GB-dan, mobil ${M}/GB-dan.`,
     h1: 'Azerbaijan proxy: yerli Azərbaycan IP ünvanı',
     lead: `Azərbaycan proksisi ilə saytlar sizi Azərbaycandan gələn istifadəçi kimi görür. Bu, xaricdə olanlara yerli saytı yerli görünüşdə yoxlamağa imkan verir. Rezidensial ünvanlar ${R}/GB-dan, mobil ünvanlar ${M}/GB-dan başlayır.`,
@@ -355,7 +355,7 @@ export const AZ_A: IntlPage[] = [
       { q: 'Bakı üzrə proksi seçmək olar?', a: 'Rezidensial növdə şəhər seçimi var, hovuzun əhatə etdiyi yerlərdə. Siyahıda Bakı, Gəncə, Sumqayıt və Naxçıvan var.' },
       { q: 'Mobil Azərbaycan ünvanı var?', a: 'Bəli, bu ölkə üçün mobil hovuz mövcuddur. Yeni xətt üçün hesabda təxminən 1 GB mobil kredit lazımdır.' },
       { q: 'Qiymət necə hesablanır?', a: `GB başına. Rezidensial ${R}/GB-dan, mobil ${M}/GB-dan başlayır. Hesabı böyük məbləğlə artırdıqca GB qiyməti düşür.` },
-      { q: 'Ünvanı necə yoxlayım?', a: 'Proksi quraşdırılmış brauzerdə ProxyPal-ın ünvan qutusunu açın. Qutu hazırda sayta görünən ünvanı və ölkəsini göstərir.' },
+      { q: 'Ünvanı necə yoxlayım?', a: 'Proksi quraşdırılmış brauzerdə CozyProxy-ın ünvan qutusunu açın. Qutu hazırda sayta görünən ünvanı və ölkəsini göstərir.' },
     ],
   },
 
@@ -366,7 +366,7 @@ export const AZ_A: IntlPage[] = [
     nav: 'Proksi yoxlayıcı',
     tool: 'my-ip',
     keywords: ['proxy checker', 'proksi yoxlayıcı', 'proksi yoxlamaq', 'proksi test'],
-    title: 'Proxy checker: proksi yoxlayıcı, IP və ölkə | ProxyPal',
+    title: 'Proxy checker: proksi yoxlayıcı, IP və ölkə | CozyProxy',
     description: 'Proxy checker yəni proksi yoxlayıcı: yuxarıdakı qutu saytların hazırda gördüyü IP ünvanını və ölkəni göstərir. Proksi ilə açın, ünvanın dəyişdiyini görün.',
     h1: 'Proxy checker: hazırkı ünvanınız və ölkəniz',
     lead: 'Proksi işləyirmi? Ən sadə yoxlama budur: yuxarıdakı qutu saytların sizin üçün gördüyü IP ünvanını və ölkəni göstərir. Bu səhifəni proksi ilə açsanız, qutuda proksinin ünvanı görünməlidir. Ayrıca proqram yoxdur.',

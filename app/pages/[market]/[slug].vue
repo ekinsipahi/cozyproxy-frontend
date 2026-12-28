@@ -1,7 +1,7 @@
 <script setup lang="ts">
 /**
  * Native-language page (Hungarian, Uzbek, Bengali, Bulgarian, Azerbaijani,
- * Serbian), in ProxyPal's plain style: the answer first, the sign-up form,
+ * Serbian), in CozyProxy's plain style: the answer first, the sign-up form,
  * the written sections, the questions, then every other page of the same
  * language. Anything not registered, and every language that is not switched
  * on in launched-markets.ts, is a 404. Only the pages of the
@@ -54,8 +54,8 @@ useJsonLd(() => ({
   <div class="console native" :lang="market!.hreflang" :dir="market!.dir">
     <section class="border-b border-pal-line">
       <div class="container-x flex flex-col items-start gap-6 py-12 md:py-16">
-        <NuxtLink v-if="hasHome" :to="`/${market!.code}/${market!.home}`" class="eyebrow-pal transition hover:text-pal-fg">ProxyPal · {{ market!.nativeName }}</NuxtLink>
-        <p v-else class="eyebrow-pal">ProxyPal · {{ market!.nativeName }}</p>
+        <NuxtLink v-if="hasHome" :to="`/${market!.code}/${market!.home}`" class="eyebrow-pal transition hover:text-pal-fg">CozyProxy · {{ market!.nativeName }}</NuxtLink>
+        <p v-else class="eyebrow-pal">CozyProxy · {{ market!.nativeName }}</p>
         <h1 class="h-hero max-w-4xl">{{ page!.h1 }}</h1>
         <MyIp
           v-if="page!.tool === 'my-ip'"

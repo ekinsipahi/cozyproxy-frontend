@@ -1,5 +1,5 @@
 {
-  "brand": "ProxyPal",
+  "brand": "CozyProxy",
   "auth": {
     "loginTitle": "Välkommen tillbaka",
     "registerTitle": "Skapa ditt konto",
@@ -219,7 +219,7 @@
   },
   "lang": "Språk",
   "assistant": {
-    "title": "ProxyPal-assistenten",
+    "title": "CozyProxy-assistenten",
     "aiOnline": "AI · online",
     "human": "En teammedlem anslöt",
     "team": "Team",
@@ -266,7 +266,7 @@
     "pickTicket": "Välj ett ärende för att se konversationen",
     "close": "Stäng ärende",
     "closedNote": "Detta ärende är stängt. Öppna ett nytt när som helst.",
-    "staff": "ProxyPal Support",
+    "staff": "CozyProxy Support",
     "you": "Du",
     "replyPh": "Skriv ett svar… (Enter för att skicka)",
     "catProxies": "Proxyer / anslutning",

@@ -156,7 +156,7 @@ assert.deepEqual(shown.filter(file => /<(input|textarea|select)\b[^>]*\sname=/.t
 
 // ── Nobody else's address: the web addresses in the code belong to this site, to a standard or to a service in use ──
 const KNOWN = [
-  'proxypal.com', 'api.proxypal.com', 'schema.org', 'www.w3.org', 'www.sitemaps.org', 'nuxt.com',
+  'cozyproxy.com', 'schema.org', 'www.w3.org', 'www.sitemaps.org', 'nuxt.com',
   'accounts.google.com', 'www.googletagmanager.com', 'challenges.cloudflare.com', 'static.ads-twitter.com',
   'api.ipify.org', // in the test command a customer copies in the dashboard
 ]

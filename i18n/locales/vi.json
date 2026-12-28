@@ -1,5 +1,5 @@
 {
-  "brand": "ProxyPal",
+  "brand": "CozyProxy",
   "auth": {
     "loginTitle": "Chào mừng trở lại",
     "registerTitle": "Tạo tài khoản của bạn",
@@ -219,7 +219,7 @@
   },
   "lang": "Ngôn ngữ",
   "assistant": {
-    "title": "Trợ lý ProxyPal",
+    "title": "Trợ lý CozyProxy",
     "aiOnline": "AI · trực tuyến",
     "human": "Một thành viên đội ngũ đã tham gia",
     "team": "Đội ngũ",
@@ -266,7 +266,7 @@
     "pickTicket": "Chọn một ticket để xem cuộc trò chuyện",
     "close": "Đóng ticket",
     "closedNote": "Ticket này đã đóng. Mở cái mới bất cứ lúc nào.",
-    "staff": "Hỗ trợ ProxyPal",
+    "staff": "Hỗ trợ CozyProxy",
     "you": "Bạn",
     "replyPh": "Viết phản hồi… (Enter để gửi)",
     "catProxies": "Proxy / kết nối",

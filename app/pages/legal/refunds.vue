@@ -1,6 +1,6 @@
 <script setup lang="ts">
 /** When unused credit goes back, and when not. */
-const title = 'Refunds: when you get your money back | ProxyPal'
+const title = 'Refunds: when you get your money back | CozyProxy'
 const description = 'Credit you have not used can go back within 14 days of the top-up. What happens after a fault on our side, when we say no, and how to ask.'
 useSeoMeta({ title, description, ogTitle: title, ogDescription: description, ogType: 'website' })
 </script>

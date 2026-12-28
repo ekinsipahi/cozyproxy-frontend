@@ -69,7 +69,7 @@ function logout() {
     >
       <div class="flex h-16 items-center border-b border-line px-5">
         <NuxtLink :to="localePath('/')" class="flex items-center gap-2.5">
-          <LogoMark :size="30" alt="ProxyPal" />
+          <LogoMark :size="30" alt="CozyProxy" />
           <span class="text-[18px] font-bold tracking-tight text-fg">Proxy<span class="text-brand">Pal</span></span>
         </NuxtLink>
       </div>

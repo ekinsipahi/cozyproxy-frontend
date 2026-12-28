@@ -9,7 +9,7 @@ const { load } = useResellerStatus()
 
 useSeoMeta({ title: () => `${t('reseller.navApi')} — ${t('brand')}` })
 
-const base = `${API_BASE}/reseller/v1`
+const base = `${useSiteURL().origin}${API_BASE}/reseller/v1`
 
 interface KeyMeta { has_api_key: boolean; prefix: string; created_at: string | null; last_used_at: string | null }
 const { data: keyMeta, refresh: refreshKey } = useCachedData<KeyMeta>('reseller-key', () =>

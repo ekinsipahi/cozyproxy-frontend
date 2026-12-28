@@ -47,12 +47,6 @@ const SECURITY_HEADERS = {
   'Permissions-Policy': 'camera=(), microphone=(), geolocation=()',
 }
 
-// The shared backend. Compiled into the scripts (app/config/api.ts), because
-// runtimeConfig.public is printed into the HTML of every page. Give this site its
-// own API address with NUXT_PUBLIC_API_BASE; LAUNCH.md says how api.proxypal.com is made.
-const API_BASE = process.env.NUXT_PUBLIC_API_BASE
-  || (process.env.NODE_ENV === 'production' ? 'https://api.proxypal.com/api' : 'http://localhost:8000/api')
-
 export default defineNuxtConfig({
   // Route rules merge: a page matched by '/**' and by its own rule gets both.
   routeRules: { '/**': { headers: SECURITY_HEADERS }, ...publicRules() },
@@ -180,7 +174,6 @@ export default defineNuxtConfig({
   },
 
   vite: {
-    define: { __API_BASE__: JSON.stringify(API_BASE) },
     optimizeDeps: {
       include: ['@vue/devtools-core', '@vue/devtools-kit'],
     },

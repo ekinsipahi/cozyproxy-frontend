@@ -7,11 +7,11 @@
  *  - The line carries the crawler's address, because only the address tells the real Googlebot from
  *    somebody who calls himself Googlebot. The other side looks and does not keep it.
  *
- * To see whether it works: curl -sI -A crawl-log-test https://proxypal.com/ | grep -i x-crawl-log
+ * To see whether it works: curl -sI -A crawl-log-test https://cozyproxy.com/ | grep -i x-crawl-log
  */
 import type { IncomingMessage, ServerResponse } from 'node:http'
 
-const SHOP = 'proxypal'
+const SHOP = 'cozyproxy'
 const COLLECTOR = 'https://sterragency.com/api/crawl/'
 export const TEST_AGENT = 'crawl-log-test' // gets the answer of the other side in a header; nothing is kept
 

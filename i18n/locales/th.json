@@ -1,5 +1,5 @@
 {
-  "brand": "ProxyPal",
+  "brand": "CozyProxy",
   "auth": {
     "loginTitle": "ยินดีต้อนรับกลับ",
     "registerTitle": "สร้างบัญชีของคุณ",
@@ -219,7 +219,7 @@
   },
   "lang": "ภาษา",
   "assistant": {
-    "title": "ผู้ช่วย ProxyPal",
+    "title": "ผู้ช่วย CozyProxy",
     "aiOnline": "AI · ออนไลน์",
     "human": "มีทีมงานเข้าร่วมแล้ว",
     "team": "ทีมงาน",
@@ -266,7 +266,7 @@
     "pickTicket": "เลือกตั๋วเพื่อดูบทสนทนา",
     "close": "ปิดตั๋ว",
     "closedNote": "ตั๋วนี้ปิดแล้ว เปิดใหม่ได้ทุกเมื่อ",
-    "staff": "ซัพพอร์ต ProxyPal",
+    "staff": "ซัพพอร์ต CozyProxy",
     "you": "คุณ",
     "replyPh": "เขียนตอบกลับ… (Enter เพื่อส่ง)",
     "catProxies": "พร็อกซี / การเชื่อมต่อ",

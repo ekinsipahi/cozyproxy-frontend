@@ -17,7 +17,7 @@ const { floor, entry } = usePricing()
 const { origin } = useSiteURL()
 const price = computed(() => usd(floor('residential')))
 
-const title = 'Residential proxy: buy a home address by the gigabyte | ProxyPal'
+const title = 'Residential proxy: buy a home address by the gigabyte | CozyProxy'
 const description = computed(() => `What a website sees when you use a residential proxy, how long a home address stays yours, and how to buy one: from ${price.value} a GB in ${FACTS.countries} countries.`)
 useSeoMeta({ title, description, ogTitle: title, ogDescription: description, ogType: 'website' })
 useJsonLd(() => kindOffer({ origin, path: '/residential-proxy', name: 'Residential proxy', description: 'Web pages opened through the address of a home internet line, rotating or sticky, paid by the gigabyte.', from: floor('residential') }))
@@ -36,11 +36,11 @@ const day = computed(() => [
 const labels = [
   { dt: 'Rotational residential proxies', dd: 'The same as rotating. Some shops write “residential IPs, rotating proxies” and mean this too.' },
   { dt: 'Residential proxies with sticky sessions', dd: 'Also called a residential sticky proxy: one home stays with you for a while. Ask how long that can be.' },
-  { dt: 'Mobile residential proxy, 4G residential proxy', dd: 'Two kinds in one name: 4G is a phone network, a residential line runs into a house. A shop that sells 4G residential proxies or mobile residential proxies should say which of the two a website will read.', more: { to: '/mobile-proxy', text: 'Phone addresses have their own page' } },
+  { dt: 'Mobile residential proxy, 4G residential proxy', dd: 'Two kinds in one name: 4G is a phone network, a residential line runs into a house. A shop that sells 4G residential proxies or mobile residential proxies should say which of the two a website will read. So should one with a “rotating residential mobile proxy”, which only adds that the address changes.', more: { to: '/mobile-proxy', text: 'Phone addresses have their own page' } },
   { dt: 'SOCKS 5 residential proxy', dd: 'SOCKS5 is a language some programs speak with a proxy, while browsers use HTTP. Residential SOCKS5 proxies cost the same here.', more: { to: '/socks5-proxy', text: 'When a program wants SOCKS5' } },
   { dt: 'Monthly residential proxies', dd: 'You pay for thirty days, used or not. We have no such plan.' },
   { dt: 'Premium residential proxies', dd: 'A compliment, not a technical word. Ask what a premium residential proxy has that an ordinary one does not.' },
-  { dt: 'Residential proxy server', dd: 'The computer whose address you type into your settings. The homes stand behind it. You do not buy residential proxy servers here, only the gigabytes that pass through them.' },
+  { dt: 'Residential proxy server', dd: 'The computer whose address you type into your settings. The homes stand behind it. You do not buy residential proxy servers here, only the gigabytes that pass through them. “Buy residential proxy server” on a sign means the same: a login, no machine for your desk.' },
   { dt: 'Residential proxy networks', dd: `All the homes a shop can send your requests through. Our residential proxy network has ${FACTS.pool} addresses in ${FACTS.countries} countries, and all customers share it.` },
 ]
 
@@ -54,9 +54,9 @@ const four = [
 const faq: Question[] = [
   { q: 'I only want to buy 1 residential proxy. Does that work?', a: 'Not as one home that stays yours, we do not sell that. You open one line: one username, one password, and all the homes of a country behind them. That is enough for a phone and a laptop.' },
   { q: 'What would be private about a private residential proxy?', a: 'Here your login, your settings and your gigabytes. The homes behind them are shared with other customers. When a shop writes private residential proxies, find out which part it means.', more: { to: '/buy-proxy#private', text: 'Private and shared, explained' } },
-  { q: 'Best rotating residential proxies: who decides that?', a: 'Your pages do. Buy the smallest amount and open the ones you really need. Twenty of them take a few cents, and you see at once whether they load the way you want. No list of the best cheap residential proxies can tell you that.' },
-  { q: 'A rotating residential proxy, unlimited bandwidth, one small price a month: can that be?', a: '“Residential rotating proxies, unlimited bandwidth” tells you what is not counted. Ask what is: the speed, the connections or the number of addresses. We sell no unlimited residential proxies, so here you know the answer: the gigabytes.' },
-  { q: 'Can I buy residential proxies with Litecoin or PayPal?', a: `For a residential proxy, Litecoin is fine from $${FACTS.minCrypto}, and so are Bitcoin, Monero and four other coins. To buy residential proxies with PayPal, choose the card page: where PayPal is offered, it stands there next to the card.`, more: { to: '/pricing#pay', text: 'All the ways to pay' } },
+  { q: 'Best rotating residential proxies: who decides that?', a: 'Your pages do. Buy the smallest amount and open the ones you really need. Twenty of them take a few cents, and you see at once whether they load the way you want. No list of the best cheap residential proxies can tell you that, and none of the “best residential proxies, unlimited bandwidth” either.' },
+  { q: 'A rotating residential proxy, unlimited bandwidth, one small price a month: can that be?', a: '“Residential rotating proxies, unlimited bandwidth” tells you what is not counted. Ask what is: the speed, the connections or the number of addresses. An unlimited residential proxy still runs through one home line at a time, and that line has a speed of its own. The words may stand the other way round, “rotating residential proxies, unlimited bandwidth”, and the question is the same. We sell no unlimited residential proxies, so here you know the answer: the gigabytes.' },
+  { q: 'Can I buy residential proxies with Litecoin or PayPal?', a: `For a residential proxy, Litecoin is fine from $${FACTS.minCrypto}, and so are Bitcoin, Monero and four other coins. To buy residential proxies with PayPal, choose the card page: where PayPal is offered, it stands there next to the card. You can mix as you like. Buy residential proxies with LTC, the short name of Litecoin, this week, and for the next residential proxy Monero: it all lands on one balance.`, more: { to: '/pricing#pay', text: 'All the ways to pay' } },
   { q: 'Fast residential proxies: what slows them down?', a: 'The detour, and the line into that home, which is not built like one into a data center. You can keep the detour short: pick a country near the website or near you.' },
 ]
 </script>
@@ -94,7 +94,7 @@ const faq: Question[] = [
       <div class="pp-in">
         <div class="pp-stack">
           <h2 class="pp-h2">What makes an address residential?</h2>
-          <p class="pp-lead">Somebody lives there. Every internet address (IP address, or IP for short) is registered to the company that hands it out, and a website can look up which one that is. If it rents out servers, the visitor looks like a machine. If it connects homes, the visitor looks like a household. Some websites treat the two differently, and that is what you pay for.</p>
+          <p class="pp-lead">Somebody lives there. Every internet address (IP address, or IP for short) is registered to the company that hands it out, and a website can look up which one that is. If it rents out servers, the visitor looks like a machine. If it connects homes, the visitor looks like a household. When you buy residential IP proxy access, you pay for that second answer. Some websites treat the two differently.</p>
         </div>
         <div class="pp-pair">
           <div>
@@ -167,7 +167,7 @@ const faq: Question[] = [
         <dl class="four">
           <div v-for="f in four" :key="f.dt"><dt class="pp-h3">{{ f.dt }}</dt><dd class="pp-soft">{{ f.dd }}</dd></div>
         </dl>
-        <p class="pp-soft mt-9">Compare residential proxies, provider by provider, with these four answers beside you. After the third shop you will know the best residential proxy provider for your plans. Whether you can trust the people there is another matter: <NuxtLink to="/buy-proxy#provider" class="pp-link">how to check a proxy service before you pay</NuxtLink>.</p>
+        <p class="pp-soft mt-9">Compare residential proxies, provider by provider, with these four answers beside you. After the third shop you will know the best residential proxy provider for your plans. Where you can buy cheap residential proxy access, also look for the smallest amount you have to take. Whether you can trust the people there is another matter: <NuxtLink to="/buy-proxy#provider" class="pp-link">how to check a proxy service before you pay</NuxtLink>.</p>
       </div>
     </section>
 
@@ -175,7 +175,7 @@ const faq: Question[] = [
       <div class="pp-in">
         <div class="pp-stack">
           <h2 class="pp-h2">How to buy cheap residential proxies and keep them cheap</h2>
-          <p class="pp-lead">Are rotating residential proxies cheap? That depends on two numbers: what a gigabyte costs, and how many you use. Residential proxy pricing starts at {{ price }} a GB here, the lowest of a few steps. A phone address costs more than twice as much, a server address at least a third less.</p>
+          <p class="pp-lead">Are rotating residential proxies cheap? That depends on two numbers: what a gigabyte costs, and how many you use. To buy residential proxies cheap, look at the first number. To keep them cheap, look at the second. Residential proxy pricing starts at {{ price }} a GB here, the lowest of a few steps. A phone address costs more than twice as much, a server address at least a third less.</p>
         </div>
         <div class="pp-pair pp-trio">
           <div>

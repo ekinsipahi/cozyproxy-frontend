@@ -1,5 +1,5 @@
 {
-  "brand": "ProxyPal",
+  "brand": "CozyProxy",
   "auth": {
     "loginTitle": "Bine ai revenit",
     "registerTitle": "Creează-ți contul",
@@ -219,7 +219,7 @@
   },
   "lang": "Limbă",
   "assistant": {
-    "title": "Asistentul ProxyPal",
+    "title": "Asistentul CozyProxy",
     "aiOnline": "AI · online",
     "human": "Un membru al echipei s-a alăturat",
     "team": "Echipă",
@@ -266,7 +266,7 @@
     "pickTicket": "Selectează un tichet pentru a vedea conversația",
     "close": "Închide tichetul",
     "closedNote": "Acest tichet e închis. Deschide unul nou oricând.",
-    "staff": "Suport ProxyPal",
+    "staff": "Suport CozyProxy",
     "you": "Tu",
     "replyPh": "Scrie un răspuns… (Enter pentru a trimite)",
     "catProxies": "Proxy / conectivitate",

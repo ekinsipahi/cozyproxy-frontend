@@ -18,7 +18,7 @@ await useIntlAlternates('change-ip')
 const { floor } = usePricing()
 const japan = LETTER_COUNTRIES.find(c => c.code === 'JP')!
 
-const title = 'How to change IP address: iPhone, Android, PC, router | ProxyPal'
+const title = 'How to change IP address: iPhone, Android, PC, router | CozyProxy'
 const description = 'How to change your IP address: mobile data, router, provider, VPN or proxy compared, what works without paying, and how to appear in another country.'
 useSeoMeta({ title, description, ogTitle: title, ogDescription: description, ogType: 'website' })
 

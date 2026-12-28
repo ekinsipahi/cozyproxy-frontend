@@ -1,5 +1,5 @@
 /**
- * The languages of ProxyPal's native pages and the few interface words a
+ * The languages of CozyProxy's native pages and the few interface words a
  * native page needs around its copy: Hungarian, Uzbek (Latin), Bengali,
  * Bulgarian, Azerbaijani and Serbian (Latin). Which of them are on the site is
  * decided in launched-markets.ts, not here. Kept apart from the pages themselves (intl.ts and intl-pages/):

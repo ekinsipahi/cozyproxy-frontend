@@ -1,5 +1,5 @@
 {
-  "brand": "ProxyPal",
+  "brand": "CozyProxy",
   "auth": {
     "loginTitle": "Vítejte zpět",
     "registerTitle": "Vytvořte si účet",
@@ -219,7 +219,7 @@
   },
   "lang": "Jazyk",
   "assistant": {
-    "title": "Asistent ProxyPal",
+    "title": "Asistent CozyProxy",
     "aiOnline": "AI · online",
     "human": "Připojil se člen týmu",
     "team": "Tým",
@@ -266,7 +266,7 @@
     "pickTicket": "Vyberte tiket pro zobrazení konverzace",
     "close": "Zavřít tiket",
     "closedNote": "Tento tiket je uzavřen. Kdykoli otevřete nový.",
-    "staff": "Podpora ProxyPal",
+    "staff": "Podpora CozyProxy",
     "you": "Vy",
     "replyPh": "Napište odpověď… (Enter pro odeslání)",
     "catProxies": "Proxy / konektivita",

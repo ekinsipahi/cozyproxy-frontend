@@ -293,7 +293,7 @@ onBeforeUnmount(() => {
       <!-- Header -->
       <div class="flex items-center gap-2.5 border-b border-line bg-surface-2 px-4 py-3">
         <span class="flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-lg bg-brand/10 ring-1 ring-brand/25">
-          <LogoMark :size="22" alt="ProxyPal" />
+          <LogoMark :size="22" alt="CozyProxy" />
         </span>
         <div class="flex-1">
           <div class="text-sm font-bold leading-none text-fg">{{ t('assistant.title') }}</div>

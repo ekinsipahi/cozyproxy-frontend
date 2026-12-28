@@ -1,5 +1,5 @@
 {
-  "brand": "ProxyPal",
+  "brand": "CozyProxy",
   "auth": {
     "loginTitle": "Tekrar hoş geldin",
     "registerTitle": "Hesabını oluştur",
@@ -219,7 +219,7 @@
   },
   "lang": "Dil",
   "assistant": {
-    "title": "ProxyPal Asistan",
+    "title": "CozyProxy Asistan",
     "aiOnline": "AI · çevrimiçi",
     "human": "Bir ekip üyesi katıldı",
     "team": "Ekip",
@@ -266,7 +266,7 @@
     "pickTicket": "Konuşmayı görmek için bir ticket seç",
     "close": "Ticket'ı kapat",
     "closedNote": "Bu ticket kapalı. İstediğin zaman yenisini açabilirsin.",
-    "staff": "ProxyPal Destek",
+    "staff": "CozyProxy Destek",
     "you": "Sen",
     "replyPh": "Cevap yaz… (Enter ile gönder)",
     "catProxies": "Proxy / bağlantı",

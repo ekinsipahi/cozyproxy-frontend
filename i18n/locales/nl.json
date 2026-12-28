@@ -1,5 +1,5 @@
 {
-  "brand": "ProxyPal",
+  "brand": "CozyProxy",
   "auth": {
     "loginTitle": "Welkom terug",
     "registerTitle": "Maak je account",
@@ -219,7 +219,7 @@
   },
   "lang": "Taal",
   "assistant": {
-    "title": "ProxyPal-assistent",
+    "title": "CozyProxy-assistent",
     "aiOnline": "AI · beschikbaar",
     "human": "Er is een teamlid bijgekomen",
     "team": "Team",
@@ -266,7 +266,7 @@
     "pickTicket": "Selecteer een ticket om het gesprek te bekijken",
     "close": "Ticket sluiten",
     "closedNote": "Dit ticket is gesloten. Open op elk moment een nieuw.",
-    "staff": "ProxyPal Support",
+    "staff": "CozyProxy Support",
     "you": "Jij",
     "replyPh": "Schrijf een antwoord… (Enter om te versturen)",
     "catProxies": "Proxy's / connectiviteit",

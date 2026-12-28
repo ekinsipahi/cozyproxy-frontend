@@ -12,7 +12,7 @@ import type { Question } from '~/components/QuestionList.vue'
 
 const { floor, firstGb } = usePricing()
 
-const title = 'Buy proxy servers without the jargon, step by step | ProxyPal'
+const title = 'Buy proxy servers without the jargon, step by step | CozyProxy'
 const description = computed(() => `Buy a proxy for the first time: which of the three kinds you need, every click until a page opens, and how to judge a proxy provider. From ${usd(floor('datacenter'))} a GB.`)
 useSeoMeta({ title, description, ogTitle: title, ogDescription: description, ogType: 'website' })
 
@@ -56,7 +56,7 @@ const words = [
   { dt: 'HTTP proxy', dd: 'HTTP is the language web pages travel in, and HTTPS is the same thing with a lock on it. Phones, computers and browsers ask for an HTTP proxy, so this is the word you will meet most.' },
   { dt: 'SOCKS5 proxy', dd: 'The same proxy in another language. Your browser does not need it, but some other programs do, and they say so.', more: { to: '/socks5-proxy', text: 'When that is the case' } },
   { dt: 'Proxy service', dd: 'All of it together: the addresses, the login and somebody to ask. Some write IP proxy service and mean the same. If you buy proxy service by the gigabyte, as here, you load an amount and use it up, and nothing runs on by itself.' },
-  { dt: 'Proxy provider', dd: 'The shop. You will also read proxy company, proxy vendor or proxies provider, and it is always the one you pay.' },
+  { dt: 'Proxy provider', dd: 'The shop. You will also read proxy company, proxy vendor, provider proxy or proxies provider, and it is always the one you pay.' },
 ]
 
 const steps = [
@@ -94,6 +94,7 @@ const faq = computed<Question[]>(() => [
   { q: 'Can a proxy server provider see what I do?', a: 'It can see which websites you open, as your internet provider can. What you type on a page whose address starts with https stays between you and that page. We store how much data you use, not where you go.' },
   { q: 'Is a proxy server paid per month, per piece or by use?', a: 'Shops do all three. A proxy subscription takes its money every month, even if you did not open a single page. Here you pay by use, and a month without a proxy costs nothing.' },
   { q: 'Can I buy proxies in bulk?', a: 'Bulk proxies usually means a long list of addresses. We do not sell lists, and bulk private proxies are another shop’s business. You may not need them: one login on Rotating gives every new connection another address. What does get cheaper in bulk here is the data.', more: { to: '/pricing#falls', text: 'How the price falls' } },
+  { q: 'I would like to sell proxies myself. What is the best proxy reseller program?', a: 'One where you can see what each of your customers has used, and where you can start with a few of them. Here you open an ordinary account first and apply inside it, and somebody reads the application. To buy a proxy for yourself you need none of this.' },
   { q: 'Is a US proxy service or a UK proxy service something special?', a: 'No. It is the same proxy with another country chosen, and the best UK proxy service is simply a good one that has British addresses. “Buy proxy: USA” is a choice here, not a product of its own: to buy US proxy server access, add credit and pick United States. Tomorrow you want a Japan proxy service? Pick Japan, the credit is the same.' },
   { q: 'Do I need the best proxy server for YouTube, or is any enough?', a: 'To see whether a video plays in another country, an ordinary home address there is enough, and a minute of watching tells you. For whole evenings, take none that is paid by the gigabyte: one hour of HD can eat 3 GB.', more: { to: '/pricing#gigabyte', text: 'Work it out for your own month' } },
 ])
@@ -125,7 +126,7 @@ const faq = computed<Question[]>(() => [
       <div class="pp-in">
         <div class="pp-stack">
           <h2 class="pp-h2">Three questions, and you know the best proxy to buy</h2>
-          <p class="pp-lead">There is no best proxy server for everything, just as there is no best shoe. There is one that suits the page you want to open. Answer the three, and the note fills itself in.</p>
+          <p class="pp-lead">There is no best proxy server for everything, just as there is no best shoe. A button that says “Buy best proxy” has not asked you a single question. There is one that suits the page you want to open. Answer the three, and the note fills itself in.</p>
         </div>
         <div class="pp-ask">
           <ol>
@@ -187,7 +188,7 @@ const faq = computed<Question[]>(() => [
       <div class="pp-in">
         <div class="pp-stack">
           <h2 class="pp-h2">How to buy proxy server credit and use it: every click until a page opens</h2>
-          <p class="pp-lead">These are the clicks at ProxyPal, with the words you will find on the buttons. In another shop the words differ, the order hardly does.</p>
+          <p class="pp-lead">These are the clicks at CozyProxy, with the words you will find on the buttons. In another shop the words differ, the order hardly does.</p>
         </div>
         <ol class="pp-steps">
           <li v-for="(s, i) in steps" :key="s.h3">
@@ -230,7 +231,7 @@ const faq = computed<Question[]>(() => [
         <div class="pp-pair pp-trio">
           <div>
             <h3 class="pp-h3">Do the best proxies have to cost money?</h3>
-            <p class="pp-soft">Nearly always, for a dull reason: a line costs its owner money every month, and somebody has to pay for it. That does not make them perfect. Even the best paid proxy service is turned away by some websites, and an honest one tells you that before it takes your money.</p>
+            <p class="pp-soft">Are the best proxies paid ones, then? Nearly always, for a dull reason: a line costs its owner money every month, and somebody has to pay for it. That does not make them perfect. Even the best paid proxy service is turned away by some websites, and an honest one tells you that before it takes your money.</p>
           </div>
           <div>
             <h3 class="pp-h3">Who stands in the middle?</h3>
@@ -260,13 +261,13 @@ const faq = computed<Question[]>(() => [
             </div>
             <div>
               <h3 class="pp-h3">A fast proxy service is mostly a near one</h3>
-              <p class="pp-soft mt-2">Even good proxy servers cannot shorten the way. Your page travels to the proxy, on to the website and all the way back. So a premium proxy server on the far side of the world loses to a plain one near you, or near the website. The kind counts too. A server address sits on the strong line of a data center, while a home or a phone address runs at the speed that home or that phone network has just now. You need not buy fast proxy packages for this, only compare two countries.</p>
+              <p class="pp-soft mt-2">Even good proxy servers cannot shorten the way. Your page travels to the proxy, on to the website and all the way back. So a premium proxy server on the far side of the world loses to a plain one near you, or near the website. The kind counts too. A server address sits on the strong line of a data center, while a home or a phone address runs at the speed that home or that phone network has just now. You need not buy fast proxy packages for this, only compare two countries: the best fast proxy is the one with the shortest way. Fast private proxies are no exception, an address for you alone does not make the way shorter.</p>
             </div>
           </div>
           <div class="!gap-8">
             <div>
               <h3 class="pp-h3">Best proxy website, top 10 proxy providers: can you trust the lists?</h3>
-              <p class="pp-soft mt-2">For names, yes. For the order, no. Whoever writes about the best proxy providers often earns something when you buy through the list, and a fair one says so at the top. Nor can a list of the top proxy providers know what you want to do: somebody who reads a thousand prices a night needs another shop than somebody who wants to look at one page in Canada. Take two names from it and try both.</p>
+              <p class="pp-soft mt-2">For names, yes. For the order, no. Whoever writes about the best proxy providers or the best paid proxy sites often earns something when you buy through the list, and a fair one says so at the top. Nor can a list of the top proxy providers know what you want to do: somebody who reads a thousand prices a night needs another shop than somebody who wants to look at one page in Canada. And somebody else’s best proxy IP provider may have nothing in the country you need. Take two names from it and try both.</p>
             </div>
             <div>
               <h3 class="pp-h3">Two proxy companies, the smallest amount at each: a fair test</h3>
@@ -281,7 +282,7 @@ const faq = computed<Question[]>(() => [
       <div class="pp-in">
         <div class="pp-stack">
           <h2 class="pp-h2">Do you need a private proxy service?</h2>
-          <p class="pp-lead">For a first proxy, hardly ever. But the word is everywhere, together with dedicated, shared, premium and anonymous. Here is what they mean, and which of them you find at ProxyPal.</p>
+          <p class="pp-lead">For a first proxy, hardly ever. But the word is everywhere, together with dedicated, shared, premium and anonymous. Here is what they mean, and which of them you find at CozyProxy.</p>
         </div>
         <div class="pp-pair">
           <div>
@@ -291,12 +292,12 @@ const faq = computed<Question[]>(() => [
           </div>
           <div>
             <h3 class="pp-h3">Is it wise to buy private proxies cheap?</h3>
-            <p class="pp-soft">If a server address will do, yes, because that is what the cheapest private proxies nearly always are. But a server is also what a website tells apart from a person most easily. Buy cheap private proxies for a shop or a social page, and you may have saved in the wrong place.</p>
+            <p class="pp-soft">Before you buy cheap private proxy access, ask one thing: is it a server? If a server address will do, yes, because that is what the cheapest private proxies nearly always are. But a server is also what a website tells apart from a person most easily. Buy cheap private proxies for a shop or a social page, and you may have saved in the wrong place. And even the cheapest private proxy is paid for thirty days, whether you open a page or not.</p>
             <p class="pp-soft">Does a cheap private proxy service offer home addresses by the gigabyte? Then ask what private means there, because it can hardly be one home for every customer. The best private proxy service answers that in one sentence.</p>
           </div>
           <div>
             <h3 class="pp-h3">Premium proxies: what is premium about them?</h3>
-            <p class="pp-soft">Nobody has ever written down what makes proxies premium, so a shop may call any proxy server premium. One means its home addresses. The next sells a “premium private proxy”, an address for you alone. A third has only the price in mind. So a list of the best premium proxies compares things that share nothing but a word.</p>
+            <p class="pp-soft">Nobody has ever written down what makes proxies premium, so a shop may call any proxy server premium, and any IP proxy premium as well. A website never reads the word: to it, a premium proxy IP is an address like any other. One means its home addresses. The next sells a “premium private proxy”, an address for you alone. A third has only the price in mind. So a list of the best premium proxies compares things that share nothing but a word.</p>
             <p class="pp-soft">So before you press “buy premium proxy”, look for the plain word beside it: residential, mobile or datacenter. That word decides what a website reads, and many premium proxy servers are just that: servers in a data center. Even the best premium proxy service cannot promise that a certain website lets you in.</p>
           </div>
           <div>
@@ -306,7 +307,7 @@ const faq = computed<Question[]>(() => [
         </div>
         <div class="pp-how mt-10">
           <h3 class="pp-h3">Is there a proxy for sale here that is yours alone?</h3>
-          <p class="mt-2 pp-soft !max-w-none">No. ProxyPal sells shared addresses behind a login of your own. Nobody else has your username, your settings or your gigabytes. The addresses come from a large pool of homes, phones and servers, and they go back there when you move on. If you need one that stays yours, another shop is the right one, and you should hear that before you pay, not after.</p>
+          <p class="mt-2 pp-soft !max-w-none">No. CozyProxy sells shared addresses behind a login of your own. Nobody else has your username, your settings or your gigabytes. The addresses come from a large pool of homes, phones and servers, and they go back there when you move on. If you need one that stays yours, another shop is the right one, and you should hear that before you pay, not after.</p>
         </div>
       </div>
     </section>

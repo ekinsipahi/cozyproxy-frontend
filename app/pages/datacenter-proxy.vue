@@ -13,7 +13,7 @@ const { floor, firstGb, firstPages } = usePricing()
 const { origin } = useSiteURL()
 const price = computed(() => usd(floor('datacenter')))
 
-const title = 'Datacenter proxy: when the cheapest address is enough | ProxyPal'
+const title = 'Datacenter proxy: when the cheapest address is enough | CozyProxy'
 const description = computed(() => `What websites see when you come from a data center, how to find out for a few cents whether that is enough for your page, and how to buy: from ${price.value} a GB.`)
 useSeoMeta({ title, description, ogTitle: title, ogDescription: description, ogType: 'website' })
 useJsonLd(() => kindOffer({ origin, path: '/datacenter-proxy', name: 'Datacenter proxy', description: 'Web pages opened through the address of a server in a data center, paid by the gigabyte.', from: floor('datacenter') }))
@@ -30,6 +30,7 @@ const signs = [
 const faq: Question[] = [
   { q: 'Which proxy: datacenter or residential?', a: 'Try the server address first, because it costs less. Go to a home address when a page treats you as a machine, when you need a certain city, or when one address has to stay for longer than ten minutes.' },
   { q: 'Is there a best datacenter proxy to start with?', a: 'One that you can try for a few dollars, in the country you need, without a monthly plan. The best datacenter proxy services say plainly how long an address stays and what they count. If a datacenter proxy provider leaves that out, ask.' },
+  { q: 'A datacenter proxy: buy it, or rent it by the month?', a: 'Rent one by the month if a company has to know your address in advance. In every other case, pay for the data you use, and nothing runs on when you stop.' },
   { q: 'Are server addresses faster than home addresses?', a: 'Often, because a server sits on a big line and a home does not. How fast a page opens also depends on the distance, so pick a country near the website.' },
   { q: 'Can I keep one server address for myself?', a: 'No. All customers share them, and none of them stays for good. If you need one fixed address for a whole month, look for a shop that sells by the piece.', more: { to: '/buy-proxy#private', text: 'What is private here, and what is shared' } },
   { q: 'Does a website notice that I use a datacenter proxy?', a: 'It can see that the address belongs to a hosting company, not whose computer is behind it. Whether it cares is up to the website, and that is what the test above is for.' },
@@ -77,7 +78,7 @@ const faq: Question[] = [
       <div class="pp-in">
         <div class="pp-stack">
           <h2 class="pp-h2">Best datacenter proxies: let your own ten pages decide</h2>
-          <p class="pp-lead">No list can tell you which page lets a server in, but you can find out for a few cents. Open the ten pages you need most through a server address. That takes about 30 MB, {{ usd(TEN_PAGES_GB * floor('datacenter')) }} at the lowest price. Then look at what comes back.</p>
+          <p class="pp-lead">No list can tell you which page lets a server in. So before you plan a month with datacenter proxies, buy the least you can, and find out for a few cents. Open the ten pages you need most through a server address. That takes about 30 MB, {{ usd(TEN_PAGES_GB * floor('datacenter')) }} at the lowest price. Then look at what comes back.</p>
         </div>
         <table class="pp-table">
           <thead><tr><th scope="col">What you see</th><th scope="col">What it means</th><th scope="col">What to do</th></tr></thead>
@@ -93,7 +94,7 @@ const faq: Question[] = [
       <div class="pp-in">
         <div class="pp-stack">
           <h2 class="pp-h2">Rotating datacenter proxies: a new address each time, or ten minutes of the same</h2>
-          <p class="pp-lead">A rotating datacenter proxy takes another server for every new connection. That suits reading, comparing and lists. Switch to Sticky, and you keep one for about ten minutes. Another number cannot be set.</p>
+          <p class="pp-lead">A rotating datacenter proxy takes another server for every new connection. Datacenter rotating proxies suit reading, comparing and lists. Switch to Sticky, and you keep one for about ten minutes. Another number cannot be set.</p>
         </div>
         <div class="pp-pair">
           <div>
@@ -118,7 +119,7 @@ const faq: Question[] = [
           <div>
             <h3 class="pp-h3">A cheap datacenter proxy by the piece: who it suits</h3>
             <p class="pp-soft">Many datacenter proxy providers rent out a number of addresses for a month. Take that when one fixed address has to work all month. For a few pages here and there, even the cheapest datacenter proxies by the piece are the wrong buy: you pay for thirty days and use three.</p>
-            <p class="pp-soft mt-3">You do not have to buy datacenter proxy servers for any of this. The machines stand in their hall already, and what you pay for is the data you send through them.</p>
+            <p class="pp-soft mt-3">You do not have to buy datacenter proxy servers for any of this. The machines stand in their hall already. If you buy datacenter proxy server access, you get a login, and what you pay for is the data you send through them.</p>
           </div>
           <div>
             <h3 class="pp-h3">Three steps, then the test above</h3>

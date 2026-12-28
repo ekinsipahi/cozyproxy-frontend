@@ -6,7 +6,7 @@ const { t } = useI18n()
 const api = useApi()
 useSeoMeta({ title: () => `${t('panel.apiDocs')} — ${t('brand')}` })
 
-const base = `${API_BASE}/v1`
+const base = `${useSiteURL().origin}${API_BASE}/v1`
 const lang = ref<'curl' | 'python' | 'node'>('curl')
 const quickstart = computed<Record<string, string>>(() => ({
   curl: `curl ${base}/proxies \\\n  -H "Authorization: Bearer psk_live_xxx"`,

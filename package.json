@@ -1,5 +1,5 @@
 {
-  "name": "proxypal-frontend",
+  "name": "cozyproxy-frontend",
   "type": "module",
   "private": true,
   "scripts": {
@@ -7,7 +7,7 @@
     "dev": "node node_modules/nuxt/bin/nuxt.mjs dev",
     "start": "node .output/server/index.mjs",
     "postinstall": "node node_modules/nuxt/bin/nuxt.mjs prepare",
-    "test": "node tests/pages.test.mjs && node tests/visit-count.test.mjs && node tests/server.test.mjs",
+    "test": "node tests/pages.test.mjs && node tests/visit-count.test.mjs && node tests/server.test.mjs && node tests/relay.test.mjs",
     "test:builder": "node tests/proxy-builder.test.mjs && node tests/proxy-builder-lifetime.test.mjs"
   },
   "dependencies": {

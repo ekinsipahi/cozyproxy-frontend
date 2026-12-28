@@ -17,7 +17,7 @@ export default defineNuxtPlugin((nuxtApp) => {
     setLocale: (code: string) => Promise<void>
   }
   const router = useRouter()
-  const saved = useCookie<string | null>('proxypal_lang', { maxAge: 60 * 60 * 24 * 365, sameSite: 'lax' })
+  const saved = useCookie<string | null>('cozyproxy_lang', { maxAge: 60 * 60 * 24 * 365, sameSite: 'lax' })
   const codes = () => i18n.locales.value.map(l => l.code)
 
   function fromBrowser(): string | null {

@@ -1,5 +1,5 @@
 /**
- * Uzbek (Latin) pages for ProxyPal, part A: buying, the two guides, the IP
+ * Uzbek (Latin) pages for CozyProxy, part A: buying, the two guides, the IP
  * lookup page, Telegram, the three pools and Uzbekistan. Prices and limits
  * come from uz-util.ts.
  */
@@ -14,10 +14,10 @@ export const UZ_A: IntlPage[] = [
     nav: 'Proksi sotib olish',
     pool: 'datacenter',
     keywords: ['proksi server', 'proxy server', 'proksi', 'proxy', 'прокси', 'прокси сервер', 'proxy uz', 'proksi sotib olish', 'proksi narxi', 'proksi xizmati', 'anonim proksi'],
-    title: 'Proksi server sotib olish: GB uchun toʻlov | ProxyPal',
+    title: 'Proksi server sotib olish: GB uchun toʻlov | CozyProxy',
     description: `Proksi server sotib olish oddiy: davlatni tanlang, login va parolni nusxalang, ishlatganingiz uchun toʻlang. Karta yoki kripto, roʻyxatdan oʻtish faqat email bilan.`,
     h1: 'Proksi server sotib olish: davlatni tanlang, GB uchun toʻlang',
-    lead: `Proksi server sizning va sayt oʻrtasida turadigan oraliq kompyuter. Sayt sizning manzilingizni emas, proksining manzilini koʻradi. ProxyPal xizmatida davlatni tanlaysiz, login va parolni olasiz, ishlatgan trafigingiz uchun gigabayt hisobida toʻlaysiz.`,
+    lead: `Proksi server sizning va sayt oʻrtasida turadigan oraliq kompyuter. Sayt sizning manzilingizni emas, proksining manzilini koʻradi. CozyProxy xizmatida davlatni tanlaysiz, login va parolni olasiz, ishlatgan trafigingiz uchun gigabayt hisobida toʻlaysiz.`,
     sections: [
       {
         h2: 'Proksi sotib olganda nimani olasiz',
@@ -71,7 +71,7 @@ export const UZ_A: IntlPage[] = [
     group: 'guide-proxy',
     nav: 'Proksi nima',
     keywords: ['proksi sayt', 'proxy sayt', 'proksi internet', 'proksi nima', 'proksi server nima', 'proxy nima', 'proxy nedir', 'прокси сервер нима', 'proksi nima uchun', 'proksi qanday ishlaydi', 'vpn va proksi'],
-    title: 'Proksi sayt va proksi nima: oddiy tushuntirish | ProxyPal',
+    title: 'Proksi sayt va proksi nima: oddiy tushuntirish | CozyProxy',
     description: `Proksi sayt nima, proksi nima va u nima uchun kerak. Oddiy soʻzlar bilan, texnik bilimsiz: uch qadamda davlat tanlash va ishlatgan GB uchun toʻlash.`,
     h1: 'Proksi sayt va proksi nima: oddiy tilda, boshidan',
     lead: `Proksi nima? Bu internetga chiqishda sizning oʻrningizdan soʻrov yuboradigan oraliq kompyuter. Sayt sizni emas, oʻsha oraliq kompyuterning manzilini koʻradi. Quyida hammasi texnik soʻzlarsiz tushuntirilgan.`,
@@ -133,7 +133,7 @@ export const UZ_A: IntlPage[] = [
     group: 'guide-ip',
     nav: 'IP adres nima',
     keywords: ['ip adres', 'ip address', 'ip', 'ip manzil', 'ip manzilni yashirish', 'ип манзил'],
-    title: 'IP adres nima: oddiy tushuntirish | ProxyPal',
+    title: 'IP adres nima: oddiy tushuntirish | CozyProxy',
     description: `IP adres nima, u nimani koʻrsatadi va saytlar uni nima uchun koʻradi. Raqamlar boshqa tilda: manzil, pochta va telefon bilan taqqoslab tushuntiramiz.`,
     h1: 'IP adres nima va saytlar uni nima uchun koʻradi',
     lead: `IP adres internetdagi qurilmaning raqamli manzili. Pochta qutisining raqami xat qayerga borishini koʻrsatgandek, IP adres javob qayerga yuborilishini koʻrsatadi. Bu sahifada u nimadan iboratligi va nimani oshkor qilishi oddiy tilda yozilgan.`,
@@ -184,7 +184,7 @@ export const UZ_A: IntlPage[] = [
     nav: 'Mening IP manzilim',
     tool: 'my-ip',
     keywords: ['mening ip manzilim', 'ip adresim', 'ip manzilim', 'ip tekshirish', 'ip manzilni bilish'],
-    title: 'Mening IP manzilim: hozir saytlar nimani koʻradi | ProxyPal',
+    title: 'Mening IP manzilim: hozir saytlar nimani koʻradi | CozyProxy',
     description: `Mening IP manzilim nima? Yuqoridagi oyna saytlar hozir koʻrayotgan manzil va davlatni koʻrsatadi. Proksi orqali ochsangiz, proksining manzili chiqadi.`,
     h1: 'Mening IP manzilim: hozirgi manzil va davlat',
     lead: `Sahifaning yuqoridagi oynasi hozir sizning IP manzilingiz va davlatni koʻrsatadi. Bu saytlar sizga javob yuborayotganda koʻradigan raqam. Quyida u nimani bildirishi va uni qanday tekshirish tushuntirilgan.`,
@@ -231,7 +231,7 @@ export const UZ_A: IntlPage[] = [
     nav: 'Telegram proksi',
     pool: 'datacenter',
     keywords: ['telegram proksi', 'telegram proxy', 'телеграм прокси', 'telegram uchun proksi'],
-    title: 'Telegram proksi: SOCKS5 login, GB uchun toʻlov | ProxyPal',
+    title: 'Telegram proksi: SOCKS5 login, GB uchun toʻlov | CozyProxy',
     description: `Telegram proksi: SOCKS5 manzil, port, login va parolni Telegram sozlamasiga kiriting. Shaxsiy login, har bir GB uchun toʻlanadi, karta yoki kripto.`,
     h1: 'Telegram proksi: SOCKS5 login va GB bilan toʻlov',
     lead: `Telegram ilovasining oʻz proksi sozlamasi bor. Unga SOCKS5 manzil, port, login va parolni kiritasiz. Biz shaxsiy SOCKS5 login beramiz, trafik uchun gigabayt hisobida toʻlanadi.`,
@@ -279,7 +279,7 @@ export const UZ_A: IntlPage[] = [
     nav: 'Rezident proksi',
     pool: 'residential',
     keywords: ['residential proxy', 'rezident proksi'],
-    title: 'Residential proxy: rezident proksi, GB uchun toʻlov | ProxyPal',
+    title: 'Residential proxy: rezident proksi, GB uchun toʻlov | CozyProxy',
     description: `Residential proxy, yaʼni rezident proksi: oddiy uy internetidagi manzillar. Davlat tanlanadi, ${R} dan GB uchun toʻlanadi, email bilan roʻyxatdan oʻtish.`,
     h1: 'Residential proxy: rezident proksi nima',
     lead: `Rezident proksi saytga oddiy uy foydalanuvchisi kirgandek koʻrinadigan manzillardan chiqadi. Davlatni tanlaysiz, ishlatgan gigabaytingiz uchun toʻlaysiz. Narxi GB uchun ${R} dan.`,
@@ -325,7 +325,7 @@ export const UZ_A: IntlPage[] = [
     nav: 'Mobil proksi',
     pool: 'mobile',
     keywords: ['mobile proxy', 'mobil proksi'],
-    title: 'Mobile proxy: mobil proksi 4G va 5G, GB bilan | ProxyPal',
+    title: 'Mobile proxy: mobil proksi 4G va 5G, GB bilan | CozyProxy',
     description: `Mobile proxy, yaʼni mobil proksi: mobil aloqa operatorlarining 4G va 5G manzillari. Narxi GB uchun ${M} dan, karta yoki kripto bilan toʻlanadi.`,
     h1: 'Mobile proxy: mobil proksi 4G va 5G manzillar bilan',
     lead: `Mobil proksi saytga telefon orqali kirgandek koʻrinadigan manzillardan chiqadi. Bular mobil aloqa operatorlarining 4G va 5G tarmoqlaridagi manzillar. Narxi GB uchun ${M} dan.`,
@@ -371,7 +371,7 @@ export const UZ_A: IntlPage[] = [
     nav: 'Datacenter proksi',
     pool: 'datacenter',
     keywords: ['datacenter proksi'],
-    title: 'Datacenter proksi: server manzillar, GB bilan | ProxyPal',
+    title: 'Datacenter proksi: server manzillar, GB bilan | CozyProxy',
     description: `Datacenter proksi: serverlardagi manzillar, GB uchun ${D} dan. Hajmi katta, narxi past. Davlatni tanlaysiz, ishlatganingiz uchun toʻlaysiz, email bilan roʻyxat.`,
     h1: 'Datacenter proksi: server manzillar va past narx',
     lead: `Datacenter proksi ma'lumotlar markazidagi serverlarning manzillaridan chiqadi. Bu uchta turdan eng past narxli: GB uchun ${D} dan. Hajm katta, soʻrovlar koʻp boʻlgan ishlar uchun qulay.`,
@@ -416,7 +416,7 @@ export const UZ_A: IntlPage[] = [
     group: 'geo-uz',
     nav: 'Oʻzbekiston proksi',
     keywords: ['uzbekistan proxy', 'uzbekistan ip', "o'zbekiston proksi"],
-    title: 'Uzbekistan proxy: Oʻzbekiston IP, GB bilan | ProxyPal',
+    title: 'Uzbekistan proxy: Oʻzbekiston IP, GB bilan | CozyProxy',
     description: `Uzbekistan proxy, yaʼni Oʻzbekiston proksi: rezident va mobil manzillar, Toshkentdan Urganchgacha. Narx GB uchun ${R} dan, karta yoki kripto.`,
     h1: 'Uzbekistan proxy: Oʻzbekiston IP manzillari',
     lead: `Oʻzbekiston proksi sizning dasturingizni oʻzbek foydalanuvchisi kabi koʻrsatadi. Rezident va mobil manzillar mavjud. Davlatni tanlaysiz, ishlatgan GB uchun toʻlaysiz.`,

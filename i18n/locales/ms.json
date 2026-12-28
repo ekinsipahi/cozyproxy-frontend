@@ -1,5 +1,5 @@
 {
-  "brand": "ProxyPal",
+  "brand": "CozyProxy",
   "auth": {
     "loginTitle": "Selamat kembali",
     "registerTitle": "Cipta akaun anda",
@@ -219,7 +219,7 @@
   },
   "lang": "Bahasa",
   "assistant": {
-    "title": "Pembantu ProxyPal",
+    "title": "Pembantu CozyProxy",
     "aiOnline": "AI · dalam talian",
     "human": "Ahli pasukan telah menyertai",
     "team": "Pasukan",
@@ -266,7 +266,7 @@
     "pickTicket": "Pilih tiket untuk melihat perbualan",
     "close": "Tutup tiket",
     "closedNote": "Tiket ini ditutup. Buka yang baharu bila-bila masa.",
-    "staff": "Sokongan ProxyPal",
+    "staff": "Sokongan CozyProxy",
     "you": "Anda",
     "replyPh": "Taip balasan… (Enter untuk hantar)",
     "catProxies": "Proksi / sambungan",

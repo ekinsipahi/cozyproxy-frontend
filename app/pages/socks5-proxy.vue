@@ -23,7 +23,7 @@ import type { Question } from '~/components/QuestionList.vue'
 const { floor } = usePricing()
 const { origin } = useSiteURL()
 
-const title = 'SOCKS5 proxy for the program that asks you for one | ProxyPal'
+const title = 'SOCKS5 proxy for the program that asks you for one | CozyProxy'
 const description = computed(() => `A program wants a SOCKS5 proxy? What that is, what goes into each of its four fields, where SOCKS5 does not work, and how to get one from ${usd(floor('datacenter'))} a GB.`)
 useSeoMeta({ title, description, ogTitle: title, ogDescription: description, ogType: 'website' })
 useJsonLd(() => kindOffer({ origin, path: '/socks5-proxy', name: 'SOCKS5 proxy', description: 'A proxy for programs that ask for SOCKS5, with a home, phone or server address, paid by the gigabyte.', from: floor('datacenter') }))
@@ -48,6 +48,7 @@ const places = [
 
 const faq = computed<Question[]>(() => [
   { q: 'SOCKS5 proxy: best with a home, a phone or a server address?', a: 'A cheap SOCKS5 proxy with a server address is enough for most programs. When you log in somewhere, take a residential SOCKS5 proxy, that is a home address, because it can stay for up to two hours. For social pages, take a phone address.', more: { to: '/buy-proxy#kinds', text: 'Three questions that decide it' } },
+  { q: 'I want to purchase SOCKS5 proxy access for one program. What do I order?', a: 'Nothing special. Some shops have one button for “buy proxy SOCKS 5” and one for HTTP. Here every proxy speaks both. Add credit, open a proxy, choose SOCKS5 where the four details stand, and copy them into the program.' },
   { q: 'Does a SOCKS5 proxy encrypt what I send?', a: 'No. It carries what the program hands over. Websites that start with https and most chat programs encrypt by themselves, and then the proxy cannot read along. What is sent openly stays open.' },
   { q: 'What should the best SOCKS5 proxy service be able to answer?', a: 'Three things. A SOCKS5 proxy provider should be able to say whether SOCKS5 costs extra, how long an address can stay, and what does not go through. Here it costs nothing extra, a home stays for up to two hours, and sending mail is closed. Check your program first, though: it needs room for a username and a password.' },
   { q: 'Private SOCKS5 proxy: what is yours alone?', a: 'The login and the gigabytes. The addresses behind them are shared with other customers.', more: { to: '/buy-proxy#private', text: 'What private means here' } },

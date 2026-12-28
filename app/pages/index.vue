@@ -16,7 +16,7 @@ const { floor } = usePricing()
 const { now, before, place, placeBefore, state, asking, ask } = useMyAddress()
 const country = shallowRef(LETTER_COUNTRIES[0]!)
 
-const title = 'What is my IP address? See it, then change it | ProxyPal'
+const title = 'What is my IP address? See it, then change it | CozyProxy'
 const description = computed(() => `What is my IP? See the address every website reads from you, then change it to another country with a proxy. ${FACTS.countries} countries, from ${usd(floor('datacenter'))} a GB.`)
 useSeoMeta({ title, description, ogTitle: title, ogDescription: description, ogType: 'website' })
 
@@ -110,7 +110,7 @@ const faq = computed<Question[]>(() => [
             <b :class="{ 'pp-six': now?.version === 6 }">{{ state === 'ok' ? now!.ip : state === 'wait' ? 'reading it…' : 'not readable just now' }}</b>
             <span v-if="state === 'ok' && place">{{ place }}</span>
           </p>
-          <p class="pp-lead">Every website you open reads your IP address, like the sender on a letter. ProxyPal lends you an address in the country you pick, and the website meets a visitor from there.</p>
+          <p class="pp-lead">Every website you open reads your IP address, like the sender on a letter. CozyProxy lends you an address in the country you pick, and the website meets a visitor from there.</p>
           <StartForm id="start" />
           <ul class="pp-facts">
             <li><b>{{ FACTS.countries }}</b> countries</li>
@@ -170,7 +170,7 @@ const faq = computed<Question[]>(() => [
             <span>sender</span><b>your own address</b>
           </div>
           <figure>
-            <LetterArt name="post" class="pp-art" label="A small post office with the ProxyPal sign" />
+            <LetterArt name="post" class="pp-art" label="A small post office with the CozyProxy sign" />
             <figcaption><b>The proxy server</b>It puts its own address on the envelope and sends your request on.</figcaption>
           </figure>
           <div class="pp-hop">
@@ -343,7 +343,7 @@ const faq = computed<Question[]>(() => [
       <div class="pp-in">
         <div class="pp-stack">
           <h2 class="pp-h2">An online proxy service that fits on one page</h2>
-          <p class="pp-lead">ProxyPal is a proxy server service for people who have never used one. Picture a small proxy shop: three kinds of address on the shelf and one balance to pay from. Here are six things worth asking a proxy company before it gets your money, and what we say to each. Put them to any other proxy provider too.</p>
+          <p class="pp-lead">CozyProxy is a proxy server service for people who have never used one. Picture a small proxy shop: three kinds of address on the shelf and one balance to pay from. Here are six things worth asking a proxy company before it gets your money, and what we say to each. Put them to any other proxy provider too.</p>
         </div>
         <dl class="pp-rows mt-9">
           <div v-for="h in house" :key="h.q"><dt>{{ h.q }}</dt><dd>{{ h.a }} <NuxtLink v-if="h.more" :to="h.more.to" class="pp-link">{{ h.more.text }}</NuxtLink></dd></div>

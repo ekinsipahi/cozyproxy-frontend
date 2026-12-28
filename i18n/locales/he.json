@@ -1,5 +1,5 @@
 {
-  "brand": "ProxyPal",
+  "brand": "CozyProxy",
   "auth": {
     "loginTitle": "ברוכים השבים",
     "registerTitle": "צרו את החשבון שלכם",
@@ -219,7 +219,7 @@
   },
   "lang": "שפה",
   "assistant": {
-    "title": "העוזר של ProxyPal",
+    "title": "העוזר של CozyProxy",
     "aiOnline": "AI · מחובר",
     "human": "חבר צוות הצטרף",
     "team": "צוות",
@@ -266,7 +266,7 @@
     "pickTicket": "בחרו טיקט כדי לראות את השיחה",
     "close": "סגירת טיקט",
     "closedNote": "הטיקט הזה נסגר. פתחו חדש בכל עת.",
-    "staff": "תמיכת ProxyPal",
+    "staff": "תמיכת CozyProxy",
     "you": "אתם",
     "replyPh": "כתבו תשובה… (Enter לשליחה)",
     "catProxies": "פרוקסי / חיבור",

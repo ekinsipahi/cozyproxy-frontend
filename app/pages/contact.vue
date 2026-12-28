@@ -7,7 +7,7 @@
 const config = useRuntimeConfig()
 const email = String(config.public.supportEmail || '')
 
-const title = 'Contact ProxyPal: how to reach a person'
+const title = 'Contact CozyProxy: how to reach a person'
 const description = 'Where to write when something does not work, what to put into the message so that the first answer already helps, and what never to send.'
 useSeoMeta({ title, description, ogTitle: title, ogDescription: description, ogType: 'website' })
 
@@ -25,7 +25,7 @@ const write = [
       <div class="pp-in">
         <div class="pp-say">
           <PageTrail name="Contact" />
-          <h1 class="pp-h1">How to reach a person at ProxyPal</h1>
+          <h1 class="pp-h1">How to reach a person at CozyProxy</h1>
           <p class="pp-lead">There is no phone queue and no form that ends nowhere. You write from your dashboard, somebody from our team reads it, and every answer lands in the same place.</p>
           <div class="flex flex-wrap gap-3">
             <NuxtLink to="/dashboard/support" class="pp-btn">Write a ticket</NuxtLink>
@@ -56,7 +56,7 @@ const write = [
       <div class="pp-in pp-pair !mt-0">
         <div>
           <h2 class="pp-h2">What never to send</h2>
-          <p class="pp-lead mt-3">Your password, a full card number, the secret words of a crypto wallet, a copy of your ID. Nobody at ProxyPal asks for them. If somebody does and uses our name, it is not us.</p>
+          <p class="pp-lead mt-3">Your password, a full card number, the secret words of a crypto wallet, a copy of your ID. Nobody at CozyProxy asks for them. If somebody does and uses our name, it is not us.</p>
         </div>
         <div>
           <h2 class="pp-h2">Something bad came from one of our addresses?</h2>

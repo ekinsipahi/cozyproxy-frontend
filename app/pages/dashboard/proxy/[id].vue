@@ -484,7 +484,7 @@ function downloadList() {
   const blob = new Blob([proxies.value.join('\n')], { type: 'text/plain' })
   const a = document.createElement('a')
   a.href = URL.createObjectURL(blob)
-  a.download = `proxypal-${account.value?.proxy_type}-${sessionMode.value}.txt`
+  a.download = `cozyproxy-${account.value?.proxy_type}-${sessionMode.value}.txt`
   a.click()
   URL.revokeObjectURL(a.href)
 }

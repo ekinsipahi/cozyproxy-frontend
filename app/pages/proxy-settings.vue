@@ -22,7 +22,7 @@ import type { Question } from '~/components/QuestionList.vue'
 await useIntlAlternates('setup')
 const { floor } = usePricing()
 
-const title = 'Proxy settings: how to set up a proxy and turn it off | ProxyPal'
+const title = 'Proxy settings: how to set up a proxy and turn it off | CozyProxy'
 const description = 'How to set up proxy settings on Windows, Mac, iPhone, Android and in Chrome, Edge, Firefox and Safari, what each setting covers, and how to turn a proxy off.'
 useSeoMeta({ title, description, ogTitle: title, ogDescription: description, ogType: 'website' })
 

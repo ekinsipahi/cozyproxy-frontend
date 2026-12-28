@@ -1,14 +1,12 @@
 /**
  * Single source of truth for backend API paths.
  *
- * The base URL is set once at build time (NUXT_PUBLIC_API_BASE → `vite.define`
- * in nuxt.config). It is not in runtimeConfig.public on purpose: Nuxt prints
- * that object into the HTML of every page.
+ * The base is this site's own /api: server/api/[...path].ts hands every call on
+ * to the backend, whose address only the server knows (BACKEND_API).
  * Every endpoint path lives here — if the Django routes change, edit ONLY this
  * file, never the pages/stores.
  */
-declare const __API_BASE__: string
-export const API_BASE: string = __API_BASE__
+export const API_BASE = '/api'
 
 export const API = {
   auth: {

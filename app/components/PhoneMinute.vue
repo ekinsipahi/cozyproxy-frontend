@@ -36,7 +36,7 @@ const notes = computed(() => [0, 1, 2].map((back) => {
 
 <style scoped>
 .hold { display: grid; gap: 22px; justify-items: center; }
-.phone { width: min(100%, 336px); padding: 20px 18px 30px; border: 9px solid #0B0E13; border-radius: 44px; outline: 2px solid #3D4754; background: linear-gradient(160deg, #DE8468, #B65334 82%); color: #fff; }
+.phone { width: min(100%, 336px); padding: 20px 18px 30px; border: 9px solid #0B0E13; border-radius: 44px; outline: 2px solid #3D4754; background: linear-gradient(160deg, #DE8468, #C86644 82%); color: #fff; }
 .bar { display: flex; justify-content: space-between; padding: 0 8px; font-size: 15px; font-weight: 600; line-height: 1.3; color: var(--ink); }
 .net { display: inline-flex; align-items: center; gap: 6px; }
 .net svg { width: 22px; height: 15px; }

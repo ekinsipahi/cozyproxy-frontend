@@ -1,5 +1,5 @@
 <script setup lang="ts">
-/** "ProxyPal / This page" over the heading, and the same two steps for search engines. */
+/** "CozyProxy / This page" over the heading, and the same two steps for search engines. */
 import { SITE } from '~/data/site'
 
 const props = defineProps<{ name: string }>()

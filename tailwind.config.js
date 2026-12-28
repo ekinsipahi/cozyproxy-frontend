@@ -17,7 +17,7 @@ export default {
         muted: 'rgb(var(--c-muted) / <alpha-value>)',
         soft: 'rgb(var(--c-soft) / <alpha-value>)',
         line: 'rgb(var(--c-line) / <alpha-value>)',
-        // ProxyPal coral: the accent of the prompt, the logo and every link.
+        // CozyProxy coral: the accent of the prompt, the logo and every link.
         // `on-brand` is the text colour that sits on a solid coral fill.
         brand: {
           DEFAULT: 'rgb(var(--c-brand) / <alpha-value>)',

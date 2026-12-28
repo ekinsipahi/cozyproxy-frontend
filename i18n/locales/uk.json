@@ -1,5 +1,5 @@
 {
-  "brand": "ProxyPal",
+  "brand": "CozyProxy",
   "auth": {
     "loginTitle": "З поверненням",
     "registerTitle": "Створіть свій акаунт",
@@ -219,7 +219,7 @@
   },
   "lang": "Мова",
   "assistant": {
-    "title": "Помічник ProxyPal",
+    "title": "Помічник CozyProxy",
     "aiOnline": "ШІ · онлайн",
     "human": "До чату приєднався член команди",
     "team": "Команда",
@@ -266,7 +266,7 @@
     "pickTicket": "Оберіть тікет, щоб переглянути розмову",
     "close": "Закрити тікет",
     "closedNote": "Цей тікет закрито. Відкрийте новий будь-коли.",
-    "staff": "Підтримка ProxyPal",
+    "staff": "Підтримка CozyProxy",
     "you": "Ви",
     "replyPh": "Напишіть відповідь… (Enter — надіслати)",
     "catProxies": "Проксі / підключення",

@@ -12,7 +12,7 @@ import type { Question } from '~/components/QuestionList.vue'
 const { floor } = usePricing()
 const { origin } = useSiteURL()
 
-const title = 'Rotating proxies that change your address for you | ProxyPal'
+const title = 'Rotating proxies that change your address for you | CozyProxy'
 const description = computed(() => `When a rotating proxy changes its address, how long one can stay if you ask it to, and which kind to take. One login, no lists, from ${usd(floor('datacenter'))} a GB.`)
 useSeoMeta({ title, description, ogTitle: title, ogDescription: description, ogType: 'website' })
 useJsonLd(() => kindOffer({ origin, path: '/rotating-proxy', name: 'Rotating proxy', description: 'One login whose address changes with every new connection: home, phone or server addresses, paid by the gigabyte.', from: floor('datacenter') }))
@@ -34,7 +34,7 @@ const cards = computed(() => [
 
 const faq = computed<Question[]>(() => [
   { q: 'Can I make the proxy rotate when I want?', a: 'Yes. On Rotating, close the browser and open it again: new connections, new addresses. On Sticky, a home or a phone address changes when you press Sticky once more in your dashboard and copy the details again. A server address moves on by itself after about ten minutes.' },
-  { q: 'Best rotating proxy service: which numbers should I compare?', a: `Three that any rotating IP proxy service can give you: the price of a gigabyte for the sum you want to pay, the longest time an address can stay, and the smallest sum to start with. Ours: from ${usd(floor('datacenter'))} with a server address, up to ${FACTS.stickyMaxMinutes} minutes with a home address, $${FACTS.minCrypto} with crypto or $${FACTS.minCard} by card.`, more: { to: '/buy-proxy#provider', text: 'What else to check' } },
+  { q: 'Best rotating proxy service: which numbers should I compare?', a: `Whether a page says rotating proxies or “best proxy rotation service”, ask for three numbers that any rotating IP proxy service can give you: the price of a gigabyte for the sum you want to pay, the longest time an address can stay, and the smallest sum to start with. Ours: from ${usd(floor('datacenter'))} with a server address, up to ${FACTS.stickyMaxMinutes} minutes with a home address, $${FACTS.minCrypto} with crypto or $${FACTS.minCard} by card.`, more: { to: '/buy-proxy#provider', text: 'What else to check' } },
   { q: 'HQ rotating proxies: what does HQ stand for?', a: 'High quality, and nobody measures it. Ask for things you can check instead: whose addresses they are, in which countries, and how long one can stay.' },
   { q: 'IPv4 rotating proxy or IPv6: which one do I get?', a: 'IPv4. That is the classic form of an address, four numbers with dots between them. We have no addresses of the newer, longer kind.' },
   { q: 'How many addresses does a rotating IP proxy have?', a: `There is no fixed number and no list. If you choose home addresses, there are ${FACTS.pool} of them behind your proxy. All customers share them, so an address can come round again one day.` },
@@ -117,11 +117,11 @@ const faq = computed<Question[]>(() => [
         <div class="pp-pair">
           <div>
             <h3 class="pp-h3">No list to load</h3>
-            <p class="pp-soft">Some shops sell a file with a thousand addresses, and the next file when those stop working. Backconnect rotating proxies spare you both. A backconnect proxy service gives you four details once, host, port, username and password, and they stay the same while the addresses change.</p>
+            <p class="pp-soft">Some shops sell a file with a thousand addresses, and the next file when those stop working. Backconnect rotating proxies spare you both. A backconnect proxy service gives you four details once, host, port, username and password, and they stay the same while the addresses change. If a guide tells you to get a backconnect proxy, buy nothing extra: this is one.</p>
           </div>
           <div>
             <h3 class="pp-h3">No machine to run</h3>
-            <p class="pp-soft">You do not have to buy rotating proxy servers or install a program. The rotating proxy server is our part of the work. Your part is one page in the settings of your device, and <NuxtLink to="/proxy-settings#devices" class="pp-link">we show you where it is</NuxtLink>.</p>
+            <p class="pp-soft">You do not have to buy rotating proxy servers or install a program. Where a shop writes “buy rotating proxy server”, it means the way in, not the machine. The rotating proxy server is our part of the work. Your part is one page in the settings of your device, and <NuxtLink to="/proxy-settings#devices" class="pp-link">we show you where it is</NuxtLink>.</p>
           </div>
         </div>
       </div>
@@ -158,7 +158,7 @@ const faq = computed<Question[]>(() => [
           </div>
           <div>
             <h3 class="pp-h3">Who pays less by the gigabyte</h3>
-            <p class="pp-soft">Somebody who needs a proxy on some days and not on others. To find out, divide the monthly price of the plan by what a gigabyte costs here. If you use fewer gigabytes than that, counting is cheaper. One gigabyte is <NuxtLink to="/pricing#gigabyte" class="pp-link">about 350 web pages</NuxtLink>.</p>
+            <p class="pp-soft">Somebody who needs a proxy on some days and not on others. To find out, divide the monthly price of the plan by what a gigabyte costs here. If you use fewer gigabytes than that, counting is cheaper. If you cannot guess how much goes through rotating proxies, buy one gigabyte and see how many days it lasts. One gigabyte is <NuxtLink to="/pricing#gigabyte" class="pp-link">about 350 web pages</NuxtLink>.</p>
           </div>
         </div>
         <p class="pp-soft mt-8">We sell no unlimited bandwidth. Rotating proxies here are paid by the gigabyte, however often they change.</p>

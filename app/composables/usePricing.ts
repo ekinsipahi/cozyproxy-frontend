@@ -18,7 +18,8 @@ const PAGE_GB = 0.0029 // HTTP Archive, Page Weight report, 1 December 2026: 2,9
 export function usePricing() {
   const api = useApi()
   const { data } = useAsyncData('proxy-types', () =>
-    api.get<ProxyType[]>(API.billing.proxyTypes).catch(() => [] as ProxyType[]),
+    // an address that answers with something else, a parking page for one, counts as no answer
+    api.get<ProxyType[]>(API.billing.proxyTypes).then(list => (Array.isArray(list) ? list : [])).catch(() => [] as ProxyType[]),
   { lazy: true })
 
   function floor(slug: PoolSlug): number {

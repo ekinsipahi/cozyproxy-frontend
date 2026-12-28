@@ -1,5 +1,5 @@
 {
-  "brand": "ProxyPal",
+  "brand": "CozyProxy",
   "auth": {
     "loginTitle": "خوش برگشتید",
     "registerTitle": "حساب خود را بسازید",
@@ -219,7 +219,7 @@
   },
   "lang": "زبان",
   "assistant": {
-    "title": "دستیار ProxyPal",
+    "title": "دستیار CozyProxy",
     "aiOnline": "هوش مصنوعی · آنلاین",
     "human": "یکی از اعضای تیم به گفتگو پیوست",
     "team": "تیم",
@@ -266,7 +266,7 @@
     "pickTicket": "یک تیکت انتخاب کنید تا گفتگو را ببینید",
     "close": "بستن تیکت",
     "closedNote": "این تیکت بسته شده است. هر وقت خواستید تیکت جدیدی باز کنید.",
-    "staff": "پشتیبانی ProxyPal",
+    "staff": "پشتیبانی CozyProxy",
     "you": "شما",
     "replyPh": "پاسخی بنویسید… (Enter برای ارسال)",
     "catProxies": "پروکسی / اتصال",

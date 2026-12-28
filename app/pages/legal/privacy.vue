@@ -6,8 +6,8 @@
  */
 const { available, reopen } = useVisitCount()
 
-const title = 'Privacy: your data and how long it stays here | ProxyPal'
-const description = 'The full list of what ProxyPal stores about you, why, who else receives something, and for how long. The websites you open are not on it.'
+const title = 'Privacy: your data and how long it stays here | CozyProxy'
+const description = 'The full list of what CozyProxy stores about you, why, who else receives something, and for how long. The websites you open are not on it.'
 useSeoMeta({ title, description, ogTitle: title, ogDescription: description, ogType: 'website' })
 </script>
 
@@ -16,7 +16,7 @@ useSeoMeta({ title, description, ogTitle: title, ogDescription: description, ogT
     <template #short>We keep your email, your payments, how many gigabytes you used, a few IP addresses for security, and what you write to us. We do not keep which websites you open or what you do there. We sell none of it.</template>
 
     <h2>Who holds your data</h2>
-    <p>The company that operates ProxyPal (“we”) is the controller of your data. Ask for its name and registration here and you get them: <SupportLink />.</p>
+    <p>The company that operates CozyProxy (“we”) is the controller of your data. Ask for its name and registration here and you get them: <SupportLink />.</p>
 
     <h2>What we keep</h2>
     <ul>

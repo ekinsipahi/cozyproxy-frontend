@@ -9,7 +9,7 @@ const { state } = useAuthLoading()
 <template>
   <Transition name="authfade">
     <div v-if="state.active" class="wait" role="status">
-      <LogoMark :size="48" alt="ProxyPal" />
+      <LogoMark :size="48" alt="CozyProxy" />
       <div class="wait__road" aria-hidden="true">
         <svg class="wait__letter" viewBox="0 0 34 24" width="34" height="24" fill="none">
           <rect x="1.5" y="1.5" width="31" height="21" rx="3" fill="#F3F6F9" stroke="#D57455" stroke-width="3" stroke-dasharray="5 3" />

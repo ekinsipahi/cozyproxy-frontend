@@ -19,7 +19,7 @@ registerHooks({
 })
 const { TEST_AGENT, isCrawl } = await import('../server/utils/crawl-log.ts')
 
-const SHOP = 'proxypal'
+const SHOP = 'cozyproxy'
 const CACHED = new Set(['/', '/pricing'])
 const GOOGLE = 'Mozilla/5.0 (Linux; Android 6.0.1; Nexus 5X Build/MMB29P) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Mobile Safari/537.36 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)'
 

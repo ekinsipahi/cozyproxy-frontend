@@ -1,5 +1,5 @@
 {
-  "brand": "ProxyPal",
+  "brand": "CozyProxy",
   "auth": {
     "loginTitle": "पुनः स्वागत है",
     "registerTitle": "अपना खाता बनाएं",
@@ -219,7 +219,7 @@
   },
   "lang": "भाषा",
   "assistant": {
-    "title": "ProxyPal असिस्टेंट",
+    "title": "CozyProxy असिस्टेंट",
     "aiOnline": "AI · ऑनलाइन",
     "human": "टीम का एक सदस्य जुड़ गया है",
     "team": "टीम",
@@ -266,7 +266,7 @@
     "pickTicket": "बातचीत देखने के लिए टिकट चुनें",
     "close": "टिकट बंद करें",
     "closedNote": "यह टिकट बंद है. किसी भी समय एक नया खोलें.",
-    "staff": "ProxyPal समर्थन",
+    "staff": "CozyProxy समर्थन",
     "you": "आप",
     "replyPh": "उत्तर लिखें... (भेजने के लिए एंटर करें)",
     "catProxies": "प्रॉक्सी/कनेक्टिविटी",

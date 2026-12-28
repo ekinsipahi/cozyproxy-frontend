@@ -1,5 +1,5 @@
 /**
- * ProxyPal: the facts the public pages may state, in one place.
+ * CozyProxy: the facts the public pages may state, in one place.
  *
  * The shop explains proxies in everyday words, for people who have never used one.
  * Prices on the pages come from the pricing API when it answers (usePricing); the
@@ -11,9 +11,9 @@
  */
 export const SITE = {
   /** Names the keys in the visitor's browser and the site in the crawl log. */
-  slug: 'proxypal',
-  name: 'ProxyPal',
-  url: 'https://proxypal.com',
+  slug: 'cozyproxy',
+  name: 'CozyProxy',
+  url: 'https://cozyproxy.com',
 } as const
 
 export const FACTS = {

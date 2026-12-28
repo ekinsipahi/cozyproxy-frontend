@@ -1,5 +1,5 @@
 {
-  "brand": "ProxyPal",
+  "brand": "CozyProxy",
   "auth": {
     "loginTitle": "歡迎回來",
     "registerTitle": "建立您的帳戶",
@@ -219,7 +219,7 @@
   },
   "lang": "語言",
   "assistant": {
-    "title": "ProxyPal 助理",
+    "title": "CozyProxy 助理",
     "aiOnline": "AI · 線上",
     "human": "團隊成員已加入",
     "team": "團隊",
@@ -266,7 +266,7 @@
     "pickTicket": "選擇票證以檢視對話",
     "close": "關閉票證",
     "closedNote": "此票已關閉。隨時開啟一個新的。",
-    "staff": "ProxyPal支援",
+    "staff": "CozyProxy支援",
     "you": "你",
     "replyPh": "寫回復...（輸入傳送）",
     "catProxies": "代理/連線",

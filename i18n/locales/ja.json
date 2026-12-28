@@ -1,5 +1,5 @@
 {
-  "brand": "ProxyPal",
+  "brand": "CozyProxy",
   "auth": {
     "loginTitle": "おかえりなさい",
     "registerTitle": "アカウントを作成する",
@@ -219,7 +219,7 @@
   },
   "lang": "言語",
   "assistant": {
-    "title": "ProxyPalアシスタント",
+    "title": "CozyProxyアシスタント",
     "aiOnline": "AI · オンライン",
     "human": "スタッフが参加しました",
     "team": "スタッフ",
@@ -266,7 +266,7 @@
     "pickTicket": "チケットを選択して会話を表示します",
     "close": "チケットを閉じる",
     "closedNote": "このチケットはクローズされています。いつでも新しいものを開いてください。",
-    "staff": "ProxyPal サポート",
+    "staff": "CozyProxy サポート",
     "you": "あなた",
     "replyPh": "返信を書いてください… (送信するには入力してください)",
     "catProxies": "プロキシ/接続",

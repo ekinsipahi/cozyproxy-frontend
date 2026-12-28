@@ -14,7 +14,7 @@ import type { Question } from '~/components/QuestionList.vue'
 
 const { floor, firstGb, firstPages } = usePricing()
 
-const title = 'How cheap are cheap proxies? The price of one gigabyte | ProxyPal'
+const title = 'How cheap are cheap proxies? The price of one gigabyte | CozyProxy'
 const description = computed(() => `Cheap proxies by the gigabyte: what one GB is, how many you need in a month, and what that costs. From ${usd(floor('datacenter'))}, by card or crypto, without a monthly bill.`)
 useSeoMeta({ title, description, ogTitle: title, ogDescription: description, ogType: 'website' })
 
@@ -41,10 +41,10 @@ const included = [
 /** One honest line for every coin in PAY_WITH. */
 const COIN_NOTES: Record<string, string> = {
   bitcoin: 'A sign that says “Buy proxy, Bitcoin accepted” would be true here too, but it is often the slowest coin in this list. On a busy day its fee can eat up a small top-up.',
-  monero: 'For people who buy proxies, XMR has one advantage: sums and senders cannot be read on its public chain.',
+  monero: 'For people who buy proxies, XMR has one advantage: sums and senders cannot be read on its public chain. If you want to buy proxy with Monero, pick it on the payment page like any other coin.',
   usdt: 'One is meant to be worth a dollar, so you see at once what you pay. To buy proxies with USDT, choose TRC20 or ERC20 on the payment page, and exactly that one in your wallet too. On the wrong network a coin can get lost for good.',
   ethereum: 'If you already own some and want to buy proxies, Ethereum is fine. Look at the fee before you send, it changes with the hour.',
-  litecoin: 'Buy proxies with Litecoin if you want little to be lost on the way. Its fee is usually a matter of cents.',
+  litecoin: 'Buy proxies with Litecoin if you want little to be lost on the way. Its fee is usually a matter of cents. LTC is its short name, so “buy proxies, LTC” on a sign means this coin.',
   usdc: 'A dollar coin like Tether. The payment page names the network. Take the same one in your wallet.',
   solana: 'Quick, and the fee is usually less than a cent.',
 }

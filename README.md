@@ -1,6 +1,6 @@
-# ProxyPal
+# CozyProxy
 
-The website and the customer dashboard of proxypal.com. Nuxt 4, a Node server on Render: a push to
+The website and the customer dashboard of cozyproxy.com. Nuxt 4, a Node server on Render: a push to
 `main` goes online. The proxies,
 accounts and payments live in a shared Django backend, which has a repository of its own.
 

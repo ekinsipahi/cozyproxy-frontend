@@ -1,6 +1,6 @@
 <script setup lang="ts">
 /**
- * The ProxyPal mark: a prompt chevron handing a request to an exit node
+ * The CozyProxy mark: a prompt chevron handing a request to an exit node
  * ("you > exit"). Drawn inline, so there is no image request and it takes the
  * brand colour of the current theme. `size` is the laid-out size in CSS
  * pixels; with `alt` it is announced as an image, without it is decoration.

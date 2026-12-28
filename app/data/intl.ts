@@ -2,7 +2,7 @@
  * Native-language pages (pSEO schema), rendered at /<market>/<slug> by
  * app/pages/[market]/[slug].vue: Hungarian, Uzbek, Bengali, Bulgarian,
  * Azerbaijani and Serbian, written 2026-12-06 from the keyword research in
- * seo-audits/new-sites/arastirma/proxypal-<lang>-plan.md. Copy is written
+ * seo-audits/new-sites/arastirma/cozyproxy-<lang>-plan.md. Copy is written
  * natively for this site.
  *
  *  - Pages of the same `group` in different markets are each other's hreflang

@@ -1,5 +1,5 @@
 {
-  "brand": "ProxyPal",
+  "brand": "CozyProxy",
   "auth": {
     "loginTitle": "다시 오신 것을 환영합니다",
     "registerTitle": "계정 만들기",
@@ -219,7 +219,7 @@
   },
   "lang": "언어",
   "assistant": {
-    "title": "ProxyPal 어시스턴트",
+    "title": "CozyProxy 어시스턴트",
     "aiOnline": "AI · 온라인",
     "human": "팀원이 참여했습니다",
     "team": "팀",
@@ -266,7 +266,7 @@
     "pickTicket": "대화를 보려면 티켓을 선택하세요",
     "close": "티켓 닫기",
     "closedNote": "이 티켓은 닫혔습니다. 언제든 새로 열 수 있습니다.",
-    "staff": "ProxyPal 지원팀",
+    "staff": "CozyProxy 지원팀",
     "you": "나",
     "replyPh": "답장을 작성하세요… (Enter로 전송)",
     "catProxies": "프록시 / 연결",
