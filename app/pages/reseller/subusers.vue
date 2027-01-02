@@ -19,7 +19,7 @@ interface Subuser {
 
 const { data, refresh, status: listStatus } = useCachedData<{ subusers: Subuser[] }>(
   'reseller-subusers',
-  () => api.get<{ subusers: Subuser[] }>(API.reseller.subusers).catch(() => ({ subusers: [] })),
+  () => api.get<{ subusers: Subuser[] }>(API.reseller.subusers),
 )
 const subusers = computed(() => data.value?.subusers || [])
 const rate = computed(() => Number(summary.value?.rate_per_gb || 0))
@@ -28,23 +28,24 @@ const rate = computed(() => Number(summary.value?.rate_per_gb || 0))
 const form = reactive({ name: '', country: '', gb: '1' })
 const creating = ref(false)
 const createErr = ref('')
-const estCost = computed(() => (Number(form.gb || 0) * rate.value).toFixed(2))
+const estCost = computed(() => (rate.value ? (Number(form.gb || 0) * rate.value).toFixed(2) : '…'))
 
 async function createSubuser() {
   creating.value = true; createErr.value = ''
   try {
     await api.post(API.reseller.subusers, { name: form.name, country: form.country.toUpperCase(), gb: form.gb })
     form.name = ''; form.country = ''; form.gb = '1'
-    await Promise.all([refresh(), load(true)])
   } catch (e: any) {
     createErr.value = e?.data?.detail || e?.data?.error || 'Could not create the subuser.'
   } finally {
+    await Promise.all([refresh(), load(true)]) // after an error too: with no answer it may still have been done, and paid
     creating.value = false
   }
 }
 
-// --- per-row GB controls ---
+// --- per-row GB controls: money only moves for an amount that stands in the box ---
 const gbInput = reactive<Record<string, string>>({})
+const typed = (id: string) => Number(gbInput[id]) > 0
 const busy = reactive<Record<string, boolean>>({})
 const rowErr = reactive<Record<string, string>>({})
 
@@ -52,16 +53,20 @@ async function act(id: string, run: () => Promise<any>) {
   busy[id] = true; rowErr[id] = ''
   try {
     await run()
-    await Promise.all([refresh(), load(true)])
   } catch (e: any) {
     rowErr[id] = e?.data?.detail || e?.data?.error || 'Action failed.'
   } finally {
+    await Promise.all([refresh(), load(true)]) // after an error too, see above
     busy[id] = false
   }
 }
 
-const addGb = (s: Subuser) => act(s.id, () => api.post(API.reseller.addGb(s.id), { gb: gbInput[s.id] || '1' }))
-const removeGb = (s: Subuser) => act(s.id, () => api.post(API.reseller.removeGb(s.id), { gb: gbInput[s.id] || '1' }))
+async function moveGb(id: string, path: string) {
+  await api.post(path, { gb: gbInput[id] })
+  gbInput[id] = '' // the button goes off with it: a second click must not buy the same once more
+}
+const addGb = (s: Subuser) => act(s.id, () => moveGb(s.id, API.reseller.addGb(s.id)))
+const removeGb = (s: Subuser) => act(s.id, () => moveGb(s.id, API.reseller.removeGb(s.id)))
 const syncRow = (s: Subuser) => act(s.id, () => api.post(API.reseller.sync(s.id), {}))
 async function del(s: Subuser) {
   if (!confirm(t('reseller.deleteConfirm'))) return
@@ -111,7 +116,7 @@ const statusColor = (st: string) => st === 'active' ? 'text-emerald-400' : st ==
     </section>
 
     <!-- List -->
-    <h2 class="mt-8 text-lg font-bold text-fg">{{ t('reseller.yourSubusers') }} <span class="text-sm font-normal text-muted">({{ subusers.length }})</span></h2>
+    <h2 class="mt-8 text-lg font-bold text-fg">{{ t('reseller.yourSubusers') }} <span class="text-sm font-normal text-muted">({{ data ? subusers.length : '…' }})</span></h2>
     <div class="mt-3">
       <Spinner v-if="listStatus === 'pending' && !data" />
       <p v-else-if="!subusers.length" class="card text-sm text-muted">{{ t('reseller.noSubusers') }}</p>
@@ -142,8 +147,8 @@ const statusColor = (st: string) => st === 'active' ? 'text-emerald-400' : st ==
           <!-- GB controls -->
           <div class="mt-3 flex flex-wrap items-center gap-2 border-t border-line pt-3">
             <input v-model="gbInput[s.id]" type="number" min="0.01" step="0.01" :placeholder="t('reseller.gbAmount')" class="w-28 rounded-lg border border-line bg-bg px-3 py-1.5 text-sm text-fg outline-none focus:border-brand" />
-            <button class="btn-ghost px-3 py-1.5 text-xs" :disabled="busy[s.id]" @click="addGb(s)">➕ {{ t('reseller.addGb') }}</button>
-            <button class="btn-ghost px-3 py-1.5 text-xs" :disabled="busy[s.id]" @click="removeGb(s)">➖ {{ t('reseller.removeGb') }}</button>
+            <button class="btn-ghost px-3 py-1.5 text-xs" :disabled="busy[s.id] || !typed(s.id)" @click="addGb(s)">➕ {{ t('reseller.addGb') }}</button>
+            <button class="btn-ghost px-3 py-1.5 text-xs" :disabled="busy[s.id] || !typed(s.id)" @click="removeGb(s)">➖ {{ t('reseller.removeGb') }}</button>
             <button class="btn-ghost px-3 py-1.5 text-xs" :disabled="busy[s.id]" @click="syncRow(s)">🔄 {{ t('reseller.sync') }}</button>
           </div>
           <p v-if="rowErr[s.id]" class="mt-2 text-sm text-red-400">{{ rowErr[s.id] }}</p>

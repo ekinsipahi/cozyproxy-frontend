@@ -5,6 +5,7 @@ const auth = useAuthStore()
 const me = useShownUser()
 const router = useRouter()
 const summary = useShownReseller()
+const { load } = useResellerStatus()
 
 const nav = computed(() => [
   { to: '/reseller', icon: '📊', label: t('reseller.navOverview') },
@@ -18,6 +19,43 @@ const nav = computed(() => [
 const balance = computed(() => (summary.value ? Number(summary.value.balance_usd || 0) : null))
 const rate = computed(() => summary.value?.rate_per_gb || '—')
 const open = ref(false)
+
+/** What could not be loaded, also not after a few tries (composables/useCachedData.ts). */
+const missing = useState<string[]>('panel_missing', () => [])
+// The first page of a visit comes without a check (middleware/reseller.ts): it is made here, and made again while there is
+// no answer. Who is not approved goes to the application page.
+let here = true
+const lost = ref(false) // no answer, also not after these tries
+onMounted(async () => {
+  for (const wait of [0, 1500, 3000, 6000, 12000]) {
+    if (wait) await new Promise(done => setTimeout(done, wait))
+    const known = here && await load()
+    if (!here || known) {
+      if (known && !known.approved) router.replace(localePath('/reseller/apply'))
+      return
+    }
+  }
+  lost.value = true
+})
+onBeforeUnmount(() => { here = false })
+
+// Their money also moves without them: a top-up put on by hand, GB bought through the API. So it is asked again when the tab
+// is looked at, like the lists of these pages (composables/useCachedData.ts). Else a new top-up stands in the list, and the
+// old balance above it.
+let looked = Date.now()
+function look() {
+  if (document.visibilityState !== 'visible' || Date.now() - looked < 15_000) return
+  looked = Date.now()
+  load(true).then((known) => { if (here && known && !known.approved) router.replace(localePath('/reseller/apply')) })
+}
+onMounted(() => {
+  document.addEventListener('visibilitychange', look)
+  window.addEventListener('focus', look)
+})
+onBeforeUnmount(() => {
+  document.removeEventListener('visibilitychange', look)
+  window.removeEventListener('focus', look)
+})
 
 // A session that ends on its own (not through a Log out button) goes to sign-in.
 useSessionGuard()
@@ -36,7 +74,7 @@ function logout() {
       <div class="flex h-16 items-center border-b border-line px-5">
         <NuxtLink :to="localePath('/reseller')" class="flex items-center gap-2.5">
           <LogoMark :size="30" alt="CozyProxy" />
-          <span class="text-[18px] font-bold tracking-tight text-fg">Proxy<span class="text-brand">Pal</span></span>
+          <span class="text-[18px] font-bold tracking-tight text-fg">Cozy<span class="text-brand">Proxy</span></span>
         </NuxtLink>
       </div>
 
@@ -106,7 +144,8 @@ function logout() {
           <LangSwitcher />
         </div>
       </header>
-      <main class="flex-1 p-5 lg:p-8">
+      <main class="flex-1 p-5 pb-24 lg:p-8 lg:pb-24">
+        <p v-if="missing.length || (lost && !summary)" role="alert" class="mb-5 flex flex-wrap items-center gap-x-4 gap-y-1 rounded-lg border border-line bg-surface px-4 py-3 text-sm font-semibold text-fg">{{ t('panel.notLoaded') }}<button type="button" class="text-brand underline underline-offset-4" @click="refreshNuxtData([...missing]); load(!summary)">{{ t('panel.tryAgain') }}</button></p>
         <slot />
       </main>
     </div>

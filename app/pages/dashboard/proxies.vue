@@ -6,6 +6,7 @@ definePageMeta({ layout: 'dashboard', middleware: 'auth' })
 const { t } = useI18n()
 const localePath = useLocalePath()
 const api = useApi()
+const { refresh: refreshWallet } = useWallet()
 
 useSeoMeta({ title: () => `${t('panel.myProxies')} — ${t('brand')}` })
 
@@ -13,31 +14,40 @@ interface ProxyAccount { id: string; name: string; proxy_type: string; allocated
 interface SavedList { id: string; proxy_account: string; name: string; folder: string; count: number; country: string; region: string; city: string; session_mode: string; proxies_list: string[]; created_at: string }
 
 const { data: accounts, refresh: refreshAccounts, status: accStatus } = useCachedData<ProxyAccount[]>('my-proxies', () => api.get<ProxyAccount[]>(API.proxies.accounts))
-const { data: lists, refresh: refreshLists } = useCachedData<SavedList[]>('my-lists', () => api.get<SavedList[]>(API.proxies.lists).catch(() => []))
+const { data: lists, refresh: refreshLists } = useCachedData<SavedList[]>('my-lists', () => api.get<SavedList[]>(API.proxies.lists))
 
 const ICON: Record<string, string> = { residential: '🏠', datacenter: '⚡', mobile: '📱' }
-const total = computed(() => (accounts.value || []).length)
+const total = computed(() => accounts.value?.length ?? '…') // not known yet is not 0
 
 const nuxtApp = useNuxtApp()
+
+/** Deletes on their way. Both lists are asked anew after the last of them: any earlier, it would bring the others back. */
+let going = 0
+async function settle() {
+  if (!--going) await Promise.all([refreshAccounts(), refreshLists()])
+}
 
 async function delAccount(a: ProxyAccount) {
   if (!confirm(t('panel.confirmDelete'))) return
   // Optimistic: drop the card the instant you click. We update BOTH the reactive
-  // list AND the cached copy the SWR layer reads ('my-proxies'), so a background
-  // revalidate/navigation can't revive it. We deliberately DON'T refetch on
-  // success (a cached GET could momentarily return the just-deleted line and make
-  // it flash back). On failure we restore and resync.
+  // list AND the cached copy the SWR layer reads ('my-proxies'), so a navigation
+  // can't revive it. Once the server has done it the lists are asked anew: an older
+  // answer still on its way would bring the line back, and it would stay. The
+  // saved lists of a line go with it. On failure we restore, say so and resync.
   const prev = accounts.value || []
   const next = prev.filter(x => x.id !== a.id)
   accounts.value = next
   if (nuxtApp.payload?.data) nuxtApp.payload.data['my-proxies'] = next
+  going++
   try {
     await api.del(API.proxies.detail(a.id))
-  } catch {
+    refreshWallet() // what the line has used up to now is settled with it
+  } catch (e: any) {
     accounts.value = prev
     if (nuxtApp.payload?.data) nuxtApp.payload.data['my-proxies'] = prev
-    await refreshAccounts()
+    alert(e?.data?.detail || t('builder.configSaveError'))
   }
+  await settle()
 }
 
 // Group saved lists by folder.
@@ -64,13 +74,15 @@ async function del(l: SavedList) {
   const next = prev.filter(x => x.id !== l.id)
   lists.value = next
   if (nuxtApp.payload?.data) nuxtApp.payload.data['my-lists'] = next
+  going++
   try {
     await api.del(API.proxies.listDelete(l.id))
-  } catch {
+  } catch (e: any) {
     lists.value = prev
     if (nuxtApp.payload?.data) nuxtApp.payload.data['my-lists'] = prev
-    await refreshLists()
+    alert(e?.data?.detail || t('builder.configSaveError'))
   }
+  await settle()
 }
 </script>
 
@@ -95,7 +107,7 @@ async function del(l: SavedList) {
       <div v-for="a in accounts || []" :key="a.id" class="card">
         <div class="flex items-center justify-between">
           <span class="flex items-center gap-2 font-semibold text-fg"><span>{{ ICON[a.proxy_type] || '🌐' }}</span> {{ a.name || a.proxy_type }}</span>
-          <span class="rounded-full px-3 py-1 text-xs" :class="a.status === 'provisioning' || a.pending_state === 'refilling' ? 'bg-amber-500/10 text-amber-500' : 'bg-brand/10 text-brand'">
+          <span class="rounded-full px-3 py-1 text-xs" :class="a.status === 'suspended' ? 'bg-red-500/10 text-red-500' : a.status !== 'active' || a.pending_state === 'refilling' ? 'bg-amber-500/10 text-amber-500' : 'bg-brand/10 text-brand'">
             {{ a.status === 'provisioning' ? t('builder.provisioning') : a.pending_state === 'refilling' ? t('builder.refilling') : a.status }}
           </span>
         </div>

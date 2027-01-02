@@ -16,34 +16,39 @@ let refreshing: Promise<string | null> | null = null
  * kick people out mid-session.
  */
 export function useApi() {
+  const auth = useAuthStore()
   // useState is updated synchronously on login; cookie is the reload fallback.
   const token = useState<string | null>('pal_token')
   const accessCookie = useCookie<string | null>('pal_access', { maxAge: 60 * 60 })
   const refreshCookie = useCookie<string | null>('pal_refresh', { maxAge: 60 * 60 * 24 * 30 })
-  // Shared with the auth store: clearing it on a dead refresh token is what
-  // flips isAuthenticated to false (it also counts a cached user as signed in).
-  const user = useState<any>('auth_user')
+  // Counts up with every sign-in and sign-out (stores/auth.ts). What was asked in one session has no say in the next:
+  // a late answer would sign somebody in again who has just left, or give the next customer the key of the last one.
+  const session = useState<number>('auth_session', () => 0)
 
   async function refreshAccess(): Promise<string | null> {
     if (!refreshCookie.value) return null
+    const mine = session.value
     try {
       const data = await $fetch<{ access?: string }>(API.auth.refresh, {
         baseURL: API_BASE,
         method: 'POST',
         body: { refresh: refreshCookie.value },
       })
+      if (session.value !== mine) return null
       const access = data?.access ?? null
       if (access) {
         token.value = access
         accessCookie.value = access
       }
       return access
-    } catch {
-      // The refresh token itself is expired/invalid — genuinely signed out.
-      token.value = null
-      accessCookie.value = null
-      refreshCookie.value = null
-      user.value = null // otherwise the cached user kept the session 'alive' → every call 401s with no redirect
+    } catch (e: any) {
+      if (session.value !== mine) return null
+      // Only an answer that says "this key is no longer good" ends the session. A server that does not answer, or answers
+      // with an error of its own, is a reason to try again later: the caller gets that error and nobody is signed out.
+      if (![400, 401, 403].includes(e?.response?.status ?? e?.statusCode)) throw e
+      // The refresh token itself is expired or invalid: genuinely signed out. The store does it: the cookies here belong
+      // to the page that asked. Once that page is gone they write nothing any more, and nobody was led to the sign-in.
+      auth.logout({ ended: true })
       return null
     }
   }
@@ -60,6 +65,7 @@ export function useApi() {
     retried = false,
   ): Promise<T> {
     const headers: Record<string, string> = { ...(opts.headers as any) }
+    const mine = session.value
     const bearer = token.value ?? accessCookie.value
     if (bearer) {
       headers.Authorization = `Bearer ${bearer}`
@@ -67,13 +73,16 @@ export function useApi() {
     try {
       return await $fetch<T>(path, {
         baseURL: API_BASE,
+        retry: 0, // $fetch would ask a server that is out of breath a second time at once; useCachedData waits in between
         ...opts,
         headers,
       })
     } catch (e: any) {
       const status = e?.response?.status ?? e?.statusCode
-      const canRetry = status === 401 && !retried && path !== API.auth.refresh && !!refreshCookie.value
-      if (!canRetry) throw e
+      const refused = status === 401 && !retried && path !== API.auth.refresh && session.value === mine
+      // Refused, and nothing to renew the key with: the session is over (the cookies were cleared, or never kept).
+      if (refused && bearer && !refreshCookie.value) auth.logout({ ended: true })
+      if (!refused || !refreshCookie.value) throw e
       const access = await getRefreshed()
       if (!access) throw e
       return request<T>(path, opts, true)

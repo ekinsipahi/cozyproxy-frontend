@@ -48,6 +48,7 @@ const WAIT_POLL_MS = 8000
 const WAIT_POLL_SLOW_MS = 30000
 let waitRounds = 0
 let waitTimer: ReturnType<typeof setTimeout> | null = null
+let left = false // the page is gone: an answer still on its way starts no new round
 const waitApp = useNuxtApp()   // taken here: not available after an await
 const lineWaiting = (a?: Account | null) => !!a && (a.status === 'provisioning' || a.pending_state === 'refilling')
 async function pollWaitingLine() {
@@ -58,7 +59,7 @@ async function pollWaitingLine() {
     const fresh = a!.pending_state === 'retrying'
       ? await api.post<Account>(API.proxies.retry(id), {})
       : await api.get<Account>(API.proxies.detail(id))
-    if (fresh?.id) {
+    if (fresh?.id && !left) {
       account.value = fresh
       waitApp.payload.data[`acc-${id}`] = fresh
     }
@@ -66,21 +67,20 @@ async function pollWaitingLine() {
   scheduleWaitPoll()
 }
 function scheduleWaitPoll() {
-  if (!import.meta.client || waitTimer || !lineWaiting(account.value)) return
+  if (!import.meta.client || left || waitTimer || !lineWaiting(account.value)) return
   waitTimer = setTimeout(pollWaitingLine, waitRounds++ < 15 ? WAIT_POLL_MS : WAIT_POLL_SLOW_MS)
 }
 watch(account, scheduleWaitPoll, { immediate: true })
-onBeforeUnmount(() => { if (waitTimer) clearTimeout(waitTimer) })
+onBeforeUnmount(() => { left = true; if (waitTimer) clearTimeout(waitTimer) })
 
 useSeoMeta({ title: () => `${t('builder.title')} — ${t('brand')}` })
 
-// Lazy + watch(account): the country list depends on the account's proxy type,
-// so it refetches once the (also-lazy) account resolves — without blocking the
-// page render.
+// The country list depends on the kind of line, which is not known before the line itself is here. It is asked for
+// what most lines are, and once more when this one turns out to be another kind.
+const askedKind = computed(() => account.value?.proxy_type || 'residential')
 const { data: countryData } = useCachedData<{ countries: Country[] }>(`countries-${id}`, () =>
-  api.get<{ countries: Country[] }>(`${API.proxies.countries}?proxy_type=${account.value?.proxy_type || 'residential'}&account_id=${id}`)
-    .catch(() => ({ countries: [] })),
-  { watch: [account] },
+  api.get<{ countries: Country[] }>(`${API.proxies.countries}?proxy_type=${askedKind.value}&account_id=${id}`),
+  { watch: [askedKind], keep: 3_600_000 },
 )
 // Residential uses the published country/city catalog. Other products retain
 // their provider coverage and existing fallback. Any country rotates all exits.
@@ -94,10 +94,9 @@ const countries = computed<{ code: string; name: string }[]>(() => {
 
 interface UsageDay { date: string; gb: string; cost: string }
 const { data: usage } = useCachedData<{ rate_per_gb: string; days: UsageDay[] }>(`usage-${id}`, () =>
-  api.get<{ rate_per_gb: string; days: UsageDay[] }>(API.proxies.usage(id)).catch(() => ({ rate_per_gb: '0', days: [] })),
+  api.get<{ rate_per_gb: string; days: UsageDay[] }>(API.proxies.usage(id)),
 )
 const usageDays = computed(() => usage.value?.days || [])
-const maxGb = computed(() => Math.max(0.0001, ...usageDays.value.map(d => Number(d.gb))))
 const totalGb = computed(() => usageDays.value.reduce((s, d) => s + Number(d.gb), 0))
 const totalCost = computed(() => usageDays.value.reduce((s, d) => s + Number(d.cost), 0))
 
@@ -238,7 +237,7 @@ async function loadSticky() {
   const typed: unknown = ttl.value
   const life = typed === null || typed === undefined || typed === '' ? null : Number(typed)
   const lifeOk = life !== null && Number.isInteger(life) && life >= 1 && life <= 120
-  const halfTyped = typed === '' || (life !== null && !lifeOk)
+  const halfTyped = life !== null && !lifeOk // empty is "no value", as at the start
   if (sessionMode.value === 'sticky' && halfTyped) {
     stickyLoading.value = false
     return
@@ -301,6 +300,8 @@ const copyFormats = computed(() => {
 // prevents an async country/region response from wiping the saved city.
 const PREF_KEY = `pal-builder:${id}`
 let initialized = false
+// Without an answer to one of its calls the whole form stays locked until a reload: two more tries for each.
+const TRY = { retry: 2, retryDelay: 1500 }
 onMounted(() => {
   watch(account, async (a) => {
     if (!a || initialized) return
@@ -309,7 +310,7 @@ onMounted(() => {
       let settings: Record<string, any> = a.builder_settings || {}
       configName.value = a.name
       if (editingListId) {
-        const list = await api.get<any>(API.proxies.listDetail(editingListId))
+        const list = await api.get<any>(API.proxies.listDetail(editingListId), TRY)
         if (String(list.proxy_account) !== id) throw new Error('Wrong proxy line')
         settings = { ...list, format: list.fmt, list_protocol: list.protocol }
         configName.value = list.name
@@ -329,10 +330,10 @@ onMounted(() => {
       listFormat.value = Number(settings.format) || 3
       if (country.value) {
         const query = new URLSearchParams({ proxy_type: a.proxy_type, account_id: id, country: country.value })
-        const r = await api.get<{ regions: string[] }>(`${API.proxies.regions}?${query}`)
+        const r = await api.get<{ regions: string[] }>(`${API.proxies.regions}?${query}`, TRY)
         regions.value = r.regions || []
         query.set('region', region.value)
-        const c = await api.get<{ cities: string[]; city_options?: {code: string; name: string}[] }>(`${API.proxies.cities}?${query}`)
+        const c = await api.get<{ cities: string[]; city_options?: {code: string; name: string}[] }>(`${API.proxies.cities}?${query}`, TRY)
         cities.value = c.cities || []
         cityLabels.value = Object.fromEntries((c.city_options || []).map(c => [c.code, c.name]))
         // Preserve a saved selector even if the provider's catalog changed.
@@ -349,14 +350,15 @@ onMounted(() => {
   }, { immediate: true })
 })
 watch(ttl, (v) => {
-  if (v == null) return
+  // Emptied to type another number: it stays empty. Taken for a 1, "45" became "145", and that became 120.
+  if (typeof v !== 'number') return
   if (v > 120) ttl.value = 120
   else if (v < 1) ttl.value = 1
 })
 function settingsPayload() {
   return {
     country: country.value, region: region.value, city: city.value,
-    session_mode: sessionMode.value, session_lifetime: ttl.value,
+    session_mode: sessionMode.value, session_lifetime: ttl.value || null,
     protocol: proto.value, list_protocol: listProtocol.value,
     count: listCount.value, format: listFormat.value,
   }
@@ -420,7 +422,7 @@ async function testProxy() {
   testError.value = ''; testResult.value = ''; testing.value = true
   try {
     const r = await api.post<{ ip: string }>(API.proxies.test(id), {
-      country: country.value, region: region.value, city: city.value, session_mode: sessionMode.value, session_lifetime: ttl.value,
+      country: country.value, region: region.value, city: city.value, session_mode: sessionMode.value, session_lifetime: ttl.value || null,
     })
     testResult.value = r.ip
   } catch (e: any) {
@@ -443,7 +445,7 @@ function listPayload() {
   return {
     count: listCount.value, format: listFormat.value, protocol: listProtocol.value,
     country: country.value, region: region.value, city: city.value,
-    session_mode: sessionMode.value, session_lifetime: ttl.value,
+    session_mode: sessionMode.value, session_lifetime: ttl.value || null,
   }
 }
 async function generateList() {
@@ -751,21 +753,12 @@ function downloadList() {
       <div class="flex flex-wrap items-center justify-between gap-2">
         <h2 class="text-lg font-bold text-fg">{{ t('builder.usage') }}</h2>
         <div class="text-sm text-muted">
-          {{ totalGb.toFixed(2) }} GB · <span class="text-brand font-semibold">${{ totalCost.toFixed(2) }}</span> · {{ t('builder.last30') }}
+          <bdi>{{ usage ? totalGb.toFixed(2) + ' GB' : '…' }}</bdi> · <span class="text-brand font-semibold">{{ usage ? '$' + totalCost.toFixed(2) : '…' }}</span> · {{ t('builder.last30') }}
         </div>
       </div>
-      <div v-if="usageDays.length" class="mt-5 flex h-40 items-end gap-1">
-        <div v-for="d in usageDays" :key="d.date" class="group relative flex-1">
-          <div
-            class="w-full rounded-t bg-brand/70 transition hover:bg-brand"
-            :style="{ height: `${Math.max(2, (Number(d.gb) / maxGb) * 100)}%` }"
-          />
-          <div class="pointer-events-none absolute bottom-full left-1/2 z-10 mb-1 hidden -translate-x-1/2 whitespace-nowrap rounded-lg border border-line bg-surface px-2 py-1 text-xs text-fg shadow group-hover:block">
-            {{ d.date }} · {{ Number(d.gb).toFixed(2) }} GB · ${{ Number(d.cost).toFixed(2) }}
-          </div>
-        </div>
-      </div>
-      <p v-else class="mt-4 text-sm text-muted">{{ t('builder.noUsage') }}</p>
+      <!-- the chart of the overview: bars that can be seen, and its own "No usage yet" -->
+      <UsageChart v-if="usage" :days="usageDays" class="mt-5" />
+      <Spinner v-else />
     </div>
     </fieldset>
   </div>

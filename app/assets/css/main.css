@@ -231,3 +231,6 @@
   0% { background-position: 200% 0; }
   100% { background-position: -200% 0; }
 }
+
+/* Code reads from left to right, also on an Arabic, Hebrew or Persian page. */
+[dir='rtl'] :is(code, pre) { direction: ltr; unicode-bidi: isolate; }

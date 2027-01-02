@@ -26,9 +26,6 @@ const nav = computed(() => [
 const { balance } = useWallet()
 
 const open = ref(false)
-// Dismiss the "preparing your dashboard" interstitial once we're here.
-// Approved resellers belong in the reseller panel, not the retail dashboard —
-// bounce them to /reseller (catch-all for reload / bookmark / Google login).
 // Top-ups not reported to analytics yet (see composables/useConversions.ts):
 // asked on every load, and again when the customer comes back to the tab —
 // which is what someone who just paid from a wallet app does. At most once a
@@ -46,12 +43,18 @@ onMounted(() => {
 })
 onBeforeUnmount(() => document.removeEventListener('visibilitychange', checkConversions))
 
+// Dismiss the "preparing your dashboard" interstitial once we're here.
+// An approved reseller who comes in by the front door (Google sign-in, a bookmark) belongs in the reseller panel. Whoever
+// comes over from there, or opens a page further in, stays: their own lines and the support are only here.
+const { load, isApprovedReseller } = useResellerStatus()
 onMounted(async () => {
   useAuthLoading().stop()
-  const { load } = useResellerStatus()
+  const from = String(router.options.history.state.back || '')
   const s = await load()
-  if (s?.approved) router.replace(localePath('/reseller'))
+  if (s?.approved && router.currentRoute.value.path === localePath('/dashboard') && !/^\/(?:reseller|dashboard)(?:[/?]|$)/.test(from)) router.replace(localePath('/reseller'))
 })
+/** What could not be loaded, also not after a few tries (composables/useCachedData.ts). */
+const missing = useState<string[]>('panel_missing', () => [])
 // A session that ends on its own (not through a Log out button) goes to sign-in.
 useSessionGuard()
 function logout() {
@@ -70,7 +73,7 @@ function logout() {
       <div class="flex h-16 items-center border-b border-line px-5">
         <NuxtLink :to="localePath('/')" class="flex items-center gap-2.5">
           <LogoMark :size="30" alt="CozyProxy" />
-          <span class="text-[18px] font-bold tracking-tight text-fg">Proxy<span class="text-brand">Pal</span></span>
+          <span class="text-[18px] font-bold tracking-tight text-fg">Cozy<span class="text-brand">Proxy</span></span>
         </NuxtLink>
       </div>
 
@@ -91,6 +94,7 @@ function logout() {
       </nav>
 
       <div class="mt-auto space-y-2 border-t border-line p-3">
+        <NuxtLink v-if="isApprovedReseller" :to="localePath('/reseller')" class="flex w-full items-center gap-3 rounded-xl px-4 py-2.5 text-sm text-muted transition hover:bg-surface-2 hover:text-fg" @click="open = false">🔁 {{ t('reseller.openPanel') }}</NuxtLink>
         <button
           class="flex w-full items-center gap-3 rounded-xl px-4 py-2.5 text-sm text-muted transition hover:bg-surface-2 hover:text-fg"
           @click="logout"
@@ -129,7 +133,8 @@ function logout() {
           <LangSwitcher />
         </div>
       </header>
-      <main class="flex-1 p-5 lg:p-8">
+      <main class="flex-1 p-5 pb-24 lg:p-8 lg:pb-24">
+        <p v-if="missing.length" role="alert" class="mb-5 flex flex-wrap items-center gap-x-4 gap-y-1 rounded-lg border border-line bg-surface px-4 py-3 text-sm font-semibold text-fg">{{ t('panel.notLoaded') }}<button type="button" class="text-brand underline underline-offset-4" @click="refreshNuxtData([...missing])">{{ t('panel.tryAgain') }}</button></p>
         <slot />
       </main>
     </div>

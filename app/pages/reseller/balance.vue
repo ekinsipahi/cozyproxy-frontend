@@ -11,16 +11,17 @@ const summary = useShownReseller()
 useSeoMeta({ title: () => `${t('reseller.navBalance')} — ${t('brand')}` })
 
 interface Txn { id: string; kind: string; amount_usd: string; balance_after: string; description: string; subuser_ref: string; created_at: string }
-const { data: txData } = useCachedData<{ transactions: Txn[] }>('reseller-txns', () =>
-  api.get<{ transactions: Txn[] }>(API.reseller.transactions).catch(() => ({ transactions: [] })),
+const { data: txData, status: txStatus } = useCachedData<{ transactions: Txn[] }>('reseller-txns', () =>
+  api.get<{ transactions: Txn[] }>(API.reseller.transactions),
 )
 const txns = computed(() => txData.value?.transactions || [])
 
 onMounted(() => load(true))
 
 const ladder = computed(() => summary.value?.rate_ladder || [])
-const balance = computed(() => Number(summary.value?.balance_usd || 0))
-const lifetime = computed(() => Number(summary.value?.lifetime_deposited_usd || 0))
+/** An amount that is not known yet is no zero (components/WalletAmount.vue). */
+const balance = computed(() => (summary.value ? Number(summary.value.balance_usd || 0) : null))
+const lifetime = computed(() => (summary.value ? Number(summary.value.lifetime_deposited_usd || 0) : null))
 
 function fmtDate(d: string) {
   return new Date(d).toLocaleString('en-US', { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' })
@@ -37,11 +38,11 @@ const fmtUsd = (v: string | number) => Number(v).toLocaleString('en-US', { maxim
       <div class="card relative overflow-hidden">
         <div class="pointer-events-none absolute inset-0 bg-[radial-gradient(80%_120%_at_100%_0%,rgba(213,116,85,0.10),transparent)]" />
         <div class="text-sm text-muted">{{ t('reseller.balance') }}</div>
-        <div class="mt-2 text-3xl font-extrabold gradient-text"><WalletAmount :value="summary ? balance : null" /></div>
+        <div class="mt-2 text-3xl font-extrabold gradient-text"><WalletAmount :value="balance" /></div>
       </div>
       <div class="card">
         <div class="text-sm text-muted">{{ t('reseller.lifetimeDeposited') }}</div>
-        <div class="mt-2 text-3xl font-extrabold text-fg"><WalletAmount :value="summary ? lifetime : null" /></div>
+        <div class="mt-2 text-3xl font-extrabold text-fg"><WalletAmount :value="lifetime" /></div>
       </div>
       <div class="card">
         <div class="text-sm text-muted">{{ t('reseller.rate') }}</div>
@@ -82,7 +83,8 @@ const fmtUsd = (v: string | number) => Number(v).toLocaleString('en-US', { maxim
     <!-- Transactions -->
     <h2 class="mt-8 text-lg font-bold text-fg">{{ t('reseller.transactions') }}</h2>
     <div class="mt-3 card overflow-hidden p-0">
-      <p v-if="!txns.length" class="p-4 text-sm text-muted">{{ t('reseller.noTx') }}</p>
+      <Spinner v-if="txStatus === 'pending' && !txData" />
+      <p v-else-if="!txns.length" class="p-4 text-sm text-muted">{{ t('reseller.noTx') }}</p>
       <div v-else class="divide-y divide-line">
         <div v-for="tx in txns" :key="tx.id" class="flex items-center justify-between gap-3 px-4 py-3">
           <div class="min-w-0">
@@ -90,7 +92,7 @@ const fmtUsd = (v: string | number) => Number(v).toLocaleString('en-US', { maxim
             <div class="text-xs text-muted">{{ fmtDate(tx.created_at) }}<span v-if="tx.subuser_ref"> · {{ tx.subuser_ref }}</span></div>
           </div>
           <div class="text-right">
-            <div class="text-sm font-bold" :class="kindColor(tx.kind)">{{ Number(tx.amount_usd) >= 0 ? '+' : '' }}${{ Number(tx.amount_usd).toFixed(2) }}</div>
+            <div class="text-sm font-bold" :class="kindColor(tx.kind)">{{ Number(tx.amount_usd) >= 0 ? '+' : '-' }}${{ Math.abs(Number(tx.amount_usd)).toFixed(2) }}</div>
             <div class="text-xs text-muted">${{ Number(tx.balance_after).toFixed(2) }}</div>
           </div>
         </div>

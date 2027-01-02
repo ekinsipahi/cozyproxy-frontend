@@ -13,7 +13,7 @@ interface Summary {
   traffic: { today: Period; yesterday: Period; last30: Period; all_time: Period }
   daily: Day[]
 }
-const { data: summary, status: sumStatus } = useCachedData<Summary | null>('summary', () => api.get<Summary>(API.proxies.summary).catch(() => null))
+const { data: summary, status: sumStatus } = useCachedData<Summary>('summary', () => api.get<Summary>(API.proxies.summary))
 const loading = computed(() => sumStatus.value === 'pending' && !summary.value)
 
 const days = computed(() => summary.value?.daily || [])
@@ -44,8 +44,8 @@ const rows = computed(() => {
       <div class="flex flex-wrap items-center justify-between gap-2">
         <h2 class="text-lg font-bold text-fg">{{ t('panel.trafficConsumption') }}</h2>
         <span class="text-sm text-muted">
-          {{ fmtGb(summary?.traffic.last30.gb || 0) }} ·
-          <span class="font-semibold text-brand">${{ Number(summary?.traffic.last30.cost || 0).toFixed(2) }}</span> ·
+          <bdi>{{ summary?.traffic.last30.gb == null ? '…' : fmtGb(summary?.traffic.last30.gb) }}</bdi> ·
+          <span class="font-semibold text-brand">{{ summary?.traffic.last30.cost == null ? '…' : '$' + Number(summary?.traffic.last30.cost).toFixed(2) }}</span> ·
           {{ t('panel.in30') }}
         </span>
       </div>
@@ -58,7 +58,7 @@ const rows = computed(() => {
       <div class="divide-y divide-line">
         <div v-for="r in rows" :key="r.label" class="flex items-center justify-between py-4">
           <span class="text-sm text-muted">{{ r.label }}</span>
-          <span class="text-sm font-medium text-fg">{{ fmtGb(r.p?.gb || 0) }} · <span class="text-brand">${{ Number(r.p?.cost || 0).toFixed(2) }}</span></span>
+          <span dir="ltr" class="text-sm font-medium text-fg">{{ r.p?.gb == null ? '…' : fmtGb(r.p?.gb) }} · <span class="text-brand">{{ r.p?.cost == null ? '…' : '$' + Number(r.p?.cost).toFixed(2) }}</span></span>
         </div>
       </div>
     </div>

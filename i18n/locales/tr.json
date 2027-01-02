@@ -114,6 +114,8 @@
     "configSaveError": "Değişiklikleriniz kaydedilemedi. Lütfen yeniden deneyin."
   },
   "panel": {
+    "notLoaded": "Bu sayfanın bir bölümü yüklenemedi.",
+    "tryAgain": "Yeniden dene",
     "dashboard": "Panel",
     "create": "Proxy oluştur",
     "myProxies": "Proxy'lerim",
@@ -184,11 +186,11 @@
     "tierExplainBody": "GB fiyatını en büyük tek seferlik yüklemen belirler — tek seferde ne kadar çok yüklersen her GB o kadar ucuzlar ve kalıcı olarak kilitlenir. 5 kademe: $0, $40, $180, $600, $1,800.",
     "tierExplainCumulative": "Tek seferde $1,000 yükle, mod KÜMÜLATİF'e geçsin: sonrasında yüklediğin her dolar toplam $1,800 hedefine sayılır — orada GB $1.04/GB (Residential (Ev))'ye düşer ve sonsuza dek kilitlenir.",
     "nextTierCumul": "${amount} daha yükle (toplam) → ${rate}/GB",
-    "depositCol": "Deposit",
-    "youAreHere": "You're here",
-    "unlockNext": "One top-up of ${amount} unlocks the next tier",
-    "levelUpTitle": "Level up! 🎉",
-    "levelUpBody": "You reached Tier {n} of {total} — a cheaper per-GB rate, locked in for good.",
+    "depositCol": "Yükleme",
+    "youAreHere": "Buradasın",
+    "unlockNext": "Tek seferde ${amount} yükleyince bir sonraki tier açılır",
+    "levelUpTitle": "Seviye atladın! 🎉",
+    "levelUpBody": "Tier {n}/{total} seviyesine ulaştın: GB başı daha ucuz fiyat, kalıcı olarak senin.",
     "balanceLoading": "Bakiyen yükleniyor…",
     "invoices": "Faturalar"
   },
@@ -253,7 +255,7 @@
     "rateTitle": "Rate limit",
     "rateBody": "Hesap başına dakikada 120 istek, tüm anahtarlar birlikte. Aşarsan 429 döner.",
     "errorsTitle": "Hatalar",
-    "depositNote": "You need to add credit to your wallet before you can create an API key."
+    "depositNote": "API anahtarı oluşturabilmek için önce cüzdanına bakiye yüklemen gerekir."
   },
   "support": {
     "title": "Destek",

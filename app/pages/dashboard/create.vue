@@ -13,13 +13,13 @@ useSeoMeta({ title: () => `${t('panel.create')} — ${t('brand')}` })
 interface Tier { min_gb: string; price_per_gb: string }
 interface ProxyType { slug: string; name: string; tagline: string; tiers: Tier[]; min_open_usd?: string }
 
-const { data: proxyTypes, status: typesStatus } = useCachedData<ProxyType[]>('ptypes', () => api.get<ProxyType[]>(API.billing.proxyTypes))
-const { data: avail } = useCachedData<{ available: string[] }>('avail-types', () =>
-  api.get<{ available: string[] }>(API.proxies.availableTypes).catch(() => ({ available: [] as string[] })),
+const { data: proxyTypes, status: typesStatus } = useCachedData<ProxyType[]>('ptypes', () => api.get<ProxyType[]>(API.billing.proxyTypes), { keep: 600_000 })
+const { data: avail, status: availStatus } = useCachedData<{ available: string[] }>('avail-types', () =>
+  api.get<{ available: string[] }>(API.proxies.availableTypes), { keep: 600_000 },
 )
 // Shared wallet (composables/useWallet.ts). Until it is known this page shows
 // a spinner: "add credit first" must never be said to someone who has credit.
-const { balance: walletBalance, known: walletKnown } = useWallet()
+const { balance: walletBalance, known: walletKnown, refresh: refreshWallet } = useWallet()
 const available = computed(() => avail.value?.available || [])
 const balance = computed(() => walletBalance.value ?? 0)
 // A line is funded from wallet credit, so require a positive balance first.
@@ -55,6 +55,7 @@ const endpointName = ref('')
 const creating = ref('')
 const error = ref('')
 async function create(slug: string) {
+  if (creating.value) return // one at a time: each of them opens a line and takes money
   error.value = ''; creating.value = slug
   try {
     const acc = await api.post<{ id: string }>(API.proxies.enable, {
@@ -62,9 +63,13 @@ async function create(slug: string) {
       name: endpointName.value,
     })
     track('create_proxy', { proxy_type: slug })
+    refreshWallet() // the line starts with a little traffic, paid from the balance
     await router.push(localePath(`/dashboard/proxy/${acc.id}`))
   } catch (e: any) {
-    error.value = e?.data?.detail || e?.data?.error || e?.data?.message || 'Could not create the proxy line.'
+    // Without an answer the line may be open all the same, and paid.
+    error.value = e?.data?.detail || e?.data?.error || e?.data?.message
+      || ((e?.statusCode ?? 500) < 500 ? 'Could not create the proxy line.' : 'No answer came. The line may be there all the same: look at "My proxies" before you try again.')
+    refreshWallet()
     creating.value = ''
   }
 }
@@ -97,7 +102,7 @@ async function create(slug: string) {
       </div>
     </div>
 
-    <div v-if="!walletKnown || (typesStatus === 'pending' && !proxyTypes)" class="mt-8 card"><Spinner /></div>
+    <div v-if="!walletKnown || (typesStatus === 'pending' && !proxyTypes) || (availStatus === 'pending' && !avail)" class="mt-8 card"><Spinner /></div>
 
     <div v-else-if="!types.length" class="mt-8 card max-w-lg text-center">
       <div class="text-3xl">🛠️</div>
@@ -115,7 +120,7 @@ async function create(slug: string) {
 
         <!-- Affordable → create. Not affordable (ANY type, residential included) →
              a clear 'Add credit / Add $X more' CTA, never a mystery greyed button. -->
-        <button v-if="canOpen(pt)" :disabled="creating === pt.slug" class="btn-primary mt-3 w-full disabled:opacity-60" @click="create(pt.slug)">
+        <button v-if="canOpen(pt)" :disabled="!!creating" class="btn-primary mt-3 w-full disabled:opacity-60" @click="create(pt.slug)">
           {{ creating === pt.slug ? t('panel.creating') : t('panel.configure2') }}
         </button>
         <NuxtLink v-else :to="localePath('/dashboard/balance')" class="btn-ghost mt-3 w-full border border-line !bg-surface-2">

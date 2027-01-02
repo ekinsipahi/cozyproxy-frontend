@@ -19,7 +19,7 @@ export interface ReceiptList { customer: { email: string; name: string }; receip
 export function useReceipts() {
   const api = useApi()
   return useCachedData<ReceiptList>('receipts', () =>
-    api.get<ReceiptList>(API.payments.receipts).catch(() => ({ customer: { email: '', name: '' }, receipts: [] })),
+    api.get<ReceiptList>(API.payments.receipts),
   )
 }
 

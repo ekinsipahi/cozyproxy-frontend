@@ -13,7 +13,7 @@ const offers = useOffer()
 function safeNext(): string | null {
   const raw = route.query.next
   const s = typeof raw === 'string' ? raw : Array.isArray(raw) ? raw[0] : ''
-  return s && /^\/(?![/\\])/.test(s) ? s : null
+  return s && /^\/(?![/\\])\S*$/.test(s) ? s : null
 }
 
 const loading = ref(false)

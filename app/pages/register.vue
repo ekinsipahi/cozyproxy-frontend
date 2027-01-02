@@ -14,7 +14,7 @@ const route = useRoute()
 function safeNext(): string | null {
   const raw = route.query.next
   const s = typeof raw === 'string' ? raw : Array.isArray(raw) ? raw[0] : ''
-  return s && /^\/(?![/\\])/.test(s) ? s : null
+  return s && /^\/(?![/\\])\S*$/.test(s) ? s : null
 }
 
 // Somebody who began on a public page need not type it twice (components/StartForm.vue says how it gets here).
@@ -110,6 +110,6 @@ async function submit() {
         </p>
       </div>
     </form>
-    <p class="pp-soft mt-6">{{ t('auth.haveAccount') }} <NuxtLink :to="localePath('/login')" class="pp-link">{{ t('auth.signIn') }}</NuxtLink></p>
+    <p class="pp-soft mt-6">{{ t('auth.haveAccount') }} <NuxtLink :to="{ path: localePath('/login'), query: safeNext() ? { next: safeNext() } : {} }" class="pp-link">{{ t('auth.signIn') }}</NuxtLink></p>
   </DoorCard>
 </template>

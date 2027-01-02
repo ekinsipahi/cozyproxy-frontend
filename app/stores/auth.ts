@@ -31,8 +31,16 @@ export const useAuthStore = defineStore('auth', () => {
   // panel layouts' session guard (useSessionGuard) then leaves the navigation
   // to that button, and only steps in when a session ends by itself.
   const leaving = useState<boolean>('auth_leaving', () => false)
+  // Which session this is: an answer to a question of the one before is dropped (see composables/useApi.ts).
+  const session = useState<number>('auth_session', () => 0)
+
+  /** The key this tab is signed in with. */
+  let mine = refreshCookie.value
 
   function setTokens(access: string | null, refresh: string | null) {
+    mine = refresh
+    forgetCustomer() // another session begins, or this one ends (composables/useCachedData.ts)
+    session.value++
     if (access) leaving.value = false
     token.value = access
     accessCookie.value = access
@@ -43,7 +51,7 @@ export const useAuthStore = defineStore('auth', () => {
     const api = useApi()
     const data = await api.post<any>(API.auth.login, { email, password, turnstile_token: turnstileToken })
     setTokens(data.access ?? data.access_token ?? null, data.refresh ?? data.refresh_token ?? null)
-    await fetchMe()
+    fetchMe() // not waited for: whoever is signed in does not stand at the form until the name is in
   }
 
   // `offer` / `attribution`: set when the visitor arrived through an ad landing
@@ -62,7 +70,7 @@ export const useAuthStore = defineStore('auth', () => {
     const data = await api.post<any>(API.auth.google, { access_token: accessToken, ...extra })
     setTokens(data.access ?? data.access_token ?? null, data.refresh ?? data.refresh_token ?? null)
     if (data.user) user.value = data.user
-    if (!user.value) await fetchMe()
+    fetchMe() // Google's answer holds the e-mail only: name and number come from here
     return data
   }
 
@@ -85,14 +93,16 @@ export const useAuthStore = defineStore('auth', () => {
     // here on `!token` is what made a reload look like a sign-out.
     if (!token.value && !refreshCookie.value) return
     const api = useApi()
+    const mine = session.value
     try {
-      user.value = await api.get<User>(API.auth.me)
+      const me = await api.get<User>(API.auth.me, { retry: 1, retryDelay: 1500 }) // asked once a visit: one more try
+      if (session.value === mine) user.value = me
     } catch (e: any) {
       // Only a real auth failure ends the session. useApi has already tried the
       // refresh by this point, so a 401/403 here means the refresh token is dead.
       // A network blip or a 5xx must never sign someone out.
       const status = e?.response?.status ?? e?.statusCode
-      if (status === 401 || status === 403) logout({ ended: true })
+      if ((status === 401 || status === 403) && session.value === mine) logout({ ended: true })
     }
   }
 
@@ -102,6 +112,23 @@ export const useAuthStore = defineStore('auth', () => {
     leaving.value = opts?.ended !== true
     setTokens(null, null)
     user.value = null
+  }
+
+  // Signed out in another tab: the cookies are gone for this one too, so what it still holds in memory goes as well.
+  // The browser's own list has the last word. Without cookieStore (Safari before 18.4, Firefox before 140) Nuxt also
+  // reports the cookie as empty for a moment while somebody signs in, and that must not throw them out again.
+  if (import.meta.client) {
+    watch(refreshCookie, (key) => {
+      // Another key than ours: while this tab slept, somebody else signed in in the next one. Start over as them.
+      if (key && mine && key !== mine) return location.reload()
+      if (key) mine = key
+      else if (isAuthenticated.value && !document.cookie.includes('pal_refresh=')) logout({ ended: true })
+    })
+    // A tab that slept can have missed the news: it looks for itself when somebody opens it again.
+    document.addEventListener('visibilitychange', () => {
+      const key = document.cookie.split('; ').find(c => c.startsWith('pal_refresh='))?.split('=')[1]
+      if (document.visibilityState === 'visible' && key && mine && decodeURIComponent(key) !== mine) location.reload()
+    })
   }
 
   return {

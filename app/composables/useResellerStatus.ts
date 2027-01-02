@@ -1,12 +1,15 @@
 import { API } from '~/config/api'
 
 /**
- * Shared reseller status — the gate that decides panel routing.
+ * Shared reseller status: the gate that decides which panel somebody sees.
  *
- * GET /reseller/panel/summary returns {is_reseller, approved, status, ...} for
- * ANY authenticated user (is_reseller=false + status="none" when they've never
- * applied). The result is cached in useState so the whole app (middleware,
- * layout redirect, pages) shares ONE fetch per session.
+ * GET /reseller/panel/summary answers {is_reseller, approved, status, ...} for
+ * ANY signed-in user (is_reseller=false and status="none" for somebody who never
+ * applied). The answer is kept in useState, so the middleware, the layouts and
+ * the pages share one.
+ *
+ * `null` means "not known", never "no reseller". A question without an answer
+ * keeps what was known, and nobody is sent to the application page for it.
  */
 export interface ResellerSummary {
   is_reseller: boolean
@@ -25,6 +28,11 @@ export interface ResellerSummary {
   rate_ladder?: { level: number; min_deposit: string; rate: string; current: boolean }[]
 }
 
+// In the browser only: the question that is on its way, so that two askers share one answer.
+let asking: Promise<ResellerSummary | null> | null = null
+let next: ReturnType<typeof setTimeout> | undefined // the next one, after a question without an answer
+let missed = 0 // how many of those in a row
+
 export function useResellerStatus() {
   const state = useState<ResellerSummary | null>('reseller_summary', () => null)
 
@@ -32,16 +40,31 @@ export function useResellerStatus() {
     if (state.value && !force) return state.value
     const auth = useAuthStore()
     if (!auth.isAuthenticated) return null
+    if (asking && !force) return asking
     const api = useApi()
-    try {
-      state.value = await api.get<ResellerSummary>(API.reseller.summary)
-    } catch {
-      state.value = null
-    }
-    return state.value
+    const mine: Promise<ResellerSummary | null> = api.get<ResellerSummary>(API.reseller.summary)
+      // a later question, or another customer, makes this answer worthless
+      .then((answer) => { if (asking === mine) { state.value = answer; missed = 0 } }, (e: any) => {
+        // What is known stays, but it may be old by now: GB have just been bought, or a reseller stands in the dashboard
+        // without the link to their panel. So it is asked again soon, a few times at most.
+        if (asking !== mine || missed >= 4 || (e?.statusCode ?? 500) < 500) return
+        clearTimeout(next)
+        next = setTimeout(() => { if (!asking) load(true) }, 2000 * 2 ** missed++)
+      })
+      .then(() => { if (asking === mine) asking = null; return state.value })
+    asking = mine
+    return mine
   }
 
   const isApprovedReseller = computed(() => !!state.value?.approved)
 
   return { summary: state, load, isApprovedReseller }
+}
+
+/** Another customer begins (forgetCustomer in useCachedData.ts). */
+export function forgetReseller() {
+  asking = null
+  clearTimeout(next)
+  missed = 0
+  useState<ResellerSummary | null>('reseller_summary', () => null).value = null
 }

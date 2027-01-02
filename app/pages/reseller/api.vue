@@ -13,22 +13,25 @@ const base = `${useSiteURL().origin}${API_BASE}/reseller/v1`
 
 interface KeyMeta { has_api_key: boolean; prefix: string; created_at: string | null; last_used_at: string | null }
 const { data: keyMeta, refresh: refreshKey } = useCachedData<KeyMeta>('reseller-key', () =>
-  api.get<KeyMeta>(API.reseller.apiKey).catch(() => ({ has_api_key: false, prefix: '', created_at: null, last_used_at: null })),
-  { poll: 0 },
+  api.get<KeyMeta>(API.reseller.apiKey),
 )
 
 const rawKey = ref('')
 const rotating = ref(false)
+const keyErr = ref('')
 async function rotateKey() {
   if (keyMeta.value?.has_api_key && !confirm(t('reseller.rotateConfirm'))) return
   rotating.value = true
+  keyErr.value = ''
   try {
     const r = await api.post<{ key: string }>(API.reseller.apiKey, {})
     rawKey.value = r.key
-    await Promise.all([refreshKey(), load(true)])
-  } finally {
-    rotating.value = false
+  } catch (e: any) {
+    keyErr.value = e?.data?.detail || t('builder.configSaveError')
   }
+  // After an error too: the new key may be there all the same, and then the old one is dead.
+  await Promise.all([refreshKey(), load(true)])
+  rotating.value = false
 }
 
 const copiedId = ref('')
@@ -74,11 +77,12 @@ const curl = `curl ${base}/subusers \\\n  -H "Authorization: Bearer rsk_live_xxx
         <div v-if="keyMeta?.has_api_key" class="text-sm text-muted">
           <code class="font-semibold text-fg">{{ keyMeta.prefix }}…</code>
         </div>
-        <div v-else class="text-sm text-muted">{{ t('reseller.noKey') }}</div>
-        <button :disabled="rotating" class="btn-primary px-4 py-2 text-sm disabled:opacity-60" @click="rotateKey">
+        <div v-else class="text-sm text-muted">{{ keyMeta ? t('reseller.noKey') : '…' }}</div>
+        <button :disabled="rotating || !keyMeta" class="btn-primary px-4 py-2 text-sm disabled:opacity-60" @click="rotateKey">
           {{ rotating ? '…' : (keyMeta?.has_api_key ? t('reseller.rotateKey') : t('reseller.generateKey')) }}
         </button>
       </div>
+      <p v-if="keyErr" class="mt-3 text-sm text-red-400" role="alert">{{ keyErr }}</p>
     </section>
 
     <!-- Base + auth -->

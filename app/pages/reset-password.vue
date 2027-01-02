@@ -22,7 +22,8 @@ async function submit() {
     await auth.confirmPasswordReset(uid.value, token.value, password.value)
     done.value = true
   } catch (e: any) {
-    error.value = e?.data?.detail || t('auth.resetInvalid')
+    // Without an answer the link may still be good.
+    error.value = e?.data?.detail || (e?.statusCode === 400 ? t('auth.resetInvalid') : 'No answer from the server. Please try again in a moment.')
   } finally {
     loading.value = false
   }

@@ -12,7 +12,7 @@ interface Row { id: string; name: string; country: string; status: string; alloc
 interface Payload { subusers: Row[]; total_spent_usd: string; balance_usd: string }
 
 const { data, status: st } = useCachedData<Payload>('reseller-usage', () =>
-  api.get<Payload>(API.reseller.usage).catch(() => ({ subusers: [], total_spent_usd: '0', balance_usd: '0' })),
+  api.get<Payload>(API.reseller.usage),
 )
 const rows = computed(() => [...(data.value?.subusers || [])].sort((a, b) => Number(b.spent_usd) - Number(a.spent_usd)))
 const totalUsed = computed(() => rows.value.reduce((n, r) => n + Number(r.used_gb), 0))
@@ -24,9 +24,9 @@ const totalUsed = computed(() => rows.value.reduce((n, r) => n + Number(r.used_g
     <p class="mt-1 text-sm text-muted">{{ t('reseller.usageSub') }}</p>
 
     <div class="mt-6 grid gap-4 sm:grid-cols-3">
-      <div class="card"><div class="text-sm text-muted">{{ t('reseller.totalSpent') }}</div><div class="mt-2 text-2xl font-extrabold text-fg">${{ Number(data?.total_spent_usd || 0).toFixed(2) }}</div></div>
-      <div class="card"><div class="text-sm text-muted">{{ t('reseller.totalUsed') }}</div><div class="mt-2 text-2xl font-extrabold text-fg">{{ totalUsed.toFixed(2) }} GB</div></div>
-      <div class="card"><div class="text-sm text-muted">{{ t('reseller.balance') }}</div><div class="mt-2 text-2xl font-extrabold gradient-text">${{ Number(data?.balance_usd || 0).toFixed(2) }}</div></div>
+      <div class="card"><div class="text-sm text-muted">{{ t('reseller.totalSpent') }}</div><div class="mt-2 text-2xl font-extrabold text-fg">{{ data?.total_spent_usd == null ? '…' : '$' + Number(data?.total_spent_usd).toFixed(2) }}</div></div>
+      <div class="card"><div class="text-sm text-muted">{{ t('reseller.totalUsed') }}</div><div class="mt-2 text-2xl font-extrabold text-fg">{{ data ? totalUsed.toFixed(2) + ' GB' : '…' }}</div></div>
+      <div class="card"><div class="text-sm text-muted">{{ t('reseller.balance') }}</div><div class="mt-2 text-2xl font-extrabold gradient-text">{{ data?.balance_usd == null ? '…' : '$' + Number(data?.balance_usd).toFixed(2) }}</div></div>
     </div>
 
     <div class="mt-6 card overflow-hidden p-0">

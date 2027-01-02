@@ -7,7 +7,7 @@ const { t } = useI18n()
 const localePath = useLocalePath()
 const router = useRouter()
 const api = useApi()
-const { load } = useResellerStatus()
+const { summary: state, load } = useResellerStatus()
 const summary = useShownReseller()
 
 useSeoMeta({ title: () => `${t('reseller.applyTitle')} — ${t('brand')}` })
@@ -15,12 +15,16 @@ useSeoMeta({ title: () => `${t('reseller.applyTitle')} — ${t('brand')}` })
 const companyName = ref('')
 const note = ref('')
 const submitting = ref(false)
+useSessionGuard() // no panel around this page, so it looks after the end of the session itself
 const error = ref('')
 
-const status = computed(() => summary.value?.status || 'none')
+/** Asked, with or without an answer. Until then neither the form nor a verdict stands here. */
+const asked = ref(false)
+const status = computed(() => summary.value?.status || (asked.value ? 'none' : ''))
 
 onMounted(async () => {
   const known = await load(true)
+  asked.value = true
   if (known?.approved) router.replace(localePath('/reseller'))
 })
 
@@ -28,7 +32,8 @@ async function submit() {
   submitting.value = true
   error.value = ''
   try {
-    await api.post(API.reseller.apply, { company_name: companyName.value, note: note.value })
+    // What the server says about it stands at once. Were only the question after it to fail, the form would still be here.
+    state.value = await api.post<ResellerSummary>(API.reseller.apply, { company_name: companyName.value, note: note.value })
     await load(true)
   } catch (e: any) {
     error.value = e?.data?.detail || 'Could not submit your application.'
@@ -49,7 +54,8 @@ async function submit() {
     </div>
 
     <!-- Approved (edge: middleware normally redirects first) -->
-    <div v-if="status === 'approved'" class="mt-8 card text-center">
+    <Spinner v-if="!status" />
+    <div v-else-if="status === 'approved'" class="mt-8 card text-center">
       <p class="text-fg">{{ t('reseller.applyApproved') }}</p>
       <NuxtLink :to="localePath('/reseller')" class="btn-primary mt-4 inline-block px-5 py-2.5">{{ t('reseller.openPanel') }}</NuxtLink>
     </div>

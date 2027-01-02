@@ -33,6 +33,10 @@ let loaded = false
 let timer: ReturnType<typeof setTimeout> | null = null       // fast loop, only while OPEN
 let closedTimer: ReturnType<typeof setTimeout> | null = null // light loop, only while CLOSED
 let lastNotified = 0 // highest unread we've already RUNG for (separate from the badge)
+let gone = false     // the panel was left: an answer that comes now starts no loop again
+let turn = 0         // counts the messages sent: what was asked before one of them comes too late to show
+let lost = ''        // the message that did not go out, and the bubble that says why: it stays until the next one is sent
+let failed: ChatMessage | null = null
 const inputEl = ref<HTMLTextAreaElement | null>(null)
 const CLOSED_INTERVAL = 60000 // 60s base — deliberately slow; we are NOT going to sit on
                               // the server asking "are you there?" every few seconds.
@@ -64,7 +68,8 @@ function autoGrow() {
 }
 // Enter sends; Shift+Enter inserts a newline.
 function onInputKey(e: KeyboardEvent) {
-  if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); send() }
+  // while a Chinese or Japanese word is being put together, Return only takes the word
+  if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); send() }
 }
 
 // XSS-safe rich formatter: escape HTML, then **bold**, __underline__, and links.
@@ -125,12 +130,24 @@ function bubbleClass(role: string): string {
 // endless /api/assistant/ requests (and the 429s) when someone leaves the app open.
 function scheduleNext() {
   if (timer) { clearTimeout(timer); timer = null }
-  if (!open.value) return
+  if (gone || !open.value) return
   if (import.meta.client && document.visibilityState !== 'visible') return
   timer = setTimeout(poll, 5000)
 }
 
+/** The thread as the server has it. Not if it was asked for (`then`) before the last message: the reply would go away again. */
+function show(list: ChatMessage[], then: number) {
+  if (then !== turn || loading.value) return
+  // it did arrive, only its answer got lost on the way
+  if (failed && list.filter(m => m.role === 'user').pop()?.content === lost) {
+    failed = null
+    if (input.value === lost) input.value = ''
+  }
+  messages.value = failed ? [...list, failed] : list
+}
+
 async function poll() {
+  const then = turn
   try {
     const r = await api.get<ChatConv>(API.assistant.chat + '?seen=1')
     conv.value = r
@@ -145,7 +162,7 @@ async function poll() {
       }
       const grew = r.messages.length !== messages.value.length
         || newest(r.messages) !== newest(messages.value)
-      messages.value = r.messages
+      show(r.messages, then)
       // Only follow new replies if already at the bottom — never yank a user who
       // scrolled up to read history (the "↓ new" button lets them jump back).
       if (grew && atBottom.value) scrollBottom(true)
@@ -189,7 +206,7 @@ async function checkClosed(sound = true) {
 // on another tab still rings.
 function scheduleBadge() {
   if (closedTimer) { clearTimeout(closedTimer); closedTimer = null }
-  if (open.value) return          // open → the fast loop handles it, no alerting
+  if (gone || open.value) return  // open → the fast loop handles it, no alerting
   if (!conv.value?.id) return     // no conversation yet → nothing can arrive → don't poll
   const delay = CLOSED_INTERVAL + Math.floor(Math.random() * 15000) // 60–75s, jittered
   closedTimer = setTimeout(async () => { await checkClosed(true); scheduleBadge() }, delay)
@@ -199,19 +216,20 @@ async function toggle() {
   open.value = true
   anim.value = false
   requestAnimationFrame(() => { anim.value = true })
+  const then = turn
   if (!loaded) {
     loaded = true
     try {
       const r = await api.get<ChatConv>(API.assistant.chat + '?seen=1')
       conv.value = r
-      messages.value = r.messages || []
+      show(r.messages || [], then)
       unread.value = 0
     } catch { /* ignore */ }
   } else {
     unread.value = 0
     try {
       const r = await api.get<ChatConv>(API.assistant.chat + '?seen=1')
-      if (r.messages) messages.value = r.messages
+      if (r.messages) show(r.messages, then)
     } catch { /* ignore */ }
   }
   lastNotified = 0 // opening clears unread → reset the alert marker
@@ -225,6 +243,7 @@ async function send() {
   if (!text || loading.value) return
   messages.value.push({ role: 'user', content: text, created_at: new Date().toISOString() }) // optimistic
   input.value = ''
+  failed = null
   nextTick(autoGrow) // shrink the composer back after sending
   loading.value = true
   scrollBottom()
@@ -233,9 +252,13 @@ async function send() {
     conv.value = r
     if (r && r.messages) messages.value = r.messages // server truth (no sound: widget is open)
   } catch {
-    messages.value.push({ role: 'assistant', content: t('assistant.connError') })
+    failed = { role: 'assistant', content: t('assistant.connError') }
+    messages.value.push(failed)
+    input.value = lost = text // back in the box: the next look at the server takes it out of the thread
+    nextTick(autoGrow)
   } finally {
     loading.value = false
+    turn++
     scrollBottom()
   }
 }
@@ -258,11 +281,15 @@ function onVisibility() {
   } else if (open.value) {
     scheduleNext()      // resume the fast loop when the tab comes back
   } else {
-    checkClosed(true).then(scheduleBadge) // catch up on return, then keep the loop alive
+    onFocus()
   }
 }
+// Catch up on return, then keep the loop alive. The browser reports a return twice (visible, focus), and some people
+// change tabs all day: one question for all of it, at most every 15 s.
+let looked = 0
 function onFocus() {
-  if (open.value) return
+  if (open.value || Date.now() - looked < 15_000) return
+  looked = Date.now()
   checkClosed(true).then(scheduleBadge)
 }
 
@@ -274,6 +301,7 @@ onMounted(() => {
   checkClosed(false).then(scheduleBadge)
 })
 onBeforeUnmount(() => {
+  gone = true
   if (timer) { clearTimeout(timer); timer = null }
   if (closedTimer) { clearTimeout(closedTimer); closedTimer = null }
   document.removeEventListener('visibilitychange', onVisibility)
@@ -282,7 +310,8 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <div class="fixed bottom-5 right-5 z-[9999]">
+  <!-- right to left the sidebar stands on the right from lg on, and "Log out" would lie under the button -->
+  <div class="fixed bottom-5 right-5 z-[9999] lg:rtl:left-5 lg:rtl:right-auto">
     <!-- Panel -->
     <div
       v-if="open"

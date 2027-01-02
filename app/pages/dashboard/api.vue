@@ -25,8 +25,7 @@ interface ApiKey {
 
 const { data: keysData, refresh: refreshKeys, status: keysStatus } = useCachedData<{ keys: ApiKey[] }>(
   'api-keys',
-  () => api.get<{ keys: ApiKey[] }>(API.apiKeys.list).catch(() => ({ keys: [] })),
-  { poll: 0 },
+  () => api.get<{ keys: ApiKey[] }>(API.apiKeys.list),
 )
 const keys = computed(() => (keysData.value?.keys || []).filter(k => !k.revoked))
 
@@ -50,14 +49,18 @@ async function createKey() {
   }
 }
 
+let going = 0 // keys being revoked: the list is asked anew after the last one, any earlier it would bring the others back
 async function revokeKey(k: ApiKey) {
   if (!confirm(t('apiDocs.revokeConfirm'))) return
+  createErr.value = ''
   keysData.value = { keys: (keysData.value?.keys || []).filter(x => x.id !== k.id) }
+  going++
   try {
     await api.del(API.apiKeys.revoke(k.id))
-  } catch {
-    await refreshKeys()
+  } catch (e: any) {
+    createErr.value = e?.data?.detail || t('builder.configSaveError') // the key is back in the list, and it still works
   }
+  if (!--going) await refreshKeys()
 }
 
 // --- Copy helper ---

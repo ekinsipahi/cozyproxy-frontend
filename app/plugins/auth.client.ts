@@ -1,11 +1,11 @@
 /**
- * On app start (client), if a session cookie exists but the user object isn't
- * loaded yet, fetch it — so the navbar reflects the logged-in state after a
- * reload and protected pages have the user available.
+ * A session cookie is there but the person behind it is not loaded yet: fetch them, so the panel can show their name and
+ * address. Only once the page stands. The server sends it without a name, so a name that is known any earlier does not
+ * match what the server sent, and waiting for the answer here would keep every button of the panel dead until it is in.
  */
-export default defineNuxtPlugin(async () => {
+export default defineNuxtPlugin((nuxtApp) => {
   const auth = useAuthStore()
-  if (auth.isAuthenticated && !auth.user) {
-    await auth.fetchMe()
-  }
+  nuxtApp.hooks.hookOnce('app:suspense:resolve', () => {
+    if (auth.isAuthenticated && !auth.user) auth.fetchMe()
+  })
 })

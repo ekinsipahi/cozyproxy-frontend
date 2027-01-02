@@ -33,7 +33,7 @@ useSeoMeta({ title: () => `${t('panel.dashboard')} — ${t('brand')}` })
 
 // Shared wallet (composables/useWallet.ts): `walletBalance` is null while unknown.
 const { wallet, balance: walletBalance, status: walletStatus } = useWallet()
-const { data: summary, status: sumStatus } = useCachedData<Summary | null>('summary', () => api.get<Summary>(API.proxies.summary).catch(() => null))
+const { data: summary, status: sumStatus } = useCachedData<Summary>('summary', () => api.get<Summary>(API.proxies.summary))
 // First-load spinner: only while we have nothing cached yet for either source.
 const loading = computed(() =>
   (sumStatus.value === 'pending' && !summary.value) || (walletStatus.value === 'pending' && !wallet.value),
@@ -85,7 +85,7 @@ let celebrateTimer: ReturnType<typeof setTimeout> | null = null
 function checkTierClimb() {
   if (!import.meta.client || !mounted.value) return
   const idx = tiers.value?.tier_index
-  if (!idx) return
+  if (!idx || !auth.user) return // whose step it is must be known: it is remembered per person
   const uid = String(auth.user?.id || auth.user?.email || 'anon')
   const key = `pal-tier-seen:${uid}`
   const prevRaw = localStorage.getItem(key)
@@ -102,14 +102,14 @@ function checkTierClimb() {
 onMounted(() => { mounted.value = true })
 // Fires only once BOTH the component is mounted AND the tier data is present, so the
 // sound + animation land together with the rendered card — never before (no SSR flash).
-watch([() => tiers.value?.tier_index, mounted], checkTierClimb, { immediate: true })
+watch([() => tiers.value?.tier_index, mounted, () => auth.user?.id], checkTierClimb, { immediate: true })
 onBeforeUnmount(() => { if (celebrateTimer) clearTimeout(celebrateTimer) })
 const stats = computed(() => [
-  { icon: '🌐', label: t('panel.activeProxies'), value: String(summary.value?.active_lines ?? 0), accent: false, sub: '', wallet: false },
-  { icon: '📦', label: t('panel.createdProxies'), value: String(summary.value?.created_lines ?? 0), accent: false, sub: '', wallet: false },
+  { icon: '🌐', label: t('panel.activeProxies'), value: String(summary.value?.active_lines ?? '…'), accent: false, sub: '', wallet: false },
+  { icon: '📦', label: t('panel.createdProxies'), value: String(summary.value?.created_lines ?? '…'), accent: false, sub: '', wallet: false },
   // `wallet`: drawn by <WalletAmount> (a shimmer while the balance is unknown).
   { icon: '💳', label: t('dashboard.balance'), value: `$${balance.value.toFixed(2)}`, accent: true, sub: '', wallet: true },
-  { icon: '📉', label: t('panel.avgDailySpend'), value: `$${avgDaily.value.toFixed(2)}`, accent: false, sub: daysLeft.value !== null ? t('panel.lastsFor', { days: daysLeft.value }) : '', wallet: false },
+  { icon: '📉', label: t('panel.avgDailySpend'), value: summary.value ? `$${avgDaily.value.toFixed(2)}` : '…', accent: false, sub: daysLeft.value !== null ? t('panel.lastsFor', { days: daysLeft.value }) : '', wallet: false },
 ])
 const rows = computed(() => {
   const tr = summary.value?.traffic
@@ -243,13 +243,15 @@ const rows = computed(() => {
         <div class="flex flex-wrap items-center justify-between gap-2">
           <h2 class="text-lg font-bold text-fg">{{ t('panel.trafficConsumption') }}</h2>
           <span class="text-sm text-muted">
-            {{ fmtGb(summary?.traffic.last30.gb || 0) }} ·
-            <span class="text-brand font-semibold">${{ Number(summary?.traffic.last30.cost || 0).toFixed(2) }}</span> ·
+            <bdi>{{ summary?.traffic.last30.gb == null ? '…' : fmtGb(summary?.traffic.last30.gb) }}</bdi> ·
+            <span class="text-brand font-semibold">{{ summary?.traffic.last30.cost == null ? '…' : '$' + Number(summary?.traffic.last30.cost).toFixed(2) }}</span> ·
             {{ t('panel.in30') }}
           </span>
         </div>
         <div class="mt-5">
-          <UsageChart :days="days" />
+          <!-- "No usage yet" is an answer, so it waits for one -->
+          <UsageChart v-if="summary" :days="days" />
+          <Spinner v-else />
         </div>
       </div>
 
@@ -259,7 +261,7 @@ const rows = computed(() => {
         <div class="mt-3 divide-y divide-line">
           <div v-for="r in rows" :key="r.label" class="flex items-center justify-between py-2.5">
             <span class="text-sm text-muted">{{ r.label }}</span>
-            <span class="text-sm font-medium text-fg">{{ fmtGb(r.p?.gb || 0) }} · <span class="text-brand">${{ Number(r.p?.cost || 0).toFixed(2) }}</span></span>
+            <span dir="ltr" class="text-sm font-medium text-fg">{{ r.p?.gb == null ? '…' : fmtGb(r.p?.gb) }} · <span class="text-brand">{{ r.p?.cost == null ? '…' : '$' + Number(r.p?.cost).toFixed(2) }}</span></span>
           </div>
         </div>
       </div>

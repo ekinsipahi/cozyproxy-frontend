@@ -42,11 +42,16 @@ assert.equal(previews().at(-1).body.session_lifetime, 15);
 let before = previews().length;
 state.ttl.value = '';            // what v-model.number hands over for an empty box
 await flush();
-// The page's own clamp turns an empty / too-small value into 1, which IS sent.
+// An empty box means "no value", and that is what goes out. It stays empty: taken for a 1, "45" became "145" and then 120.
+assert.equal(state.ttl.value, '', 'the emptied box was filled while somebody was typing');
 for (const p of previews().slice(before)) {
-  assert.ok(Number.isInteger(p.body.session_lifetime) && p.body.session_lifetime >= 1 && p.body.session_lifetime <= 120,
-    `a half-typed lifetime was sent: ${JSON.stringify(p.body.session_lifetime)}`);
+  assert.equal(p.body.session_lifetime, null, `a half-typed lifetime was sent: ${JSON.stringify(p.body.session_lifetime)}`);
 }
+
+state.ttl.value = 45;
+await flush();
+assert.equal(state.ttl.value, 45);
+assert.equal(previews().at(-1).body.session_lifetime, 45);
 
 before = previews().length;
 state.ttl.value = 500;           // out of range until the clamp brings it to 120

@@ -16,8 +16,10 @@ export function useSessionGuard() {
   const localePath = useLocalePath()
   const leaving = useState<boolean>('auth_leaving', () => false)
 
-  watch(() => auth.isAuthenticated, (signedIn) => {
-    if (signedIn || leaving.value) return
-    navigateTo({ path: localePath('/login'), query: { next: route.fullPath } })
-  })
+  const leave = () => navigateTo({ path: localePath('/login'), query: { next: route.fullPath } })
+
+  watch(() => auth.isAuthenticated, (signedIn) => { if (!signedIn && !leaving.value) leave() })
+  // A session can have ended before this page came up: an old key that is refused while the sign-in page is already
+  // sending the visitor on. Nothing would change any more then, and they would be left on an empty panel.
+  onMounted(() => { if (!auth.isAuthenticated && !leaving.value) leave() })
 }

@@ -53,15 +53,23 @@ export default defineEventHandler(async (event) => {
     if (body && body.length > MAX_BODY) return refuse(413, 'That is too much for one request.')
   }
 
-  let answer: Response
+  let answer: Response, said: Buffer
   try {
     answer = await fetch(backend.origin + backend.pathname + asked.pathname.slice('/api'.length) + asked.search, {
       method: event.method, headers, body, redirect: 'manual', signal: AbortSignal.timeout(config.onNetlify ? 50_000 : 95_000), // before the host itself gives up,
     })
+    said = Buffer.from(await answer.arrayBuffer())
   } catch (error) {
     // The reason goes to the server's log. It carries the backend's address, so the visitor does not get it.
     console.error('[api]', event.method, asked.pathname, (error as Error)?.name, (error as { cause?: Error })?.cause?.message || '')
     return refuse(502, 'The shop cannot be reached right now. Please try again in a minute.')
+  }
+  // The backend speaks JSON. An error page comes from whatever stands in front of it while it is away, and prints its address.
+  if (answer.status >= 400 && !/json/i.test(answer.headers.get('content-type') || '')) {
+    console.error('[api]', event.method, asked.pathname, answer.status, 'and a page instead of an answer')
+    if (answer.status !== 404) return refuse(answer.status < 500 ? 502 : answer.status, 'The shop cannot be reached right now. Please try again in a minute.')
+    setResponseStatus(event, 404)
+    return { error: 'not_found' }
   }
 
   setResponseStatus(event, answer.status)
@@ -74,5 +82,5 @@ export default defineEventHandler(async (event) => {
     const to = new URL(onward, backend)
     setHeader(event, 'Location', to.origin === backend.origin ? to.pathname.replace(backend.pathname, '/api') + to.search : onward)
   }
-  return answer.status === 204 || answer.status === 304 ? null : Buffer.from(await answer.arrayBuffer())
+  return answer.status === 204 || answer.status === 304 ? null : said
 })

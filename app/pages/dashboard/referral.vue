@@ -26,11 +26,11 @@ async function copy() {
     <div v-else class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
       <div class="card">
         <div class="text-sm text-muted">{{ t('referralPage.referred') }}</div>
-        <div class="mt-1 text-3xl font-extrabold text-fg">{{ referral?.referred_count ?? 0 }}</div>
+        <div class="mt-1 text-3xl font-extrabold text-fg">{{ referral?.referred_count ?? '…' }}</div>
       </div>
       <div class="card">
         <div class="text-sm text-muted">{{ t('referralPage.earned') }}</div>
-        <div class="mt-1 text-3xl font-extrabold text-brand">${{ Number(referral?.earned_usd || 0).toFixed(2) }}</div>
+        <div class="mt-1 text-3xl font-extrabold text-brand">{{ referral?.earned_usd == null ? '…' : '$' + Number(referral?.earned_usd).toFixed(2) }}</div>
       </div>
       <div class="card">
         <div class="text-sm text-muted">{{ t('referralPage.code') }}</div>

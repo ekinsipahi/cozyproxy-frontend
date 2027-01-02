@@ -19,9 +19,8 @@ interface PType { slug: string; name: string; tiers: Tier[] }
 // and refreshWallet() really refetches — the balance must move the moment a
 // payment is confirmed, without a page reload.
 const { wallet, balance: walletBalance, refresh: refreshWallet } = useWallet()
-// `live`: refreshTxs() really refetches too, and a failed refresh keeps the list.
-const { data: txs, refresh: refreshTxs, status: txStatus } = useCachedData<Tx[]>('bal-txs', () => api.get<Tx[]>(API.billing.transactions), { live: true })
-const { data: ptypes } = useCachedData<PType[]>('ptypes', () => api.get<PType[]>(API.billing.proxyTypes).catch(() => []))
+const { data: txs, refresh: refreshTxs, status: txStatus } = useCachedData<Tx[]>('bal-txs', () => api.get<Tx[]>(API.billing.transactions), { poll: 30_000 })
+const { data: ptypes } = useCachedData<PType[]>('ptypes', () => api.get<PType[]>(API.billing.proxyTypes), { keep: 600_000 })
 
 const minDeposit = computed(() => Number(wallet.value?.next_min_deposit || 5))
 const promo = computed(() => wallet.value?.promo || null)
@@ -71,6 +70,7 @@ const notice = ref('')
 async function payCrypto() {
   const p = await api.post<{ invoice_url: string }>(API.payments.topup, { amount_usd: amount.value })
   if (p.invoice_url) window.location.href = p.invoice_url
+  else error.value = 'Could not start payment.'
 }
 
 // GA4 funnel: fired when the user commits to paying (before leaving to the
@@ -89,7 +89,7 @@ async function payCard() {
     API.payments.stripeTopup, { amount_usd: amount.value },
   )
   if (data.checkout_url) window.location.href = data.checkout_url
-  else throw new Error('Card payments are not configured.')
+  else error.value = 'Could not start payment.'
 }
 
 async function pay() {
@@ -99,9 +99,10 @@ async function pay() {
     if (method.value === 'card') await payCard()
     else await payCrypto()
   } catch (e: any) {
-    error.value = e?.data?.detail || e?.message || 'Could not start payment.'
+    error.value = e?.data?.detail || 'Could not start payment.'
   } finally {
-    loading.value = false
+    // The payment page takes a moment to come, and until then a second click would open a second bill.
+    setTimeout(() => { loading.value = false }, error.value ? 0 : 5000)
   }
 }
 
@@ -219,7 +220,7 @@ function exportCsv() {
           <div v-if="ladder.length" class="rounded-xl border border-line bg-surface-2 p-3">
             <div class="flex items-center justify-between text-xs">
               <span class="font-semibold text-fg">{{ t('panel.residential') }}: {{ t('balancePage.ladderTitle') }}</span>
-              <span v-if="activeTier" class="font-bold text-brand">${{ Number(activeTier.price_per_gb).toFixed(2) }}/GB</span>
+              <span v-if="activeTier" dir="ltr" class="font-bold text-brand">${{ Number(activeTier.price_per_gb).toFixed(2) }}/GB</span>
             </div>
             <div class="mt-2 space-y-1">
               <button
@@ -229,7 +230,7 @@ function exportCsv() {
                 @click="amount = Math.max(Number(tr.min_deposit_usd) || effectiveMin, effectiveMin)"
               >
                 <span>{{ Number(tr.min_deposit_usd) === 0 ? t('balancePage.ladderBase') : '$' + Number(tr.min_deposit_usd).toLocaleString('en-US') + '+' }}</span>
-                <span>${{ Number(tr.price_per_gb).toFixed(2) }}/GB</span>
+                <span dir="ltr">${{ Number(tr.price_per_gb).toFixed(2) }}/GB</span>
               </button>
             </div>
             <p v-if="nextTier" class="mt-2 text-[11px] text-brand">
@@ -281,7 +282,7 @@ function exportCsv() {
             </div>
             <div class="text-right">
               <div class="text-sm font-semibold" :class="Number(tx.amount_usd) >= 0 ? 'text-green-400' : 'text-red-400'">
-                {{ Number(tx.amount_usd) >= 0 ? '+' : '' }}${{ Number(tx.amount_usd).toFixed(2) }}
+                {{ Number(tx.amount_usd) >= 0 ? '+' : '-' }}${{ Math.abs(Number(tx.amount_usd)).toFixed(2) }}
               </div>
               <div class="text-xs text-muted">${{ Number(tx.balance_after).toFixed(2) }}</div>
             </div>

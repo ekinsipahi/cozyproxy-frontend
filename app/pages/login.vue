@@ -13,7 +13,7 @@ const route = useRoute()
 function safeNext(): string | null {
   const raw = route.query.next
   const s = typeof raw === 'string' ? raw : Array.isArray(raw) ? raw[0] : ''
-  return s && /^\/(?![/\\])/.test(s) ? s : null
+  return s && /^\/(?![/\\])\S*$/.test(s) ? s : null
 }
 
 // A valid ?next wins; otherwise approved resellers land on the reseller panel
@@ -22,7 +22,8 @@ async function postAuthDest() {
   const next = safeNext()
   if (next) return next
   try {
-    const s = await loadReseller(true)
+    // Signed in is signed in: this only picks the panel. Without an answer it is the dashboard, and that asks again itself.
+    const s = await Promise.race([loadReseller(true), new Promise<null>(done => setTimeout(done, 4000, null))])
     return localePath(s?.approved ? '/reseller' : '/dashboard')
   } catch {
     return localePath('/dashboard')
@@ -53,7 +54,9 @@ async function submit() {
     authLoading.start(t('auth.loadingDashboard'))
     await router.push(await postAuthDest())
   } catch (e: any) {
-    error.value = e?.data?.turnstile || e?.data?.detail || 'This email and this password do not belong together.'
+    // No answer says nothing about the password. An account opened with Google is told so under non_field_errors.
+    error.value = e?.data?.turnstile || e?.data?.detail || e?.data?.non_field_errors?.[0]
+      || ([400, 401].includes(e?.statusCode) ? 'This email and this password do not belong together.' : 'No answer from the server. Please try again in a moment.')
     captcha.value?.reset()
     turnstileToken.value = ''
     authLoading.stop()
@@ -82,6 +85,6 @@ async function submit() {
       <p v-if="error" class="pp-err" role="alert">{{ error }}</p>
       <button type="submit" class="pp-btn" :disabled="loading || (needCaptcha && !turnstileToken)">{{ loading ? '…' : t('auth.loginCta') }}</button>
     </form>
-    <p class="pp-soft mt-6">{{ t('auth.noAccount') }} <NuxtLink :to="localePath('/register')" class="pp-link">{{ t('auth.signUp') }}</NuxtLink></p>
+    <p class="pp-soft mt-6">{{ t('auth.noAccount') }} <NuxtLink :to="{ path: localePath('/register'), query: safeNext() ? { next: safeNext() } : {} }" class="pp-link">{{ t('auth.signUp') }}</NuxtLink></p>
   </DoorCard>
 </template>

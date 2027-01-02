@@ -117,6 +117,8 @@
     "configSaveError": "Your changes could not be saved. Please try again."
   },
   "panel": {
+    "notLoaded": "Part of this page could not be loaded.",
+    "tryAgain": "Try again",
     "dashboard": "Dashboard",
     "create": "Create proxy",
     "myProxies": "My proxies",
