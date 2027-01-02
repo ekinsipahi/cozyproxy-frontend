@@ -6,7 +6,7 @@
  *    until the memory is full, so it is always looked up under the plain address. The copy itself
  *    says nothing about who came first (app/plugins/shared-copy.server.ts).
  *  - One name for search engines. Render also shows the shop under a name of its own
- *    (….onrender.com); pages opened there say "noindex". LAUNCH.md, step 4, switches that name off.
+ *    (….onrender.com); pages opened there say "noindex".
  *  - Patience. Render leaves its lines to us open for the next visitor, while Node hangs up after a
  *    few quiet seconds. Whoever comes in at that moment would see an error 502.
  */

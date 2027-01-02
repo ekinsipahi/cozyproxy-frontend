@@ -1,7 +1,7 @@
-# What Render has to know to build and start CozyProxy: New > Blueprint > this repository. It asks for the one value that
-# says "sync: false" and does the rest. From then on every push to main goes online.
+# What Render has to know to build and start CozyProxy: New > Blueprint > this repository. It asks for the values that
+# say "sync: false" and does the rest. From then on every push to main goes online.
 # Other variables are typed in on Render when there is something to type (Environment); they stay. A value that stands
-# here is changed here: the file wins over the dashboard. Names: .env.example. The whole way: LAUNCH.md.
+# here is changed here: the file wins over the dashboard. Names: .env.example.
 services:
   - type: web
     name: cozyproxy
@@ -22,8 +22,8 @@ services:
       - key: NUXT_PUBLIC_SITE_URL
         value: https://cozyproxy.com
       - key: BACKEND_API          # read by the server only (server/api/[...path].ts), never sent to a browser
-        value: https://api.proxysterr.com/api
-      - key: RELAY_KEY            # the same long random text as SHOP_RELAY_KEY at the backend
+        sync: false
+      - key: RELAY_KEY            # the same long random text as at the backend
         sync: false
       - key: NUXT_PUBLIC_TURNSTILE_SITE_KEY
         sync: false

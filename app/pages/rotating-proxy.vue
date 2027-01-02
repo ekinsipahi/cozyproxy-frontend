@@ -12,8 +12,8 @@ import type { Question } from '~/components/QuestionList.vue'
 const { floor } = usePricing()
 const { origin } = useSiteURL()
 
-const title = 'Rotating proxies that change your address for you | CozyProxy'
-const description = computed(() => `When a rotating proxy changes its address, how long one can stay if you ask it to, and which kind to take. One login, no lists, from ${usd(floor('datacenter'))} a GB.`)
+const title = 'Buy rotating proxies that change your address for you | CozyProxy'
+const description = computed(() => `What you get when you buy a rotating proxy: one login, no list, and a new address with every connection. Which kind to take, how long an address can stay, from ${usd(floor('datacenter'))} a GB.`)
 useSeoMeta({ title, description, ogTitle: title, ogDescription: description, ogType: 'website' })
 useJsonLd(() => kindOffer({ origin, path: '/rotating-proxy', name: 'Rotating proxy', description: 'One login whose address changes with every new connection: home, phone or server addresses, paid by the gigabyte.', from: floor('datacenter') }))
 
@@ -33,7 +33,8 @@ const cards = computed(() => [
 ])
 
 const faq = computed<Question[]>(() => [
-  { q: 'Can I make the proxy rotate when I want?', a: 'Yes. On Rotating, close the browser and open it again: new connections, new addresses. On Sticky, a home or a phone address changes when you press Sticky once more in your dashboard and copy the details again. A server address moves on by itself after about ten minutes.' },
+  { q: 'If I buy rotating proxy access, where can I watch the address change?', a: 'On our front page. The grey letter there shows the address you come from. Write it down, close the browser completely, open it again and compare: the number should be another one, the country the same.', more: { to: '/', text: 'To the grey letter' } },
+  { q: 'Can I make the proxy rotate when I want?', a: 'Yes. On Rotating, closing the browser and opening it again is all it takes. On Sticky, a home or a phone address changes when you press Sticky once more in your dashboard and copy the details again. A server address moves on by itself after about ten minutes.' },
   { q: 'Best rotating proxy service: which numbers should I compare?', a: `Whether a page says rotating proxies or “best proxy rotation service”, ask for three numbers that any rotating IP proxy service can give you: the price of a gigabyte for the sum you want to pay, the longest time an address can stay, and the smallest sum to start with. Ours: from ${usd(floor('datacenter'))} with a server address, up to ${FACTS.stickyMaxMinutes} minutes with a home address, $${FACTS.minCrypto} with crypto or $${FACTS.minCard} by card.`, more: { to: '/buy-proxy#provider', text: 'What else to check' } },
   { q: 'HQ rotating proxies: what does HQ stand for?', a: 'High quality, and nobody measures it. Ask for things you can check instead: whose addresses they are, in which countries, and how long one can stay.' },
   { q: 'IPv4 rotating proxy or IPv6: which one do I get?', a: 'IPv4. That is the classic form of an address, four numbers with dots between them. We have no addresses of the newer, longer kind.' },
@@ -48,8 +49,8 @@ const faq = computed<Question[]>(() => [
       <div class="pp-in">
         <div class="pp-say">
           <PageTrail name="Rotating proxy" />
-          <h1 class="pp-h1">A rotating proxy puts a new sender on every letter</h1>
-          <p class="pp-lead">With a proxy, another computer opens web pages for you, and the website reads the address of that computer. A rotating IP proxy has a great many addresses (IPs, for short) and takes another one for every new connection. You set it up once, and the changing happens by itself.</p>
+          <h1 class="pp-h1">Buy a rotating proxy that puts a new sender on every letter</h1>
+          <p class="pp-lead">With a proxy, another computer opens web pages for you, and the website reads the address of that computer. A rotating IP proxy has a great many addresses (IPs, for short) and takes another one for every new connection. You get one login, set it up once, and the changing happens by itself.</p>
           <StartForm id="start-rotating" />
           <ul class="pp-facts">
             <li>from <b>{{ usd(floor('datacenter')) }}</b> a GB</li>
@@ -141,7 +142,8 @@ const faq = computed<Question[]>(() => [
             <b>{{ c.link }}</b>
           </NuxtLink>
         </div>
-        <p class="pp-lead mt-9">So the best rotating proxy is the cheapest one that opens your page. Begin with a cheap rotating proxy, the server kind, and move up only when a page turns you away. All three draw on the same balance. For your first rotating proxy, buy the smallest amount: ${{ FACTS.minCrypto }} opens the server kind and the home kind next to each other. For a phone address after that, delete the home one first, or start with ${{ FACTS.minCard }}. <NuxtLink to="/pricing#first" class="pp-link">What the first top-up buys</NuxtLink></p>
+        <h3 class="pp-h3 mt-14">Your first rotating proxy: buy little, and move up only if you must</h3>
+        <p class="pp-lead mt-3">The best rotating proxy is the cheapest one that opens your page. So begin with a cheap rotating proxy, the server kind, and take a dearer one only when a page turns you away. All three draw on the same balance, and ${{ FACTS.minCrypto }} opens the server kind and the home kind next to each other. For a phone address after that, delete the home one first, or start with ${{ FACTS.minCard }}. <NuxtLink to="/pricing#first" class="pp-link">What the first top-up buys</NuxtLink></p>
       </div>
     </section>
 

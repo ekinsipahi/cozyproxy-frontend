@@ -14,8 +14,8 @@ import type { Question } from '~/components/QuestionList.vue'
 
 const { floor, firstGb, firstPages } = usePricing()
 
-const title = 'How cheap are cheap proxies? The price of one gigabyte | CozyProxy'
-const description = computed(() => `Cheap proxies by the gigabyte: what one GB is, how many you need in a month, and what that costs. From ${usd(floor('datacenter'))}, by card or crypto, without a monthly bill.`)
+const title = 'Affordable proxies: what a gigabyte is and what it costs | CozyProxy'
+const description = computed(() => `How many gigabytes you need in a month, what they cost and how to pay for them, by card or crypto. Affordable proxies from ${usd(floor('datacenter'))} a GB, without a monthly bill.`)
 useSeoMeta({ title, description, ogTitle: title, ogDescription: description, ogType: 'website' })
 
 const list = computed(() => [
@@ -70,7 +70,7 @@ const faq = computed<Question[]>(() => [
       <div class="pp-in">
         <div class="pp-say">
           <PageTrail name="What it costs" />
-          <h1 class="pp-h1">A cheap proxy, without a monthly bill</h1>
+          <h1 class="pp-h1">Affordable proxies without a monthly bill</h1>
           <p class="pp-lead">What does it cost? As much as you use. You put credit on one balance, and it goes down with every gigabyte that travels through your proxy. There is no monthly price, and nothing renews by itself.</p>
           <StartForm id="start-pricing" />
         </div>

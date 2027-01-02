@@ -25,6 +25,7 @@ const read = async (stream) => { const parts = []; for await (const part of stre
 let got, plays = (req, res) => { res.setHeader('content-type', 'application/json'); res.end('{"ok":true}') }
 const backend = http.createServer(async (req, res) => { got = { method: req.method, url: req.url, headers: req.headers, body: String(await read(req)) }; plays(req, res) })
 const home = `http://127.0.0.1:${await listen(backend)}`
+const builtFor = process.env.BACKEND_API // where this copy really asks, before the stand-in takes over
 process.env.BACKEND_API = `${home}/api`
 process.env.NUXT_PUBLIC_SITE_URL = 'https://this-shop.example'
 delete process.env.RELAY_KEY
@@ -62,6 +63,15 @@ for (const name of ['cookie', 'cf-connecting-ip', 'x-visitor-ip', 'x-relay-key']
 process.env.RELAY_KEY = 'k'
 await ask('/api/billing/proxy-types/', { headers: { 'cf-connecting-ip': '203.0.113.9', 'x-visitor-ip': '1.1.1.1' } })
 assert.deepEqual([got.headers['x-relay-key'], got.headers['x-visitor-ip']], ['k', '203.0.113.9'], 'the address Cloudflare names, never one the visitor claims')
+
+// ── Settings that arrive as 'https\://…' or with a slash at the end mean the same address ──
+const [straight, own] = [process.env.BACKEND_API, process.env.NUXT_PUBLIC_SITE_URL]
+process.env.BACKEND_API = ` ${straight.replaceAll(':', '\\:')}/`
+process.env.NUXT_PUBLIC_SITE_URL = '"https\\://this-shop.example/"'
+assert.equal((await ask('/api/auth/me/')).status, 200)
+assert.deepEqual([got.url, got.headers.origin], ['/api/auth/me/', 'https://this-shop.example'])
+process.env.BACKEND_API = straight
+process.env.NUXT_PUBLIC_SITE_URL = own
 
 onNetlify = true
 const named = async headers => { await ask('/api/billing/proxy-types/', { headers }); return got.headers['x-visitor-ip'] }
@@ -104,12 +114,12 @@ assert.equal(r.status, 502)
 assert.match(logged, /\[api\] GET \/api\/auth\/me\//)
 silent(r)
 
-// ── Nothing a visitor can load names the backend or another shop ──
-const OTHERS = /ipsterr|proxysterr|linksterr|\bsterr\b|sterr ?(agency|marketing|technolog|tech\b)|maskaproxy|qualproxy|proxypal|haulproxy|basketproxy|labelproxy|burnerproxy/i
+// ── Nothing a visitor can load says where the backend lives ──
 const walk = dir => fs.existsSync(dir) ? fs.readdirSync(dir, { withFileTypes: true, recursive: true }).filter(f => f.isFile()).map(f => `${f.parentPath}/${f.name}`) : []
 const servedFiles = [...walk('public'), ...walk('.output/public'), ...walk('dist')].filter(file => /\.(js|css|json|html|txt|xml|svg|webmanifest|map)$/.test(file))
-for (const file of servedFiles) assert.ok(!OTHERS.test(fs.readFileSync(file, 'utf8')), `${file} names ${fs.readFileSync(file, 'utf8').match(OTHERS)?.[0]}`)
+const domain = builtFor && new URL(builtFor).hostname.replace(/^.*?([^.]+\.[^.]+)$/, '$1')
+if (domain && domain !== 'localhost') for (const file of servedFiles) assert.ok(!fs.readFileSync(file, 'utf8').includes(domain), `${file} says where the backend lives`)
 assert.deepEqual([...walk('.output/public'), ...walk('dist')].filter(file => file.endsWith('.map')), [], 'source maps are served')
 
-console.log(`relay: what goes along, what stays, what comes back; ${servedFiles.length} files a visitor can load name no other shop`)
+console.log(`relay: what goes along, what stays, what comes back; ${servedFiles.length} files a visitor can load`)
 process.exit(0)

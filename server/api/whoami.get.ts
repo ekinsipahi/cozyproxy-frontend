@@ -8,8 +8,8 @@
  *    is read. Without Cloudflare in front, Netlify names them (x-nf-client-connection-ip, x-nf-geo). Somebody who writes such a header himself fools only himself: nothing else reads
  *    this answer.
  *  - City, region and time zone: Cloudflare adds them when it is told to, under its own names
- *    (cf-ipcity …) or under ours (x-visitor-city …). LAUNCH.md, step 1, says how, and why there
- *    are two ways. Without them the letter shows the country alone.
+ *    (cf-ipcity …) or under ours (x-visitor-city …). Without them the letter shows the country
+ *    alone.
  */
 const word = (value: unknown, max = 60) => String(value ?? '').replace(/[\u0000-\u001F\u007F<>]/g, '').trim().slice(0, max)
 

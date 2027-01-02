@@ -1,5 +1,5 @@
-// Which addresses do Googlebot, Bing and the AI assistants ask for? Each of their requests is reported to the
-// admin of sterragency.com (Googlebot takibi → Googlebot raporu), which shows the sites in one place.
+// Which addresses do Googlebot, Bing and the AI assistants ask for? Each of their requests goes as a line to the
+// address in CRAWL_REPORT_URL. As long as that is not set, nothing is sent.
 //
 // - An edge function and not a server middleware, because Netlify's cache answers most pages without the server.
 // - It runs for crawlers only (config.header): a visitor's request never passes through it.
@@ -11,7 +11,6 @@
 // On Render the shop's own server does this (server/utils/crawl-log.ts).
 // Tests: node tests/crawl-log.test.mjs
 const SITE = 'cozyproxy'
-const REPORT = 'https://sterragency.com/api/crawl/'
 const TEST_AGENT = 'crawl-log-test' // is told how the report went; nothing is stored
 
 export default async function crawlLog(request, context) {
@@ -57,10 +56,12 @@ function hitOf(request, response, context, agent, ms) {
 // Never throws. Returns what the report page answered, for the test agent.
 async function report(hit) {
   try {
+    const to = globalThis.Netlify?.env?.get('CRAWL_REPORT_URL')
+    if (!to) return 'off'
     const headers = { 'content-type': 'application/json' }
-    const key = globalThis.Netlify?.env?.get('CRAWL_KEY') // optional, see .env.example of sterragency
+    const key = globalThis.Netlify?.env?.get('CRAWL_KEY') // empty unless the other side wants one
     if (key) headers['x-crawl-key'] = key
-    const answer = await fetch(REPORT, {
+    const answer = await fetch(to, {
       method: 'POST', headers, body: JSON.stringify({ site: SITE, hits: [hit] }), signal: AbortSignal.timeout(8000),
     })
     return `${answer.status} ${(await answer.text()).replace(/[^\x20-\x7e]/g, '').slice(0, 200)}`

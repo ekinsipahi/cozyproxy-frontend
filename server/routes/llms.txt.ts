@@ -2,11 +2,12 @@
  * /llms.txt: the shop on one page of plain text, for AI assistants that look for this address.
  * Prices, facts and pages come from the lists the site itself is made from.
  */
+import { cleanAddress } from '../../app/data/address'
 import { PUBLIC_PAGES } from '../../app/data/pages'
 import { FACTS, LADDERS, PAY_WITH, SITE, usd, type PoolSlug } from '../../app/data/site'
 
 export default defineEventHandler((event) => {
-  const base = (process.env.NUXT_PUBLIC_SITE_URL || SITE.url).replace(/\/$/, '')
+  const base = cleanAddress(process.env.NUXT_PUBLIC_SITE_URL || SITE.url)
   const from = (pool: PoolSlug) => usd(Math.min(...LADDERS[pool].map(([, price]) => price)))
   const coins = PAY_WITH.filter(c => c.slug !== 'card').map(c => c.name).join(', ')
   setHeader(event, 'Content-Type', 'text/plain; charset=UTF-8')

@@ -86,7 +86,7 @@ const { data: countryData } = useCachedData<{ countries: Country[] }>(`countries
 // their provider coverage and existing fallback. Any country rotates all exits.
 const countries = computed<{ code: string; name: string }[]>(() => {
   const live = (countryData.value?.countries || []).filter(c => !NOT_SOLD.has(c.code))
-  // The own pool falls back to Flame, so it can target any country too.
+  // The own pool has a second network behind it, so it can target any country too.
   if (account.value?.proxy_type === 'residential') return live
   if (account.value?.proxy_type === 'network') return ALL_COUNTRIES
   return live.length ? live : ALL_COUNTRIES
@@ -156,19 +156,19 @@ watch([country, region, () => account.value?.proxy_type], async ([cc, rg, type])
 })
 const sessionId = ref(Math.random().toString(16).slice(2, 14))
 const isDatacenter = computed(() => account.value?.proxy_type === 'datacenter')
-// Own-pool line (closed admin test): our devices first, Flame behind them.
+// Own-pool line (closed admin test).
 const isNetwork = computed(() => account.value?.proxy_type === 'network')
 
 function regenSession() {
   sessionId.value = Math.random().toString(16).slice(2, 14)
 }
 
-// Datacenter (and mobile lines not yet moved to Flame) run on DataImpulse, which
+// Datacenter lines (and mobile lines opened a while ago) run on a gateway that
 // targets geo via NATIVE username modifiers (__cr.<country> / __city.<city>) — NOT
-// the "-country-XX" form, which DataImpulse rejects with a 407. The backend says
+// the "-country-XX" form, which that gateway rejects with a 407. The backend says
 // which form a line takes (geo_style); older backends don't, so fall back to the
 // product type there.
-const isDataImpulse = computed(() => {
+const usesModifiers = computed(() => {
   const g = account.value?.geo_style
   if (g) return g === 'modifier'
   return ['mobile', 'datacenter'].includes(account.value?.proxy_type || '')
@@ -177,15 +177,15 @@ const isDataImpulse = computed(() => {
 const effectiveUsername = computed(() => {
   const a = account.value
   if (!a?.username) return ''
-  if (isDataImpulse.value) {
-    // DataImpulse: per-request geo in the username; sticky is port-based (use
+  if (usesModifiers.value) {
+    // Modifier form: per-request geo in the username; sticky is port-based (use
     // "Generate list" for sticky), so no session id is put in the username here.
     let u = a.username
     if (country.value) u += `__cr.${String(country.value).toLowerCase()}`
     if (city.value) u += `__city.${String(city.value).toLowerCase().replace(/\s+/g, '')}`
     return u
   }
-  // Flame residential: dash-joined modifiers.
+  // Residential: dash-joined modifiers.
   const parts = [a.username]
   if (country.value) parts.push(`country-${country.value}`)
   if (sessionMode.value === 'sticky') {
@@ -213,7 +213,7 @@ function parseProxy(raw: string) {
 }
 
 // Protocol the customer picked in the quick-connect box. SOCKS5 uses the
-// account's socks_port (Flame :1080; DataImpulse = same port as HTTP); the host
+// account's socks_port (1080, or the same port as HTTP); the host
 // is identical for both. Everything below rebuilds instantly, no list needed.
 const proto = ref<'http' | 'socks5'>('http')
 const scheme = computed(() => (proto.value === 'socks5' ? 'socks5' : 'http'))
@@ -225,7 +225,7 @@ const activePort = computed(() => {
 
 // Generate one endpoint for sticky sessions or a selected city.
 const needsGeneratedEndpoint = computed(() => sessionMode.value === 'sticky' || !!city.value
-  || (account.value?.proxy_type === 'mobile' && !isDataImpulse.value))
+  || (account.value?.proxy_type === 'mobile' && !usesModifiers.value))
 async function loadSticky() {
   if (!needsGeneratedEndpoint.value) { stickyEp.value = null; stickyError.value = ''; return }
   const my = ++stickyReq

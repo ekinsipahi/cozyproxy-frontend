@@ -1,6 +1,6 @@
 /**
  * Which pages do Googlebot, Bing and the AI assistants look at? Every look goes as one line to the
- * page where the owner sees all sites together. What people do is never written down.
+ * address in CRAWL_REPORT_URL, if there is one. What people do is never written down.
  *
  *  - Nobody waits for it: the line leaves when the crawler already has its page.
  *  - If the other side is slow or gone, some lines are lost, and that is all that happens.
@@ -12,7 +12,6 @@
 import type { IncomingMessage, ServerResponse } from 'node:http'
 
 const SHOP = 'cozyproxy'
-const COLLECTOR = 'https://sterragency.com/api/crawl/'
 export const TEST_AGENT = 'crawl-log-test' // gets the answer of the other side in a header; nothing is kept
 
 const CRAWLER = /[Gg]ooglebot|GoogleOther|Google-|-Google|[Bb]ingbot|BingPreview|adidxbot|msnbot|OAI-SearchBot|ChatGPT-User|GPTBot|PerplexityBot|Perplexity-User|ClaudeBot|Claude-User|Claude-SearchBot|anthropic-ai|meta-external|Applebot|Amazonbot|Bytespider|CCBot|YandexBot|YandexMobileBot|YandexImages|YandexRenderResourcesBot|DuckDuckBot|DuckAssistBot|Baiduspider|PetalBot|SeznamBot|crawl-log-test/
@@ -51,12 +50,14 @@ let waiting = 0
 
 /** Sends the line. Never throws; gives back the answer, for the test agent. */
 export async function report(hit: ReturnType<typeof hitOf>): Promise<string> {
+  const to = process.env.CRAWL_REPORT_URL
+  if (!to) return 'off'
   if (waiting >= 50) return 'left out, too many lines are waiting'
   waiting++
   try {
     const headers: Record<string, string> = { 'content-type': 'application/json' }
     if (process.env.CRAWL_KEY) headers['x-crawl-key'] = process.env.CRAWL_KEY // empty unless the other side wants one
-    const answer = await fetch(COLLECTOR, {
+    const answer = await fetch(to, {
       method: 'POST', headers, body: JSON.stringify({ site: SHOP, hits: [hit] }), signal: AbortSignal.timeout(8000),
     })
     return `${answer.status} ${(await answer.text()).replace(/[^\x20-\x7e]/g, '').slice(0, 200)}`

@@ -4,8 +4,7 @@
   command = "npm run build"
   publish = "dist"
 
-# Two values are typed in on Netlify, under Environment variables: RELAY_KEY and NUXT_PUBLIC_TURNSTILE_SITE_KEY.
-# BACKEND_API goes into the function only, never into a file a browser can load (tests/relay.test.mjs).
+# Three values are typed in on Netlify, under Environment variables: BACKEND_API, RELAY_KEY and
+# NUXT_PUBLIC_TURNSTILE_SITE_KEY. The first two stay with the function, no browser gets to see them.
 [build.environment]
   NUXT_PUBLIC_SITE_URL = "https://cozyproxy.com"
-  BACKEND_API = "https://api.proxysterr.com/api"

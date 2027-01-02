@@ -1,5 +1,6 @@
 // https://nuxt.com/docs/api/configuration/nuxt-config
 
+import { cleanAddress } from './app/data/address'
 import { LAUNCHED_MARKETS } from './app/data/launched-markets'
 import { PUBLIC_PAGES } from './app/data/pages'
 import { SITE } from './app/data/site'
@@ -91,7 +92,7 @@ export default defineNuxtConfig({
     // Server only. A function on Netlify does not see the values of netlify.toml while it runs, so they are kept from the
     // build (server/api/[...path].ts, server/utils/visitor.ts).
     onNetlify: ON_NETLIFY,
-    backendApi: process.env.BACKEND_API || '',
+    backendApi: cleanAddress(process.env.BACKEND_API),
     // Server only: the sign-in forms ask /api/signin for these two.
     // Turnstile is Cloudflare's bot check on register, login and password reset;
     // empty = widget hidden and the forms work as before (the backend gate is
@@ -105,7 +106,7 @@ export default defineNuxtConfig({
       // hreflang). Read it via useSiteURL() — never from the request: SWR-cached
       // renders strip the Host header and would bake "http://localhost" into
       // the cached HTML.
-      siteUrl: process.env.NUXT_PUBLIC_SITE_URL || SITE.url,
+      siteUrl: cleanAddress(process.env.NUXT_PUBLIC_SITE_URL || SITE.url),
       // Where support can be written to. Empty = the public pages and the legal
       // pages point at the ticket system in the dashboard instead of printing
       // an address nobody reads. NUXT_PUBLIC_SUPPORT_EMAIL / NUXT_PUBLIC_ABUSE_EMAIL.
@@ -138,7 +139,7 @@ export default defineNuxtConfig({
     vueI18n: './i18n.config.ts',
     // Canonical origin: never fall back to localhost (a build without the env
     // var would ship localhost canonicals).
-    baseUrl: process.env.NUXT_PUBLIC_SITE_URL || SITE.url,
+    baseUrl: cleanAddress(process.env.NUXT_PUBLIC_SITE_URL || SITE.url),
     locales: [
       { code: 'en', language: 'en-US', name: 'English', file: 'en.json', dir: 'ltr' },
       { code: 'tr', language: 'tr-TR', name: 'Türkçe', file: 'tr.json', dir: 'ltr' },

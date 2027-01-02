@@ -20,6 +20,8 @@ useJsonLd(() => kindOffer({ origin, path: '/mobile-proxy', name: 'Mobile proxy',
 
 /** 100 web pages of 2.9 MB (HTTP Archive, 1 December 2026), in gigabytes */
 const HUNDRED = 0.29
+/** ten such pages a day, for thirty days */
+const MONTH = 3 * HUNDRED
 
 const wishes = [
   { want: 'The browser on your phone should show another country', need: 'Any of our three kinds. A server or a home address does it for less than a phone address.', links: [{ to: '/proxy-settings#iphone', text: 'On an iPhone' }, { to: '/proxy-settings#android', text: 'On Android' }] },
@@ -30,7 +32,7 @@ const wishes = [
 const advert = [
   { word: 'Unlimited', text: '“Mobile proxy, unlimited bandwidth” means that nobody counts the gigabytes. Unlimited mobile proxies still have a limit somewhere: ask about the speed, and how many pages you may open at once. We sell no unlimited mobile proxy, here every gigabyte is counted. If you only read pages through mobile proxies, unlimited bandwidth would not change much for you anyway: it matters for films and big downloads.' },
   { word: 'Premium', text: 'Premium mobile proxies come out of phone networks, as all the others do. Ask what you would get that an ordinary customer does not.' },
-  { word: 'Rotating', text: 'Our 4G rotating proxies do that by themselves, after about a minute at the latest. Mobile proxies rotating at the press of a button are single modems that dial in again.' },
+  { word: 'Rotating', text: 'Our 4G rotating proxies do that by themselves, after about a minute at the latest. Mobile proxies rotating at the press of a button are single modems that dial in again. Before you buy rotating mobile proxy access in another shop, ask which of the two it is.' },
   { word: 'Private', text: 'A login can be private. A phone address cannot, because the network gives each one to many people at once. So shared 4G proxies are the normal case, not the cheap version. Private mobile proxies from another 4G proxy service are often a whole modem for one customer. If you need such a private mobile proxy, we are the wrong shop.' },
   { word: '4G LTE', text: 'The same thing said twice. A mobile LTE proxy, a 4G LTE mobile proxy, a 4G IP proxy and a 4G mobile proxy are one and the same.' },
   { word: 'Carrier', text: 'The company that runs a phone network. Carrier mobile proxies are mobile proxies, there is no other sort. Here you pick the country, often the city, but not the carrier.' },
@@ -39,12 +41,14 @@ const advert = [
 ]
 
 const faq = computed<Question[]>(() => [
+  { q: 'How much do mobile proxies cost if I open ten pages a day?', a: `Ten ordinary web pages a day are about ${MONTH.toFixed(2)} GB in a month, and that is ${usd(MONTH * floor('mobile'))} at the lowest price. In small amounts a gigabyte costs more, but even so the first $${FACTS.minCrypto} is ${firstGb('mobile', FACTS.minCrypto)} GB and covers that month.` },
+  { q: 'Where to buy mobile proxy access: from my phone company?', a: `No. A phone company sells you a SIM card, and with it a website sees that one network, in one country. A shop like this one sends your pages through phone networks in ${FACTS.mobileCountries} countries, and your phone contract stays as it is.` },
   { q: 'Mobile proxy server: do I have to run one myself?', a: 'No, and no modem and no SIM card either. The mobile proxy server stands with us. You type its address into your settings, it passes your request on into a phone network, and the website reads an address from there.' },
-  { q: 'Can I use a mobile proxy online, without installing anything?', a: 'Yes. There is no app to install. You type four details into the settings of your browser or your device, and pages come through the phone network from then on.', more: { to: '/proxy-settings', text: 'Where to type them' } },
+  { q: 'Can I use a mobile proxy online, without installing anything?', a: 'Yes. There is no app to install, and when you order mobile proxies online, nothing comes by post either. You type four details into the settings of your browser or your device, and pages come through the phone network from then on.', more: { to: '/proxy-settings', text: 'Where to type them' } },
   { q: 'What is behind a button that says “Proxy mobile, buy now”?', a: 'One of two things. Either pages through the address of a phone, which is what this page sells, or a proxy to use on your own phone, and for that any kind will do. If the shop does not say which, ask.' },
   { q: 'What comes out of a phone proxy: mobile IPv4 or IPv6?', a: 'IPv4, the older form with four numbers. Every website can read it.' },
   { q: 'Best mobile proxies: is there a list I can trust?', a: `No list knows the pages you need. Put in $${FACTS.minCrypto}, open ten of them, and see what you get. There is no contract, so you can leave it at that.` },
-  { q: 'Can I use it when I am out, without Wi-Fi?', a: 'Not with the ordinary settings. iPhones and Android phones keep the proxy together with a Wi-Fi network. Once you are out on mobile data, your phone uses its own address again.', more: { to: '/proxy-settings#not-here', text: 'Where else a proxy does not work' } },
+  { q: 'Does a mobile proxy work when I am out, without Wi-Fi?', a: 'Not with the ordinary settings. iPhones and Android phones keep the proxy together with a Wi-Fi network. Once you are out on mobile data, your phone uses its own address again.', more: { to: '/proxy-settings#not-here', text: 'Where else a proxy does not work' } },
   { q: 'Does the website send me its phone version?', a: 'That depends on your browser, not on your address. If you want to see what people on a phone see, open the page on a phone, through a phone address.' },
   { q: 'Is an anonymous proxy, mobile or not, really anonymous?', a: 'The website does not get your own address. It still knows you when you log in. We keep a few things too, your email and how much data you used among them, and there is a full list.', more: { to: '/legal/privacy', text: 'What we store' } },
   { q: 'Do mobile rotating SOCKS5 proxies cost more?', a: 'No. A 4G SOCKS5 proxy has the same price as one for the browser: 4G rotating SOCKS5 proxies are the same phone addresses, reached in another language. Choose SOCKS5 in your dashboard only if a program asks for it.', more: { to: '/socks5-proxy', text: 'Which programs do' } },
@@ -74,7 +78,7 @@ const faq = computed<Question[]>(() => [
       <div class="pp-in">
         <div class="pp-stack">
           <h2 class="pp-h2">Proxy for mobile: what should it do for you?</h2>
-          <p class="pp-lead">People type the same words with three different wishes, and only one of the three needs a phone address.</p>
+          <p class="pp-lead">People type the same words with three different wishes. So before you ask how to buy mobile proxy access, find yours in the table: only one of the three needs a phone address.</p>
         </div>
         <table class="pp-table">
           <thead><tr><th scope="col">What you want</th><th scope="col">What you need</th><th scope="col">Where it goes</th></tr></thead>
@@ -107,13 +111,13 @@ const faq = computed<Question[]>(() => [
     <section id="minute" class="pp-band pp-coral">
       <div class="pp-in">
         <div class="pp-stack">
-          <h2 class="pp-h2">Rotating mobile proxies: about a minute, then the next address</h2>
+          <h2 class="pp-h2">Buy rotating mobile proxies, and an address stays for about a minute at most</h2>
           <p class="pp-lead">Behind a phone proxy, mobile IP addresses come and go. A phone network has far more phones than addresses, so it hands them around and lets many phones use the same one. A mobile proxy IP from us lasts about a minute, even if you ask it to stay.</p>
         </div>
         <div class="pp-pair">
           <div>
             <h3 class="pp-h3">A 4G rotating proxy is nothing extra</h3>
-            <p class="pp-soft">With a mobile proxy, rotating comes by itself. On Rotating, every new connection gets another phone address. On Sticky, you keep one for about a minute, and then the network moves you on. So you do not have to buy rotating mobile proxies as something special: each one here is a mobile rotating proxy. If a shop asks more for a rotating 4G proxy than for an ordinary one, ask what the difference is. <NuxtLink to="/rotating-proxy" class="pp-link">How the other kinds change</NuxtLink></p>
+            <p class="pp-soft">With a mobile proxy, rotating comes by itself. On Rotating, every new connection gets another phone address. On Sticky, you keep one for about a minute, and then the network moves you on. If you want a rotating mobile proxy, buy an ordinary one: here they all rotate. A shop that sells a mobile rotating proxy next to an ordinary one, or a “rotating 4G proxy” at a higher price, should be able to say what is different. <NuxtLink to="/rotating-proxy" class="pp-link">How the other kinds change</NuxtLink></p>
           </div>
           <div>
             <h3 class="pp-h3">When a minute is too short</h3>
@@ -145,7 +149,7 @@ const faq = computed<Question[]>(() => [
               <li>Your own website, price lists<small><NuxtLink to="/datacenter-proxy" class="pp-link">a server address, about a quarter</NuxtLink></small></li>
               <li>Films, updates, backups<small>no proxy at all</small></li>
             </ul>
-            <p class="pp-soft mt-5">If a page opens just as well without a mobile proxy, buy the cheaper gigabyte. If it needs one, try it once through a 4G proxy, buy more when you have seen it open, and not before. All three kinds come out of one balance.</p>
+            <p class="pp-soft mt-5">If a page opens just as well without mobile proxies, buy inexpensive gigabytes for it, from a server or a home. If it needs a phone address, try it once through a 4G proxy. Buy more when you have seen it open, and not before. All three kinds come out of one balance.</p>
           </div>
         </div>
         <div class="pp-pair">
@@ -155,7 +159,7 @@ const faq = computed<Question[]>(() => [
           </div>
           <div>
             <h3 class="pp-h3">When you compare the cheapest mobile proxies</h3>
-            <p class="pp-soft">If you want to buy cheap mobile proxy access, put two offers next to each other, but mobile proxy pricing only compares if everybody counts the same thing. The cheapest mobile proxy by the month is expensive for one afternoon, and a cheap 4G proxy by the gigabyte is expensive for films. Work out what your own week would cost at both. Whoever comes out lower and lets you start small is the best mobile proxy provider for that week.</p>
+            <p class="pp-soft">If you want to buy cheap mobile proxy access, put two offers next to each other, but mobile proxy pricing only compares if everybody counts the same thing. The cheapest mobile proxy by the month is expensive for one afternoon, and a cheap 4G proxy by the gigabyte is expensive for films. To decide where to buy mobile proxies, work out what your own week would cost at both. Whoever comes out lower and lets you start small is the best mobile proxy provider for that week.</p>
           </div>
         </div>
       </div>
@@ -184,7 +188,7 @@ const faq = computed<Question[]>(() => [
       <div class="pp-in">
         <div class="pp-stack">
           <h2 class="pp-h2">How to buy 4G proxies, from email to the first page</h2>
-          <p class="pp-lead">You buy 4G mobile proxies the same way as the other kinds: one account, one balance, no contract. If you have never used mobile proxies, buy one gigabyte first. Of 4G proxies buy as many gigabytes as your phone pages need, and take a cheaper kind for the rest.</p>
+          <p class="pp-lead">You buy 4G mobile proxies the same way as the other kinds: one account, one balance, no contract. If you have never used rotating mobile proxies, buy one gigabyte first. Once you know 4G proxies, buy as many gigabytes as your phone pages need, and take a cheaper kind for the rest.</p>
         </div>
         <ol class="pp-steps">
           <li><span class="pp-n" aria-hidden="true">1</span><h3 class="pp-h3">Your email and a password</h3><p class="pp-soft">That is the whole account. We do not ask for a phone number, not even for a phone address.</p></li>

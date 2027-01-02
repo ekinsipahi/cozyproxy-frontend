@@ -7,8 +7,6 @@ accounts and payments live in a shared Django backend, which has a repository of
 The shop explains proxies to people who have never used one. Its picture is a letter: every website reads the sender's
 address, and a proxy is a friend abroad who posts the letter for you.
 
-It is not online yet. **What has to happen on the day of the domain stands in [LAUNCH.md](LAUNCH.md).**
-
 ## Where things are
 
 | | |

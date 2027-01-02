@@ -59,7 +59,7 @@ const faq: Question[] = [
       <div class="pp-in">
         <div class="pp-stack">
           <h2 class="pp-h2">Data center proxies: what does the website read?</h2>
-          <p class="pp-lead">A data center is a hall where computers run day and night. Websites, shops and apps live there. The address of each computer is registered to a hosting company, and a website can look that up. So it reads: a server, in this country. Some shops write dc proxies for short, and a dc proxy is nothing else.</p>
+          <p class="pp-lead">A data center is a hall where computers run day and night. Websites, shops and apps live there. The address of each computer is registered to a hosting company, and a website can look that up. So it reads: a server, in this country. In some shops you buy data center proxies under a shorter name, dc proxies. A dc proxy is the same thing.</p>
         </div>
         <div class="pp-pair">
           <div>
@@ -78,7 +78,7 @@ const faq: Question[] = [
       <div class="pp-in">
         <div class="pp-stack">
           <h2 class="pp-h2">Best datacenter proxies: let your own ten pages decide</h2>
-          <p class="pp-lead">No list can tell you which page lets a server in. So before you plan a month with datacenter proxies, buy the least you can, and find out for a few cents. Open the ten pages you need most through a server address. That takes about 30 MB, {{ usd(TEN_PAGES_GB * floor('datacenter')) }} at the lowest price. Then look at what comes back.</p>
+          <p class="pp-lead">No list can tell you which page lets a server in. So before you plan a month with rotating datacenter proxies, buy the least you can, and find out for a few cents. Open the ten pages you need most through a server address. That takes about 30 MB, {{ usd(TEN_PAGES_GB * floor('datacenter')) }} at the lowest price. Then look at what comes back.</p>
         </div>
         <table class="pp-table">
           <thead><tr><th scope="col">What you see</th><th scope="col">What it means</th><th scope="col">What to do</th></tr></thead>
@@ -93,7 +93,7 @@ const faq: Question[] = [
     <section id="rotating" class="pp-band pp-coral">
       <div class="pp-in">
         <div class="pp-stack">
-          <h2 class="pp-h2">Rotating datacenter proxies: a new address each time, or ten minutes of the same</h2>
+          <h2 class="pp-h2">Buy rotating datacenter proxies: a new address each time, or ten minutes of the same</h2>
           <p class="pp-lead">A rotating datacenter proxy takes another server for every new connection. Datacenter rotating proxies suit reading, comparing and lists. Switch to Sticky, and you keep one for about ten minutes. Another number cannot be set.</p>
         </div>
         <div class="pp-pair">
@@ -103,7 +103,7 @@ const faq: Question[] = [
           </div>
           <div>
             <h3 class="pp-h3">Changes are not counted</h3>
-            <p class="pp-soft">Data center rotating proxies and sticky ones cost the same, however often the address changes. <NuxtLink to="/rotating-proxy" class="pp-link">How long each kind can stay</NuxtLink></p>
+            <p class="pp-soft">Data center rotating proxies and sticky ones cost the same, however often the address changes. With a rotating datacenter proxy, buy enough data for the pages you want to open. How many addresses they use does not matter. <NuxtLink to="/rotating-proxy" class="pp-link">How long each kind can stay</NuxtLink></p>
           </div>
         </div>
       </div>
@@ -118,14 +118,14 @@ const faq: Question[] = [
         <div class="pp-pair">
           <div>
             <h3 class="pp-h3">A cheap datacenter proxy by the piece: who it suits</h3>
-            <p class="pp-soft">Many datacenter proxy providers rent out a number of addresses for a month. Take that when one fixed address has to work all month. For a few pages here and there, even the cheapest datacenter proxies by the piece are the wrong buy: you pay for thirty days and use three.</p>
+            <p class="pp-soft">Datacenter proxies for sale come in two forms, by the piece and by the gigabyte. Many datacenter proxy providers rent out a number of addresses for a month. Take that when one fixed address has to work all month. For a few pages here and there, even the cheapest datacenter proxies by the piece are the wrong buy: you pay for thirty days and use three.</p>
             <p class="pp-soft mt-3">You do not have to buy datacenter proxy servers for any of this. The machines stand in their hall already. If you buy datacenter proxy server access, you get a login, and what you pay for is the data you send through them.</p>
           </div>
           <div>
-            <h3 class="pp-h3">Three steps, then the test above</h3>
+            <h3 class="pp-h3">Three steps to buy rotating datacenter proxy access, then the test above</h3>
             <ol class="pp-list steps">
               <li><span>Open an account with your email, and top up.</span></li>
-              <li><span>Choose Datacenter and a country.</span></li>
+              <li><span>Choose Datacenter and a country. Session mode stands on Rotating already.</span></li>
               <li><span>Take host, port, username and password, and fill them into <NuxtLink to="/proxy-settings#devices" class="pp-link">the proxy page of your device</NuxtLink> or into a program.</span></li>
             </ol>
           </div>

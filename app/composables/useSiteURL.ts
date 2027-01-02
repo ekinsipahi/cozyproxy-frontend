@@ -1,3 +1,4 @@
+import { cleanAddress } from '~/data/address'
 import { SITE } from '~/data/site'
 
 /**
@@ -11,7 +12,7 @@ import { SITE } from '~/data/site'
 export function useSiteURL() {
   const config = useRuntimeConfig()
   const route = useRoute()
-  const origin = String(config.public.siteUrl || SITE.url).replace(/\/+$/, '')
+  const origin = cleanAddress(config.public.siteUrl || SITE.url)
   return {
     origin,
     pathname: route.path,
