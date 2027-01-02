@@ -1,4 +1,4 @@
-import { API } from '~/config/api'
+import { API, API_BASE } from '~/config/api'
 import { FACTS, LADDERS, type PoolSlug } from '~/data/site'
 
 interface Tier { min_deposit_usd: string; price_per_gb: string }
@@ -6,9 +6,9 @@ interface ProxyType { slug: string; tiers: Tier[] }
 
 /**
  * The lowest price per GB of each kind, for the public pages: from the pricing API when it
- * answers, from the ladders in data/site.ts until then and whenever it does not. The request
- * is lazy, so a slow backend never holds a page back; the server and the first render in the
- * browser both show the fallback, which is the same number.
+ * answers, from the ladders in data/site.ts until then and whenever it does not, which are the
+ * same numbers. A browser never waits for it; the server that writes the page waits a second and
+ * a half at most and keeps the answer (utils/priceList.ts).
  *
  * Nobody starts at that price: a small first top-up buys at the first step of the ladder. So the
  * pages also say in gigabytes and web pages what the first dollars are good for (firstGb, firstPages),
@@ -17,9 +17,9 @@ interface ProxyType { slug: string; tiers: Tier[] }
 const PAGE_GB = 0.0029 // HTTP Archive, Page Weight report, 1 December 2026: 2,900 KB
 export function usePricing() {
   const api = useApi()
-  const { data } = useAsyncData('proxy-types', () =>
-    // an address that answers with something else, a parking page for one, counts as no answer
-    api.get<ProxyType[]>(API.billing.proxyTypes).then(list => (Array.isArray(list) ? list : [])).catch(() => [] as ProxyType[]),
+  const { data } = useAsyncData('proxy-types', () => import.meta.server
+    ? keptPriceList<ProxyType>(() => $fetch(API.billing.proxyTypes, { baseURL: API_BASE, retry: 0 }))
+    : api.get<ProxyType[]>(API.billing.proxyTypes).then(list => (Array.isArray(list) ? list : [])).catch(() => [] as ProxyType[]),
   { lazy: true })
 
   function floor(slug: PoolSlug): number {

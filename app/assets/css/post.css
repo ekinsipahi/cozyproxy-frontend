@@ -117,6 +117,8 @@
 .pp-menu li span::before { content: '· '; }
 @media (min-width: 1180px) { .pp-nav { display: flex; } .pp-in-link { display: inline-block; } .pp-burger, .pp-menu { display: none; } }
 @media (max-width: 480px) { .pp-bar { gap: 10px; } .pp-logo { font-size: 22px; gap: 9px; } .pp-bar .pp-btn { min-height: 48px; padding-inline: 14px; font-size: 16px; } }
+@media (max-width: 389px) { .pp-bar .pp-logo svg { width: 31px; height: 31px; } }
+@media (max-width: 359px) { .pp-bar { gap: 8px; } .pp-bar .pp-logo { font-size: 19px; gap: 7px; } .pp-bar .pp-btn { padding-inline: 10px; font-size: 15px; } .pp-burger { width: 44px; } }
 
 /* First screen of a page */
 .pp-hero { padding: clamp(36px, 5vw, 72px) max(5vw, 16px) clamp(48px, 6vw, 84px); overflow: hidden; background: radial-gradient(70% 90% at 82% 40%, #223044 0, #141B26 48%, var(--bg) 82%); }
@@ -166,6 +168,7 @@
   .pp-to { width: 74%; }
   .pp-old { padding-inline: 16px; } .pp-mail .pp-old { width: 94%; }
 }
+@media (max-width: 359px) { .pp-mark { left: 4px; width: 112px; } }
 .pp-picks { display: grid; gap: 12px; margin-top: 38px; }
 .pp-picks > div { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
 .pp-pick { display: inline-flex; align-items: center; gap: 9px; min-height: 46px; padding: 7px 15px; border: 2px solid #3D4754; border-radius: 99px; background: var(--bg); color: var(--soft); font-size: 16px; font-weight: 500; line-height: 1.25; }

@@ -177,6 +177,10 @@ export default defineNuxtConfig({
   // and we don't rely on client-side route rules / payload revalidation.
   experimental: {
     appManifest: false,
+    // Nuxt loads a page ahead as soon as a link to it comes into view. One scroll to the end of the home page then
+    // asked for the data of 14 other pages, each of them from the server. A page is now loaded ahead when somebody
+    // is about to open it: pointer over the link, finger on it, keyboard on it.
+    defaults: { nuxtLink: { prefetchOn: { visibility: false, interaction: true } } },
   },
 
   vite: {
